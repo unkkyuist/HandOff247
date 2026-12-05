@@ -5,11 +5,16 @@
  "project": {
   "name": "HandOff247",
   "git": {
-   "head": "0c8200c",
-   "head_full": "0c8200c051558320199a8f0434618a219abf648a",
+   "head": "53c4b77",
+   "head_full": "53c4b778a07d4fc6f83fe8c918acd1114e8fe97b",
    "branch": "main",
    "remote": "https://github.com/unkkyuist/HandOff247.git",
    "commits": [
+    {
+     "sha": "53c4b77",
+     "date": "2026-12-04",
+     "subject": "v1.0.0: a standard report (REPORT.md, report.html, report.json) and the review fixes"
+    },
     {
      "sha": "0c8200c",
      "date": "2026-11-19",
@@ -44,14 +49,9 @@
      "sha": "5be3bdf",
      "date": "2026-11-10",
      "subject": "v0.4.0: ontology, graph view, LLM wiki, MIT license"
-    },
-    {
-     "sha": "f9c86ae",
-     "date": "2026-11-10",
-     "subject": "Regenerate the self-documentation pack at 719c129"
     }
    ],
-   "uncommitted": 226,
+   "uncommitted": 0,
    "subdir": ""
   }
  },
@@ -16757,77 +16757,16 @@
     "remotes": [
      "origin"
     ],
-    "uncommitted": 226,
-    "uncommitted_files": [
-     {
-      "state": "M",
-      "path": ".github/workflows/ci.yml"
-     },
-     {
-      "state": "A",
-      "path": "CHANGELOG.md"
-     },
-     {
-      "state": "M",
-      "path": "HANDOFF.notes.md"
-     },
-     {
-      "state": "M",
-      "path": "README.md"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/CODEMAP.md"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/CONNECTIONS.md"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/FILES.md"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/HANDOVER.md"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/README.md"
-     },
-     {
-      "state": "A",
-      "path": "docs/handoff/REPORT.md"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/RUNNING.md"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/USERS.md"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/diagrams/areas.mmd"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/diagrams/code.mmd"
-     },
-     {
-      "state": "M",
-      "path": "docs/handoff/diagrams/operations.mmd"
-     }
-    ],
+    "uncommitted": 0,
+    "uncommitted_files": [],
     "unpushed": [],
     "stashes": 0,
     "shallow": false,
     "authors": [
      {
       "name": "R B",
-      "commits": 11,
-      "last": "2026-11-14",
+      "commits": 12,
+      "last": "2026-12-04",
       "first": "2026-11-09"
      },
      {
@@ -16837,9 +16776,9 @@
       "first": "2026-11-19"
      }
     ],
-    "commits": 12,
+    "commits": 13,
     "first_commit": "2026-11-09",
-    "last_commit": "2026-11-19"
+    "last_commit": "2026-12-04"
    },
    "local_only": [],
    "prerequisites": [
@@ -16927,8 +16866,8 @@
    {
     "key": "committed",
     "label": "Everything is committed",
-    "state": "todo",
-    "detail": "226 uncommitted change(s)"
+    "state": "ok",
+    "detail": "clean work tree"
    },
    {
     "key": "pushed",

@@ -296,7 +296,7 @@ Write plain sentences, say only what you verified in the source, and never paste
 > HandOff247 reads a project folder and writes a handoff pack for the next person: diagrams, structure, extracted comments and a map of how the tools connect. It is static analysis only (it never imports or runs the target's code) and it is standard-library Python, so `python -m handoff247` works on any machine with Python 3.10+.
 > Status: v0.6.0. `python -m handoff247 <folder>` does everything in one step (notes file, pack, handover checklist), and a folder that holds several projects gets one pack per project plus an index. Since v0.4.0 every pack also holds the ontology (`ontology.json`), a graph of it in the viewer, and a wiki for AI assistants (`wiki/`, `llms.txt`). v0.6.0 adds the user-context view: who uses the analysed application (user types found from role checks), what each of them sees and can do, how work passes from one user type to the next, the words on the screens, and assets in context (USERS.md, the Users tab, `handoff247 trace`, seven more MCP tools; see `examples/newsroom`). v0.5.0 added optional file summaries written through the signed-in Codex CLI (`--summarize`) and an MCP server (`handoff247 mcp`) through which an AI agent reads the project and writes notes. The first real target was PlayBookOS (see examples/playbookos). C#, Python, JavaScript/TypeScript, PowerShell, shell and batch have analyzers; other languages are inventoried but not parsed. Output is English; a project's own comments and headings in another language get English versions from the notes file's `## Translations` table.
 
-- **Repository:** https://github.com/unkkyuist/HandOff247 at commit `0c8200c`
+- **Repository:** https://github.com/unkkyuist/HandOff247 at commit `53c4b77`
 - **Human-readable pack:** [README](../README.md), [handover checklist](../HANDOVER.md), [how to run it](../RUNNING.md), [connections](../CONNECTIONS.md), [code map](../CODEMAP.md)
 - **What only the previous owner knew:** [notes](notes.md)
 
@@ -787,7 +787,7 @@ An author in the Git history.
 
 ## `R B`
 
-> 11 commit(s), 2026-11-09 to 2026-11-14
+> 12 commit(s), 2026-11-09 to 2026-12-04
 
 - **Class:** Person — An author in the Git history.
 

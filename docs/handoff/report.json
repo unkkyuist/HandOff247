@@ -6,18 +6,18 @@
  "title": "Hand-over report: HandOff247",
  "project": {
   "name": "HandOff247",
-  "source": "https://github.com/unkkyuist/HandOff247@0c8200c",
-  "commit": "0c8200c",
+  "source": "https://github.com/unkkyuist/HandOff247@53c4b77",
+  "commit": "53c4b77",
   "branch": "main",
   "notes_file": "HANDOFF.notes.md"
  },
  "summary": {
   "readiness": {
-   "ready": 12,
+   "ready": 13,
    "total": 13
   },
   "findings": {
-   "High": 1,
+   "High": 0,
    "Medium": 0,
    "Low": 0
   },
@@ -36,19 +36,7 @@
    "Data tables": 0
   }
  },
- "findings": [
-  {
-   "id": "HO-06",
-   "priority": "High",
-   "title": "There are uncommitted changes",
-   "detail": "226 uncommitted change(s)",
-   "action": "Commit them, or discard them on purpose.",
-   "section": "3",
-   "where": {
-    "refs": []
-   }
-  }
- ],
+ "findings": [],
  "sections": [
   {
    "id": "summary",
@@ -92,7 +80,7 @@
     {
      "type": "meter",
      "label": "Hand-over checklist",
-     "value": 12,
+     "value": 13,
      "total": 13
     },
     {
@@ -102,7 +90,7 @@
      "items": [
       {
        "label": "High",
-       "value": 1
+       "value": 0
       },
       {
        "label": "Medium",
@@ -132,14 +120,7 @@
        "name": "What to do"
       }
      ],
-     "rows": [
-      [
-       "HO-06",
-       "There are uncommitted changes",
-       "226 uncommitted change(s)",
-       "Commit them, or discard them on purpose."
-      ]
-     ],
+     "rows": [],
      "empty": "No finding of high priority."
     }
    ]
@@ -173,7 +154,7 @@
       },
       {
        "label": "Commit",
-       "value": "0c8200c"
+       "value": "53c4b77"
       },
       {
        "label": "Branch",
@@ -251,7 +232,7 @@
     {
      "type": "meter",
      "label": "Checks ready",
-     "value": 12,
+     "value": 13,
      "total": 13
     },
     {
@@ -318,12 +299,12 @@
       ],
       [
        {
-        "text": "To do",
+        "text": "Ready",
         "tag": true,
-        "sort": 2
+        "sort": 1
        },
        "Everything is committed",
-       "226 uncommitted change(s)"
+       "clean work tree"
       ],
       [
        {
@@ -416,22 +397,7 @@
        "name": "Where"
       }
      ],
-     "rows": [
-      [
-       "HO-06",
-       {
-        "text": "High",
-        "tag": true,
-        "sort": 3
-       },
-       "There are uncommitted changes",
-       "226 uncommitted change(s)",
-       "Commit them, or discard them on purpose.",
-       {
-        "refs": []
-       }
-      ]
-     ],
+     "rows": [],
      "empty": "No open finding."
     }
    ]
@@ -3192,7 +3158,7 @@
       },
       {
        "label": "Uncommitted changes",
-       "value": 226
+       "value": 0
       },
       {
        "label": "Commits on no remote",
@@ -3204,11 +3170,11 @@
       },
       {
        "label": "Commits",
-       "value": 12
+       "value": 13
       },
       {
        "label": "Last commit",
-       "value": "2026-11-19"
+       "value": "2026-12-04"
       }
      ]
     },
@@ -3224,158 +3190,7 @@
        "name": "File"
       }
      ],
-     "rows": [
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": ".github/workflows/ci.yml",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "A",
-        "code": true
-       },
-       {
-        "text": "CHANGELOG.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "HANDOFF.notes.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "README.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/CODEMAP.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/CONNECTIONS.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/FILES.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/HANDOVER.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/README.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "A",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/REPORT.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/RUNNING.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/USERS.md",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/diagrams/areas.mmd",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/diagrams/code.mmd",
-        "code": true
-       }
-      ],
-      [
-       {
-        "text": "M",
-        "code": true
-       },
-       {
-        "text": "docs/handoff/diagrams/operations.mmd",
-        "code": true
-       }
-      ]
-     ],
+     "rows": [],
      "empty": "The work tree is clean."
     },
     {
@@ -3733,9 +3548,9 @@
      "rows": [
       [
        "R B",
-       11,
+       12,
        "2026-11-09",
-       "2026-11-14"
+       "2026-12-04"
       ],
       [
        "언뀨이스트",
