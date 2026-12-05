@@ -1,7 +1,6 @@
 """Markdown pages of the handoff pack. GitHub renders the ```mermaid blocks natively."""
 from __future__ import annotations
 
-import posixpath
 from collections import Counter, defaultdict
 
 from . import __version__, leaving
@@ -104,7 +103,8 @@ class Pages:
         seen = set()
 
         def add(p: str, why: str):
-            if p and p in self.files and p not in seen:
+            # third-party code kept in the project is not where a successor starts reading
+            if p and p in self.files and p not in seen and "vendored" not in self.files[p].tags:
                 seen.add(p)
                 out.append((p, why))
         for f in self.p.files:
@@ -181,6 +181,10 @@ class Pages:
                 lines[f.lang] += f.lines
         if langs:
             s.append(" · ".join(f"{LANG_NAMES[k]} {v} ({lines[k]:,} {t('lines')})" for k, v in langs.most_common()) + "\n")
+        left_out = L.get("vendored_tables") or []                         # absent in a Project of an older version
+        if left_out:
+            s.append(f"{len(left_out)} vendored file(s) hold dispatch tables that were not analysed for operations "
+                     "(see FILES.md).\n")
         # what it is
         s.append(f"\n## {t('what_it_is')}\n")
         proj_note = self.n.get("Project")
@@ -197,6 +201,8 @@ class Pages:
         elif "areas" in self.d:
             s.append(f"\n## {t('areas_map')}\n\n" + mermaid_block(self.d["areas"], "areas", t))
         s.append(f"\n## {t('pages')}\n")
+        s.append(f"- [REPORT.md](REPORT.md) — {t('page_report')}")
+        s.append(f"- [report.html](report.html) — {t('page_report_html')}")
         s.append(f"- [HANDOVER.md](HANDOVER.md) — {t('page_handover')}")
         s.append(f"- [USERS.md](USERS.md) — {t('page_users')}")
         s.append(f"- [RUNNING.md](RUNNING.md) — {t('page_running')}")
@@ -345,12 +351,17 @@ class Pages:
         if lv["secrets"]:
             s.append(f"### {t('secret_hits')} ({len(lv['secrets'])})\n\n{t('secret_hits_hint')}\n")
             s.append(table([t("where"), t("kind")], [[self.L(x["file"], x["line"]), x["kind"]] for x in lv["secrets"][:40]]))
-        if lv["hosts"]:
+        data_only = lv.get("hosts_data_only", 0)
+        if lv["hosts"] or data_only:
             s.append(f"### {t('hosts')} ({len(lv['hosts'])})\n\n{t('hosts_hint')}\n")
+        if lv["hosts"]:
             s.append(table([t("host"), t("in_code"), t("in_docs")],
                            [[f"`{x['host']}`", self.where(x["code"]), self.where(x["docs"])] for x in lv["hosts"][:50]]))
             if len(lv["hosts"]) > 50:
                 s.append(t("more", n=len(lv["hosts"]) - 50) + "\n")
+        if data_only:
+            s.append((f"{data_only} further host names appear" if data_only > 1 else "1 further host name appears")
+                     + " only in data files (not listed).\n")
         # install
         if lv["prerequisites"] or lv["commands"]:
             s.append(f"\n## {t('install')}\n")

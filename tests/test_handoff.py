@@ -475,7 +475,7 @@ class PackTests(unittest.TestCase):
         replies = {m["id"]: m for m in map(json.loads, r.stdout.splitlines())}   # stdout carries only JSON-RPC
         self.assertEqual(len(replies), 2 + len(calls))
         self.assertEqual(replies[1]["result"]["serverInfo"]["name"], "handoff247")
-        self.assertEqual(len(replies[2]["result"]["tools"]), 13)
+        self.assertEqual(len(replies[2]["result"]["tools"]), 14)
         res = {n: replies[10 + i]["result"] for i, (n, _) in enumerate(calls) if n not in ("handoff_source", "handoff_write_note")}
         text = lambda i: replies[10 + i]["result"]["content"][0]["text"]        # noqa: E731
         err = lambda i: replies[10 + i]["result"]["isError"]                     # noqa: E731

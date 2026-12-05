@@ -1,7 +1,7 @@
 {
  "generator": "HandOff247",
  "kind": "ontology",
- "version": "0.6.0",
+ "version": "1.0.0",
  "project": "Newsroom",
  "schema": {
   "classes": [
@@ -339,7 +339,7 @@
     "id": "openTo",
     "label": "is open to",
     "inverse": "may use",
-    "description": "Role check on the route, or none found (anyone)."
+    "description": "Role check on the route, or none found (anyone); marked inferred when the handler stops on a condition whose user type was not derived."
    },
    {
     "id": "sees",
@@ -465,6 +465,7 @@
   "EnvVar": 6,
   "Port": 1,
   "Package": 1,
+  "Person": 1,
   "UserType": 3,
   "Screen": 8,
   "Term": 32,
@@ -915,6 +916,13 @@
    "name": "flask",
    "summary": "pypi >=3.0",
    "page": "wiki/packages.md"
+  },
+  {
+   "id": "person:R B",
+   "type": "Person",
+   "name": "R B",
+   "summary": "1 commit(s), 2026-11-14 to 2026-11-14",
+   "page": "wiki/people.md"
   },
   {
    "id": "user:anyone",
@@ -2252,6 +2260,11 @@
    "o": "screen:templates/review_detail.html",
    "file": "templates/review_detail.html",
    "line": 1
+  },
+  {
+   "s": "person:R B",
+   "p": "authored",
+   "o": "project:Newsroom"
   },
   {
    "s": "project:Newsroom",
@@ -4029,8 +4042,7 @@
    "o": "screen:templates/article.html",
    "file": "app.py",
    "line": 28,
-   "label": "GET /articles/<int:article_id>",
-   "count": 2
+   "label": "GET /articles/<int:article_id>"
   },
   {
    "s": "user:anyone",
@@ -4038,8 +4050,7 @@
    "o": "screen:templates/home.html",
    "file": "app.py",
    "line": 20,
-   "label": "GET /",
-   "count": 2
+   "label": "GET /"
   },
   {
    "s": "user:anyone",
@@ -4047,8 +4058,7 @@
    "o": "screen:templates/login.html",
    "file": "app.py",
    "line": 50,
-   "label": "GET,POST /login",
-   "count": 2
+   "label": "GET,POST /login"
   },
   {
    "s": "user:author",
@@ -4056,8 +4066,7 @@
    "o": "screen:templates/article.html",
    "file": "app.py",
    "line": 126,
-   "label": "GET /preview/<int:article_id>",
-   "count": 2
+   "label": "GET /preview/<int:article_id>"
   },
   {
    "s": "user:author",
@@ -4065,8 +4074,7 @@
    "o": "screen:templates/desk.html",
    "file": "app.py",
    "line": 58,
-   "label": "GET /desk",
-   "count": 2
+   "label": "GET /desk"
   },
   {
    "s": "user:author",
@@ -4074,8 +4082,7 @@
    "o": "screen:templates/edit.html",
    "file": "app.py",
    "line": 70,
-   "label": "GET,POST /desk/new",
-   "count": 2
+   "label": "GET,POST /desk/new"
   },
   {
    "s": "user:editor",
@@ -4083,8 +4090,7 @@
    "o": "screen:templates/article.html",
    "file": "app.py",
    "line": 126,
-   "label": "GET /preview/<int:article_id>",
-   "count": 2
+   "label": "GET /preview/<int:article_id>"
   },
   {
    "s": "user:editor",
@@ -4092,8 +4098,7 @@
    "o": "screen:templates/review.html",
    "file": "app.py",
    "line": 90,
-   "label": "GET /review",
-   "count": 2
+   "label": "GET /review"
   },
   {
    "s": "user:editor",
@@ -4101,8 +4106,7 @@
    "o": "screen:templates/review_detail.html",
    "file": "app.py",
    "line": 96,
-   "label": "GET /review/<int:article_id>",
-   "count": 2
+   "label": "GET /review/<int:article_id>"
   }
  ],
  "generated": "2026-11-14"

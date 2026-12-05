@@ -26,10 +26,17 @@ Status: v0.6.0. `python -m handoff247 <folder>` does everything in one step (not
 None. The tool needs no keys. The GitHub Action only uses the workflow's own checkout.
 
 ## Topic: Open work and next steps
+- Left from the review before 1.0: a value under a name that does not say it is secret (`code`, `signature`, `serial`, `sid`) is still copied (`handlers.SECRET_WORD`; adding `code` would hide too much); two role checks in a row name the first role and record the second as an inline check; a route on a mounted sub-application (`app.mount("/sub", sub)`) is shown bare without a gap; FILES.md and CODEMAP.md print a template's title as its source characters; `Linker` does not escape `&` or `<` in a link label; the pages still word every recorded refusal as "stops with abort(401/403)" although `inline_checks[].text` holds the real form.
+- The standard report (`report.py`) exists per project. A folder of projects gets one report per pack and no report across projects; `workspace.py` would be the place to add a summary of the per-project findings.
+- The report's HTML form draws its diagrams with Mermaid from a CDN, as the viewer does. Everything else in it works offline; embedding rendered SVG would need a Mermaid renderer at build time, which the standard library does not have.
 - A folder of projects has a graph and a wiki per project but no single graph across projects; `workspace.py` only writes an `llms.txt` that links them.
 - Codex is the only engine for `--summarize` (`summarize.codex_call`). Another signed-in CLI (Claude Code's `claude -p`, for example) would be a second function with the same signature: prompt in, JSON text out.
-- The MCP server is tested by driving it over stdio (`test_mcp_server`) and was tried once by hand with Codex. It speaks protocol versions up to 2025-11-25 and offers tools only, no resources or prompts.
+- The MCP server is tested by driving it over stdio (`test_mcp_server`) and was tried once by hand with Codex. It speaks protocol versions up to 2025-11-25 and offers 14 tools plus the pages of the pack as resources (`handoff://page/<name>`); it offers no prompts.
 - The user-context view follows Python handlers only (Flask-style routes, SQL written as strings). An ORM, Django URL patterns, and handlers in JavaScript or C# are not followed; their routes are listed with what sits on the route itself and reported under "Not verified". Controls of a single-page app that a script wires up are listed without a target. The next analyzers to write are an Express handler reader and an ORM model reader, each with an assertion per fact in `UserContextTests`.
+- A Blueprint or APIRouter prefix is applied to a route only when the blueprint and its registration are in the same file (`analyzers/python.py`, `_blueprint_prefixes`). Otherwise the path stays as declared and the route fact keeps `blueprint` and `declared_prefix`. Resolving registrations across files (imports, application factories) is the next step for route URLs; it needs a project-level pass, because the analyzers see one file at a time.
+- A vendored file (under `vendor/`, or a library bundle recognised by its licence banner in `inventory.py`) no longer contributes dispatch tables or reading-order entries. Its other facts (an MCP tool registration, a route, an environment read) are still linked as the project's own in `connect.link`.
+- A condition in a handler that stops with `abort(401/403)` names a user type only in one plain shape (`handlers.py`, `PyIndex.access`). Everything else is carried as `inline_checks` on the feature and worded as *user type not derived*; reading helper functions such as `require_admin()` would be the next step there.
+- Every `.html` file counts as a screen, including backup copies and the demo pages of a bundled tool. The path is printed with each screen, so nothing false is said, but the screen count is inflated on such projects. Dropping them by folder name would hide real pages, so it was left alone; a reported group ("pages no route or link reaches") would be the honest way to separate them.
 - Go, Rust, Java and other languages are only inventoried. An analyzer for one of them is the natural next piece: copy the shape of `analyzers/python.py` and add an assertion per fact to the tests.
 - The workspace index has no example in `examples/`; it is covered by `test_go_folder_of_projects` only.
 
@@ -52,7 +59,7 @@ CI: unit tests on Linux and Windows (Python 3.10 and 3.12), a self-documentation
 The package. Data flows inventory → analyzers → connect → (mermaid, render_md, render_html) → build. pipeline.py wires the first three; cli.py and build.py the rest.
 
 ## Area: tests
-`test_handoff.py` plus two fixtures. `fixtures/newsroom` is a small Flask application with three user types (author, editor, anyone) used by `UserContextTests`: one user type's action, the code, the data and upload it changes, the next user type's follow-up and the public page are asserted end to end, and the lines the analysis points at are checked in the fixture's files. `fixtures/mini`, a small fake app (C# + JS + Python + PowerShell + batch) wired the same way as PlayBookOS: three modes, one dispatch switch, HTTP route, MCP tools, launch scripts. Every connection type the tool claims to detect has an assertion here.
+`test_handoff.py`, one regression test file per module (`test_handlers.py`, `test_screens.py`, `test_analyzers.py`, `test_journeys.py`, `test_explore.py`, `test_cli.py`, `test_mcp.py`, `test_viewer.py`, `test_users_page.py`, `test_pages.py`, `test_leaving.py`, `test_notes.py`, `test_wiki.py`, `test_ontology.py`, `test_diagram.py`) and two fixtures. The regression tests build small synthetic projects in a temporary folder; most go through the whole pipeline or a real pack build, so that a change on one side of two modules is caught on the other. There is no `__init__.py`, so run them with `python -m unittest discover -s tests`. `fixtures/newsroom` is a small Flask application with three user types (author, editor, anyone) used by `UserContextTests`: one user type's action, the code, the data and upload it changes, the next user type's follow-up and the public page are asserted end to end, and the lines the analysis points at are checked in the fixture's files. `fixtures/mini`, a small fake app (C# + JS + Python + PowerShell + batch) wired the same way as PlayBookOS: three modes, one dispatch switch, HTTP route, MCP tools, launch scripts. Every connection type the tool claims to detect has an assertion here.
 
 ## File: handoff247/__init__.py
 Holds `__version__`; the version is printed in every generated page.
@@ -79,7 +86,28 @@ PowerShell, POSIX shell and batch: leading comment / .SYNOPSIS as summary, `$env
 JavaScript/TypeScript (imports, exported functions with spans, `fetch` calls, Express routes, MCP registrations, `case` tables), HTML (`<script src>`, `<link>`, inline scripts) and CSS imports.
 
 ## File: handoff247/build.py
-Writes the pack: seven Markdown pages, `diagrams/*.mmd`, `handoff.json` (its first key `"generator": "HandOff247"` is how later runs recognise and skip an old pack), `ontology.json`, the wiki and `index.html`. `write_wiki` deletes wiki pages of an earlier run that no longer exist, but only files that start with the generator mark, so a page someone added by hand stays.
+Writes the pack: eight Markdown pages (the standard report among them, plus `report.html` and `report.json`), `diagrams/*.mmd`, `handoff.json` (its first key `"generator": "HandOff247"` is how later runs recognise and skip an old pack), `ontology.json`, the wiki and `index.html`. `write_wiki` deletes wiki pages of an earlier run that no longer exist, but only files that start with the generator mark, so a page someone added by hand stays. `write_report` writes only the three report files, for the `report` command.
+
+## File: handoff247/report.py
+The standard hand-over report. `build` makes one model (`report.json`, schema `handoff247.report/1`): fourteen sections that are always present, each a list of blocks; `to_markdown` and `to_html` render that model and read nothing else, which is why the three files cannot disagree. Open checklist rows become findings through the `CHECKS` table (fixed id, priority, action). It adds no analysis: every row comes from `project.links`, and values of settings are deliberately left out. The HTML template is complete without scripts (print uses that); the script only adds sorting, filtering, search, folding and CSV export. Section ids, table ids and finding ids are the stable part of form 1: changing one is a breaking change.
+
+## File: tests/test_report.py
+The form of the standard report: every section for any project (also an empty one), one cell per column, the same tables in all three forms, well-formed HTML whose links resolve, project text that cannot become markup or fill a template placeholder, a credential setting named without its value, the `report` command (formats, `--stdout`, `--fail-on`, refused `--out`) and the `handoff_report` MCP tool.
+
+## File: tests/test_review_routes.py
+Regression tests from the review before 1.0, routes: the same path on two blueprints stays two features with qualified ids and `url_for('blueprint.handler')` reaches the right one; keyword, computed, mixed and aliased registrations; annotated and imported blueprints.
+
+## File: tests/test_review_handlers.py
+Regression tests from the review before 1.0, handlers and templates: which role checks name a user type and which refusals are recorded as inline checks; secret-looking values in SQL, messages, redirects, outside calls and template conditions. Each test builds a real pack and scans every output file.
+
+## File: tests/test_review_notes.py
+Regression tests from the review before 1.0: which notes `handoff_write_note` refuses as stating a secret and which ordinary notes it accepts (both lists are in the file), bytes and BOM of the notes file left as they were, and the default of a secret-named setting kept out of the model.
+
+## File: tests/test_review_pages.py
+Regression tests from the review before 1.0, pages: USERS.md for a project with routes but no screens, a gap shown on the feature it concerns (matched by file and line), and text read from the project escaped once.
+
+## File: CHANGELOG.md
+What changed per version, and from 1.0 the place where a breaking change has to be announced.
 
 ## File: handoff247/ontology.py
 Turns `project.links` and `project.edges` into typed entities and relations. It detects nothing itself; add a new kind of fact in an analyzer or in `connect.py` first, then map it here. `CLASSES` and `RELATIONS` are the schema: a class has a colour group and a shape (the graph has eight colours, so classes share one and differ by shape), a relation has a label for each direction. `_Builder.rel` drops a relation whose ends are not both entities, which is why assets and system environment variables never appear.
@@ -88,7 +116,7 @@ Turns `project.links` and `project.edges` into typed entities and relations. It 
 Writes the ontology as Markdown pages plus `llms.txt` and `llms-full.txt`. `assign_pages` decides which page describes an entity (own page for files, areas, modes, operations and MCP tools; a list page for the small classes; a type lives on its file's page). File names are slugs with `/` as `__`; Windows reserved names get a `_` prefix. The pages are regenerated on every run, so durable knowledge belongs in the notes file; `agents()` is the page that tells an assistant so.
 
 ## File: handoff247/cli.py
-Six commands: `go`, `build`, `notes`, `check`, `mcp`, `trace`. `trace` answers a question from the user's side (a request in words, a user type, a feature, an asset, a code file) without writing a pack. A first argument that is not a command is taken as a folder for `go`. `go` decides between one project and a folder of projects (`workspace.is_workspace`), then does notes + build + report. `check --min N` exits 1 when fewer than N% of files have notes, which is how CI can enforce documentation.
+Seven commands: `go`, `build`, `report`, `notes`, `check`, `mcp`, `trace`. `report` writes only the standard report (`--format`, `--stdout`, `--fail-on` for CI). `trace` answers a question from the user's side (a request in words, a user type, a feature, an asset, a code file) without writing a pack. A first argument that is not a command is taken as a folder for `go`. `go` decides between one project and a folder of projects (`workspace.is_workspace`), then does notes + build + report. `check --min N` exits 1 when fewer than N% of files have notes, which is how CI can enforce documentation.
 
 ## File: handoff247/leaving.py
 The handover findings: Git state (uncommitted, commits on no remote, stashes, authors), files Git ignores that are present, absolute paths, hosts in URLs, TODO comments, key and token patterns, declared tool versions, and the readiness rows. Two rules to keep: a secret hit records file, line and kind but never the value, and anything that cannot be known is left out (no history figures for shallow clones, no "pushed" row without a remote). `JUNK_DIRS` decides which ignored folders are build output; add to it when a pack lists noise.
@@ -137,6 +165,51 @@ Finds extracted prose with letters outside the Latin script (summaries, doc comm
 
 ## File: tests/test_handoff.py
 Runs the full pipeline on a copy of the fixture outside Git, so both file-listing paths are covered.
+
+## File: tests/test_analyzers.py
+Regression tests for `analyzers/`, `inventory.py` and `connect.py`: when a Blueprint or APIRouter prefix is applied and when the path stays as declared, `add_url_rule` and `MethodView` routes, Markdown summary extraction, library bundles recognised by their licence banner.
+
+## File: tests/test_cli.py
+Regression tests for `cli.py`: `--out` equal to the project folder, `--date` format, `trace` arguments, an unknown command.
+
+## File: tests/test_explore.py
+Regression tests for `explore.py` on the newsroom fixture and on a project of static pages.
+
+## File: tests/test_handlers.py
+Regression tests for `handlers.py` on small synthetic handlers: secret-looking literals that must not reach the pack (SQL, conditions, raised errors, call texts), which checks inside a handler name a user type and which do not, SQL built at run time.
+
+## File: tests/test_journeys.py
+Regression tests for `journeys.py`: template names that differ only in letter case, checks inside a handler, SQL built at run time, pages reached only through a handler whose check was not read, routes on a blueprint registered in another file.
+
+## File: tests/test_leaving.py
+Regression tests for `leaving.py`: line endings of the notes file, host names that occur only in data files.
+
+## File: tests/test_notes.py
+Regression tests for `notes.py`: every existing byte of an LF, CRLF or mixed notes file is kept when headings are added.
+
+## File: tests/test_wiki.py
+Regression tests for `wiki.py`: code spans around text that contains backticks, the wording of an `openTo` relation, and a built wiki whose pages carry no raw markup from templates and no dead links.
+
+## File: tests/test_ontology.py
+Regression tests for `ontology.py`: every relation ends at an existing entity when a feature's user type was not derived, and that relation carries its qualifier.
+
+## File: tests/test_diagram.py
+Regression tests for the users diagram in `mermaid.py`: pages whose user type was not derived get a group of their own.
+
+## File: tests/test_mcp.py
+Regression tests for `mcp.py`: `handoff_write_note`, the reading tools, start-up.
+
+## File: tests/test_pages.py
+Regression tests for the rendered pages: dead code in the renderers, vendored files kept out of the reading order, the line that says their dispatch tables were not analysed.
+
+## File: tests/test_screens.py
+Regression tests for `screens.py`: tokenising time on malformed templates, HTML entities in labels.
+
+## File: tests/test_users_page.py
+Regression tests for `render_users.py`: code spans and a route path that contains a backtick.
+
+## File: tests/test_viewer.py
+Regression tests for the data block embedded in `index.html`.
 
 <!-- added by HandOff247 for new items -->
 ## File: handoff247/explore.py

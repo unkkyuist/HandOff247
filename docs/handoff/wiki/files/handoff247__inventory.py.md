@@ -12,7 +12,7 @@ source: "handoff247/inventory.py"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
 - **Kind of file:** code
-- **Lines:** 254
+- **Lines:** 297
 - **Source:** [handoff247/inventory.py](../../../../handoff247/inventory.py)
 
 **Notes from the previous owner**
@@ -43,8 +43,9 @@ Find the project's files and classify them. *(module docstring)*
 
 ## Defined here
 
-- `read_ignore` — function, [line 60](../../../../handoff247/inventory.py#L60) — fnmatch patterns from <project>/.handoffignore plus --exclude options.
+- `read_ignore` — function, [line 60](../../../../handoff247/inventory.py#L60) — fnmatch patterns from &lt;project>/.handoffignore plus --exclude options.
 - `excluded` — function, [line 72](../../../../handoff247/inventory.py#L72)
 - `list_files` — function, [line 83](../../../../handoff247/inventory.py#L83)
 - `classify` — function, [line 187](../../../../handoff247/inventory.py#L187)
 - `load` — function, [line 223](../../../../handoff247/inventory.py#L223)
+- `has_licence_banner` — function, [line 270](../../../../handoff247/inventory.py#L270) — True when the first lines hold @license, @preserve, an SPDX identifier or open with /*!.

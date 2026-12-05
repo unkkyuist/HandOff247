@@ -12,7 +12,7 @@ source: "handoff247/mcp.py"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
 - **Kind of file:** code
-- **Lines:** 496
+- **Lines:** 672
 - **Source:** [handoff247/mcp.py](../../../../handoff247/mcp.py)
 
 **Notes from the previous owner**
@@ -21,28 +21,29 @@ source: "handoff247/mcp.py"
 
 **defines** →
 
-- [`handoff247/mcp.py:421`](../operations.md) · [handoff247/mcp.py:421](../../../../handoff247/mcp.py#L421)
-- `Server` · [handoff247/mcp.py:165](../../../../handoff247/mcp.py#L165)
-- `ToolError` · [handoff247/mcp.py:161](../../../../handoff247/mcp.py#L161)
+- [`handoff247/mcp.py:587`](../operations.md) · [handoff247/mcp.py:587](../../../../handoff247/mcp.py#L587)
+- `Server` · [handoff247/mcp.py:283](../../../../handoff247/mcp.py#L283)
+- `ToolError` · [handoff247/mcp.py:234](../../../../handoff247/mcp.py#L234)
 
 **imports** →
 
 - [`handoff247/__init__.py`](handoff247____init__.py.md) · [handoff247/mcp.py:27](../../../../handoff247/mcp.py#L27)
-- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/mcp.py:290](../../../../handoff247/mcp.py#L290)
+- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/mcp.py:439](../../../../handoff247/mcp.py#L439)
 - [`handoff247/explore.py`](handoff247__explore.py.md) · [handoff247/mcp.py:28](../../../../handoff247/mcp.py#L28)
 - [`handoff247/leaving.py`](handoff247__leaving.py.md) · [handoff247/mcp.py:27](../../../../handoff247/mcp.py#L27)
-- [`handoff247/mermaid.py`](handoff247__mermaid.py.md) · [handoff247/mcp.py:207](../../../../handoff247/mcp.py#L207)
+- [`handoff247/mermaid.py`](handoff247__mermaid.py.md) · [handoff247/mcp.py:327](../../../../handoff247/mcp.py#L327)
 - [`handoff247/notes.py`](handoff247__notes.py.md) · [handoff247/mcp.py:29](../../../../handoff247/mcp.py#L29)
 - [`handoff247/ontology.py`](handoff247__ontology.py.md) · [handoff247/mcp.py:27](../../../../handoff247/mcp.py#L27)
 - [`handoff247/pipeline.py`](handoff247__pipeline.py.md) · [handoff247/mcp.py:30](../../../../handoff247/mcp.py#L30)
-- [`handoff247/render_md.py`](handoff247__render_md.py.md) · [handoff247/mcp.py:302](../../../../handoff247/mcp.py#L302)
+- [`handoff247/render_md.py`](handoff247__render_md.py.md) · [handoff247/mcp.py:451](../../../../handoff247/mcp.py#L451)
+- [`handoff247/report.py`](handoff247__report.py.md) · [handoff247/mcp.py:27](../../../../handoff247/mcp.py#L27)
 - [`handoff247/summarize.py`](handoff247__summarize.py.md) · [handoff247/mcp.py:27](../../../../handoff247/mcp.py#L27)
 - [`handoff247/translate.py`](handoff247__translate.py.md) · [handoff247/mcp.py:27](../../../../handoff247/mcp.py#L27)
 - [`handoff247/wiki.py`](handoff247__wiki.py.md) · [handoff247/mcp.py:27](../../../../handoff247/mcp.py#L27)
 
 **refers to** →
 
-- [`README.md`](README.md.md) · [handoff247/mcp.py:214](../../../../handoff247/mcp.py#L214)
+- [`README.md`](README.md.md) · [handoff247/mcp.py:335](../../../../handoff247/mcp.py#L335)
 
 **is part of** ←
 
@@ -50,7 +51,8 @@ source: "handoff247/mcp.py"
 
 **is imported by** ←
 
-- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/cli.py:207](../../../../handoff247/cli.py#L207)
+- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/cli.py:325](../../../../handoff247/cli.py#L325)
+- [`tests/test_report.py`](tests__test_report.py.md) · [tests/test_report.py:21](../../../../tests/test_report.py#L21)
 
 ## Comment in the file
 
@@ -58,25 +60,27 @@ MCP server (stdio, JSON-RPC 2.0, one message per line) so an AI agent can work w
 
 ## Defined here
 
-- `ToolError` — class, [line 161](../../../../handoff247/mcp.py#L161)
-- `Server` — class, [line 165](../../../../handoff247/mcp.py#L165)
-- `Server.root` — method, [line 172](../../../../handoff247/mcp.py#L172)
-- `Server.model` — method, [line 181](../../../../handoff247/mcp.py#L181)
-- `Server.forget` — method, [line 194](../../../../handoff247/mcp.py#L194)
-- `Server.explorer` — method, [line 198](../../../../handoff247/mcp.py#L198)
-- `Server.pages` — method, [line 202](../../../../handoff247/mcp.py#L202) — Every page of the pack as text, rendered once per project and kept until a note changes.
-- `Server.handoff_overview` — method, [line 226](../../../../handoff247/mcp.py#L226)
-- `Server.handoff_users` — method, [line 233](../../../../handoff247/mcp.py#L233)
-- `Server.handoff_request` — method, [line 240](../../../../handoff247/mcp.py#L240)
-- `Server.handoff_feature` — method, [line 247](../../../../handoff247/mcp.py#L247)
-- `Server.handoff_asset` — method, [line 253](../../../../handoff247/mcp.py#L253)
-- `Server.handoff_impact` — method, [line 259](../../../../handoff247/mcp.py#L259)
-- `Server.handoff_page` — method, [line 266](../../../../handoff247/mcp.py#L266)
-- `Server.handoff_build` — method, [line 288](../../../../handoff247/mcp.py#L288)
-- `Server.handoff_todo` — method, [line 298](../../../../handoff247/mcp.py#L298)
-- `Server.handoff_search` — method, [line 322](../../../../handoff247/mcp.py#L322)
-- `Server.handoff_entity` — method, [line 335](../../../../handoff247/mcp.py#L335)
-- `Server.handoff_source` — method, [line 359](../../../../handoff247/mcp.py#L359)
-- `Server.handoff_write_note` — method, [line 376](../../../../handoff247/mcp.py#L376)
-- `Server.handle` — method, [line 416](../../../../handoff247/mcp.py#L416)
-- `serve` — function, [line 475](../../../../handoff247/mcp.py#L475)
+- `states_secret` — function, [line 225](../../../../handoff247/mcp.py#L225) — True when a note states a key, token or password instead of saying where it is kept.
+- `ToolError` — class, [line 234](../../../../handoff247/mcp.py#L234)
+- `Server` — class, [line 283](../../../../handoff247/mcp.py#L283)
+- `Server.root` — method, [line 291](../../../../handoff247/mcp.py#L291)
+- `Server.model` — method, [line 300](../../../../handoff247/mcp.py#L300)
+- `Server.forget` — method, [line 313](../../../../handoff247/mcp.py#L313)
+- `Server.explorer` — method, [line 318](../../../../handoff247/mcp.py#L318)
+- `Server.pages` — method, [line 322](../../../../handoff247/mcp.py#L322) — Every page of the pack as text, rendered once per project and kept until a note changes.
+- `Server.handoff_overview` — method, [line 348](../../../../handoff247/mcp.py#L348)
+- `Server.handoff_users` — method, [line 356](../../../../handoff247/mcp.py#L356)
+- `Server.handoff_request` — method, [line 363](../../../../handoff247/mcp.py#L363)
+- `Server.handoff_feature` — method, [line 371](../../../../handoff247/mcp.py#L371)
+- `Server.handoff_asset` — method, [line 377](../../../../handoff247/mcp.py#L377)
+- `Server.handoff_impact` — method, [line 383](../../../../handoff247/mcp.py#L383)
+- `Server.handoff_page` — method, [line 390](../../../../handoff247/mcp.py#L390)
+- `Server.handoff_report` — method, [line 413](../../../../handoff247/mcp.py#L413)
+- `Server.handoff_build` — method, [line 436](../../../../handoff247/mcp.py#L436)
+- `Server.handoff_todo` — method, [line 447](../../../../handoff247/mcp.py#L447)
+- `Server.handoff_search` — method, [line 471](../../../../handoff247/mcp.py#L471)
+- `Server.handoff_entity` — method, [line 484](../../../../handoff247/mcp.py#L484)
+- `Server.handoff_source` — method, [line 508](../../../../handoff247/mcp.py#L508)
+- `Server.handoff_write_note` — method, [line 530](../../../../handoff247/mcp.py#L530)
+- `Server.handle` — method, [line 578](../../../../handoff247/mcp.py#L578)
+- `serve` — function, [line 648](../../../../handoff247/mcp.py#L648)

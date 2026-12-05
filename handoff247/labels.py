@@ -37,6 +37,9 @@ STRINGS: dict[str, str] = {
     "legend_translated": "{n} comments and headings were written in another language; they are shown in English from the "
                          "Translations table in {notes} and marked 'translated'. The originals are kept in handoff.json.",
     "pages": "Pages",
+    "page_report": "Standard hand-over report — the same numbered sections for every project, with findings by priority",
+    "page_report_html": "The same report as an interactive page: search, sort, filter, CSV export, print to PDF "
+                        "(report.json holds it as data)",
     "page_running": "How it runs — launch chain, modes, environment variables, ports, build and tests",
     "page_connections": "How the tools connect — operations, HTTP routes, MCP tools, callers",
     "page_codemap": "Code map — which file depends on which",

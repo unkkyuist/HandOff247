@@ -4,14 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "handoff247"
-version = "0.6.0"
-description = "Turn a project folder into a handoff pack: diagrams, structure, how the tools connect, who uses the application and what they see, an ontology graph, a wiki and an MCP server for AI assistants."
+version = "1.0.0"
+description = "Turn a project folder into a handoff pack: a standard hand-over report (Markdown, interactive HTML, JSON), diagrams, structure, how the tools connect, who uses the application and what they see, an ontology graph, a wiki and an MCP server for AI assistants."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = []
 keywords = ["handoff", "documentation", "architecture", "diagram", "mermaid", "onboarding", "ontology", "knowledge-graph", "llms-txt", "wiki", "mcp", "user-journey"]
 classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3",
   "Topic :: Software Development :: Documentation",
   "Environment :: Console",

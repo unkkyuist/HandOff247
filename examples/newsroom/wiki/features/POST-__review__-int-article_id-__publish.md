@@ -72,14 +72,14 @@ In the order of the handler. A step that starts with *when* only runs under that
 
 1. editor: button "Publish" on templates/review_detail.html — [templates/review_detail.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/review_detail.html#L10)
 2. the route lets through role editor (@require_role('editor')) — [app.py:100](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L100)
-3. POST /review/<int:article_id>/publish runs `publish` — [app.py:101](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L101)
+3. POST /review/&lt;int:article_id>/publish runs `publish` — [app.py:101](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L101)
 4. *when* `user_id`: reads users — [db.py:25](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/db.py#L25) *(through `require_role → current_user → db.get_user`)*
 5. *when* `user is None`: redirects to GET,POST /login — [auth.py:21](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/auth.py#L21) *(through `require_role`)*
 6. reads articles — [db.py:35](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/db.py#L35) *(through `db.get_article`)*
 7. *when* `row['status'] != 'in_review'`: shows the message "Only an article in review can be published" — [app.py:104](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L104)
 8. *when* `row['status'] != 'in_review'`: redirects to GET /review — [app.py:105](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L105)
 9. *when* `COVER_REQUIRED == '1' and (not row['cover'])`: shows the message "Add a cover image before publishing" — [app.py:107](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L107)
-10. *when* `COVER_REQUIRED == '1' and (not row['cover'])`: redirects to GET /review/<int:article_id> — [app.py:108](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L108)
+10. *when* `COVER_REQUIRED == '1' and (not row['cover'])`: redirects to GET /review/&lt;int:article_id> — [app.py:108](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L108)
 11. updates articles; sets status = 'published' — [db.py:57](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/db.py#L57) *(through `db.publish_article`)*
 12. writes the file os.path.join(EXPORT_DIR, 'published.csv') — [storage.py:23](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/storage.py#L23) *(through `storage.write_published_list`)*
 13. reads articles; only rows with status = 'published' — [db.py:65](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/db.py#L65) *(through `db.published_articles`)*
@@ -138,4 +138,4 @@ Settings, states and outside dependencies this feature depends on.
 
 - hand-overs are derived from a shared column value, not traced row by row
 
-*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points listed under `check`.*
+*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check.*

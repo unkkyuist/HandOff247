@@ -24,6 +24,10 @@ your computer goes away.
 - **It looks at what a clone will not carry.** Uncommitted and unpushed work, files Git ignores that exist only on
   your computer, personal folder paths written into code, the external hosts and secret-named variables a successor
   needs accounts for, TODO comments, and the tools to install.
+- **One report in the same form for every project.** `REPORT.md`, `report.html` and `report.json` hold the standard
+  hand-over report: twelve numbered sections and two appendices that are always present, a checklist score, and the
+  open findings with a fixed id, a priority and what to do. The HTML form is one self-contained page with search,
+  sortable and filterable tables, CSV export and a print layout. See [The standard report](#the-standard-report).
 - **It follows the application the way its users meet it.** Which kinds of user the code tells apart, what each of
   them sees, what every menu entry, button and field does, where one user's work is picked up by the next, and where
   an uploaded or generated file shows up. When a user says "the menu is not on my screen", you start from their words
@@ -45,6 +49,7 @@ your computer goes away.
 | [examples/playbookos](examples/playbookos/README.md) | Pack for [PlayBookOS](https://github.com/unkkyuist/PlayBookOS) (C# + JS + Python + PowerShell, commented in Korean) |
 | [examples/newsroom](examples/newsroom/USERS.md) | Pack for a small web application with three kinds of user (the test fixture in `tests/fixtures/newsroom`): start at its [Who uses it](examples/newsroom/USERS.md) page |
 | [docs/handoff](docs/handoff/README.md) | HandOff247 documenting itself |
+| [examples/newsroom/REPORT.md](examples/newsroom/REPORT.md) | The standard report for the newsroom application; `report.html` next to it is the interactive form |
 
 GitHub renders the diagrams inline. For the interactive version, download a pack folder and open `index.html`
 (click a box in any diagram to open that file's card; it loads Mermaid from jsDelivr).
@@ -121,6 +126,7 @@ A folder is treated as a set of projects when it has no manifest of its own or h
 | File | Contents |
 |---|---|
 | `README.md` | Start here: numbers at a glance, the **system map**, suggested reading order, successor checklist, risks, what is still undocumented, recent commits |
+| `REPORT.md`, `report.html`, `report.json` | **The standard report**: the same numbered sections for every project, with the checklist score and the open findings by priority. Markdown for reading on GitHub, one interactive page for the browser and for printing, JSON for scripts |
 | `HANDOVER.md` | **Handover checklist** (ready / to do per check), Git state, TODO comments, files only on this computer, absolute paths, external hosts, secret-named variables, tools to install, authors, with your answers next to each |
 | `USERS.md` | **Who uses it**: user types, the screens each of them sees, what every control leads to and what the code then does, hand-overs between user types, the words on the screens, data states, assets in context, shared code, and what was not verified |
 | `RUNNING.md` | **Startup chain** (who starts whom), run modes, launch commands, environment variables (who reads, who sets), ports, runtime paths, build targets, packages, tests |
@@ -143,6 +149,68 @@ flowchart LR
   D --> E["render<br/>Markdown, Mermaid, JSON, HTML"]
   E --> F["handoff pack"]
 ```
+
+## The standard report
+
+The other pages follow the project: a project without HTTP routes has no route table. The report follows a fixed
+form instead, so that a person who has read one finds the same thing in the same place in the next, and so that
+two projects, or the same project on two dates, can be compared.
+
+```bash
+python -m handoff247 report /path/to/project -o /path/to/out     # REPORT.md, report.html, report.json
+python -m handoff247 report /path/to/project --open              # and open report.html in the browser
+python -m handoff247 report /path/to/project --stdout md         # print it, write nothing
+python -m handoff247 report /path/to/project --fail-on high      # exit code 1 while a high-priority finding is open
+```
+
+`handoff247 <folder>` and `build` write the same three files into the pack, so the report is always there next to
+the other pages; `report` is for when the report is all you want.
+
+| # | Section | What it holds |
+|---|---|---|
+| 1 | Summary | What the project is (your notes, the README), the numbers, the checklist score, findings of high priority |
+| 2 | Scope and method | What was read and what was not, languages, the commit, how the statements were arrived at |
+| 3 | Hand-over readiness | The checklist, and every open point as a finding |
+| 4 | System overview | The system map, how it starts, the areas, the files to read first |
+| 5 | Running and environment | Launch commands, tool versions, settings, ports, tests, deploy and routine work |
+| 6 | Interfaces | HTTP routes, operations, MCP tools and clients, subcommands |
+| 7 | Users and features | User types of the application, each feature with who may use it, its screens and its tables |
+| 8 | Data and assets | Tables, state values, hand-overs between features, assets, run-time paths |
+| 9 | External services and credentials | Hosts, packages, settings named like credentials (names and places, never values) |
+| 10 | Open work and risks | Your notes on open work and risks, Git state, TODO comments, what exists only on this computer |
+| 11 | Knowledge transfer | Which hand-over questions are answered, which important files have notes, people |
+| 12 | Limits and items not verified | What was seen but could not be followed |
+| A | File inventory | Every file with language, size, category and whether it has a note |
+| B | How to read this report | The labels, the priorities and the finding ids |
+
+A section is never left out. When nothing was found it says so (*No HTTP route was found.*), which is a statement
+about what the tool saw, not about what exists.
+
+**Findings.** Every check of the handover checklist that is not ready becomes a finding with a fixed id (`HO-01` to
+`HO-14`, plus `HO-20` for credentials that have to be handed over and `HO-21` for TODO comments), the detail, and
+what to do about it. The priority is fixed per id and means one thing:
+
+| Priority | Meaning |
+|---|---|
+| High | Something would be lost or exposed once your computer or account is gone: uncommitted or unpushed work, no remote, settings or data only on this computer, secret-looking values in files |
+| Medium | The successor would have to work it out again from the code: no README, no start command, unanswered questions, personal paths in code |
+| Low | Housekeeping: no license file, comments without an English version, TODO comments |
+
+**The interactive page.** `report.html` is one file with no dependency for its content: it is complete with scripts
+switched off, and *Print / PDF* prints the whole report with every section open and every row shown. With scripts it
+adds a search box that filters every table at once and shows the number of hits per section in the contents, a
+filter and click-to-sort on each table, one-click filters on columns such as priority or kind, *CSV* to download the
+rows that are shown, sections that fold, links to each section and table, and a light and a dark theme. Only the
+diagrams need the network (Mermaid, from a pinned address); without it their source is shown instead.
+
+**As data.** `report.json` is the model the other two forms are rendered from (`"schema": "handoff247.report/1"`):
+`summary` (checklist score, findings per priority, the numbers), `findings`, and `sections`, each a list of blocks
+(`text`, `note`, `missing`, `figures`, `meter`, `bars`, `diagram`, `table`). A table has `columns`, `rows` and the
+sentence shown when it is empty; a cell is a value or an object with `text`, `code`, `refs` (file and line) and
+`more`. Section ids, table ids and finding ids do not change within form 1.
+
+What the report does not do: it adds no analysis of its own (every row is in the other pages too), it shows
+nothing differently depending on who reads it, and it does not judge the code.
 
 ## The application from its users' side
 
@@ -294,9 +362,16 @@ hold everything needed to answer a request about it:
 ### What is followed
 
 Templates: Jinja, Django, Twig, Nunjucks and Handlebars conditions; any `.html` page. Handlers: Python, through
-`ast`, into the project functions they call, with SQL written as strings. For routes in JavaScript/TypeScript and C#
-the role check on the route is read and the handler is reported as not analysed. A page that no route renders
-(a single-page app) is listed with the API calls its scripts make.
+`ast`, into the project functions they call, with SQL written as strings. Routes come from Flask-style decorators,
+from `app.add_url_rule('/path', view_func=...)` with a module-level function or `Class.as_view(...)` (one route per
+`get`/`post`/`put`/`delete`/`patch` method of the class), and carry the URL prefix of their Blueprint or APIRouter
+when the blueprint and its registration (`register_blueprint`, `include_router`) are in the same file and give one
+literal prefix. A role check at the top of a handler body, such as `if session.get('role') != 'manager': abort(403)`,
+names the user type like a decorator does. Any other condition that stops with `abort(401)` or `abort(403)` is
+reported as it is written: the pages say that the user type it admits was not derived, instead of calling the route
+open to anyone. For routes in JavaScript/TypeScript and C# the role check on the route is read and the handler is
+reported as not analysed. A page that no route renders (a single-page app) is listed with the API calls its scripts
+make.
 
 ## Ontology, graph and wiki
 
@@ -412,7 +487,7 @@ instead; one server can then answer for several projects. Codex asks before it r
 
 ### What the agent can do
 
-Thirteen tools. Eleven only read.
+Fourteen tools. Twelve only read.
 
 | Tool | What it does |
 |---|---|
@@ -422,7 +497,8 @@ Thirteen tools. Eleven only read.
 | `handoff_feature` | One feature in full: started from, what the code does step by step, branches, hand-overs, code, data, assets, what to check, not verified |
 | `handoff_asset` | An image, upload field, generated file or table: where it comes from, what stores it, where it shows, who notices a change |
 | `handoff_impact` | A file, function or line: which features run it, on which screens, for which user types, and who is affected next |
-| `handoff_page` | Any page of the pack as text, rendered in memory: `README.md`, `USERS.md`, `RUNNING.md`, `wiki/AGENTS.md`, `wiki/users/<name>.md`, … Without a name it lists them |
+| `handoff_report` | The standard report as data: the checklist score, the open findings with id, priority and what to do, and the list of sections. With `section` (an id such as `users`, or a number): that section's tables, as JSON or as Markdown |
+| `handoff_page` | Any page of the pack as text, rendered in memory: `README.md`, `REPORT.md`, `USERS.md`, `RUNNING.md`, `wiki/AGENTS.md`, `wiki/users/<name>.md`, … Without a name it lists them |
 | `handoff_search` | Finds entities of the ontology by name or summary |
 | `handoff_entity` | One entity with all its relations, each with file and line, and the notes heading it belongs under |
 | `handoff_source` | Numbered source lines of a project file (key-like lines replaced with `[removed]`) |
@@ -457,9 +533,12 @@ For example:
 - Questions about people, accounts, credentials and deployment cannot be answered from code: the agent asks you.
 - The only thing it can change is the notes file. `handoff_write_note` accepts only headings HandOff247 knows
   (`File:`, `Area:`, `Mode:`, `Op:`, `User:`, `Topic:`, `Project`), refuses to overwrite text already under a heading
-  unless asked to replace it, refuses text that looks like a key, token or password, and ends every note with
+  unless asked to replace it (`replace` must be the JSON boolean `true`), refuses text that looks like a key, token
+  or password, credentials in a URL or a `Bearer` token, and ends every note with
   *Written by an AI agent through the HandOff247 MCP server on <date>; the owner has not confirmed it yet.*
 - It reads the files of the project folder and nothing else, and it does not run them.
+- Tool arguments are checked against each tool's input schema. An unknown argument, a missing required one or a
+  wrong type comes back as a tool error that names the argument.
 
 ## How "how the tools connect" is found
 
@@ -585,6 +664,9 @@ handoff247 [go]   [FOLDER] [-o OUT] [--single | --workspace] [--date YYYY-MM-DD]
 handoff247 build  [PROJECT] [-o OUT] [--notes FILE] [--name NAME]
                   [--links auto|relative|url|plain] [--link-base URL] [--date YYYY-MM-DD] [--exclude GLOB]
                   [--summarize [--model M] [--jobs N] [--limit N]]
+handoff247 report [PROJECT] [-o OUT] [--format md,html,json|all] [--stdout md|html|json] [--fail-on high|medium|low]
+                  [--notes FILE] [--name NAME] [--links auto|relative|url|plain] [--link-base URL]
+                  [--date YYYY-MM-DD] [--exclude GLOB] [--open]
 handoff247 notes  [PROJECT] [--notes FILE]
 handoff247 check  [PROJECT] [--notes FILE] [--min PERCENT]
 handoff247 mcp    [PROJECT]
@@ -594,7 +676,14 @@ handoff247 trace  PROJECT [WORDS…] [--user TYPE] [--feature ID] [--asset NAME]
 
 - `trace` prints an answer and writes nothing. With words it finds the features a request is about; `--user` alone
   prints that user type's flow; no arguments at all prints the user types. `--json` gives the full answer, the same
-  one the MCP tool returns.
+  one the MCP tool returns. Options may come before or after the words. An empty question, an unknown `--user` or a
+  `--limit` below 1 ends with an error and exit code 2.
+- `report` writes only the standard report, to `./handoff/<project name>` unless `-o` says otherwise, and prints the
+  checklist score and the open findings. `--stdout` prints one form and writes nothing. With `--fail-on` the exit
+  code is 1 while a finding of that priority or above is open; the files are written all the same.
+- `--out` may be a sub-folder of the project but not the project folder itself; that is refused and nothing is
+  written. `--date` must be `YYYY-MM-DD`.
+- `mcp` with a folder that does not exist ends at start-up with an error and exit code 2.
 
 - For a folder of projects, `--summarize` keeps the summaries in `handoff/notes/<project>.summaries.json`, so the
   projects themselves are still not written to.
@@ -611,6 +700,31 @@ handoff247 trace  PROJECT [WORDS…] [--user TYPE] [--feature ID] [--asset NAME]
 - The user-context view follows **Python handlers** (Flask-style route decorators) and **SQL written as strings**.
   An ORM, Django URL patterns, and handlers in JavaScript, TypeScript or C# are not followed: those routes are listed
   with the role check found on the route itself, and the page says the handler was not analysed.
+- A Blueprint or APIRouter prefix is added to a route only when the blueprint and its registration are in the same
+  file and give one literal value. A prefix that is computed, conflicting, nested under another blueprint, given to
+  a name that is bound twice, or registered in another file is not guessed: the path is kept as declared, and a
+  route on a blueprint that is not registered in its own file is listed under *Not verified* with the remark that
+  the real URL may start with a prefix. The object a blueprint is registered on is taken to be the application. `add_url_rule` with a computed path, a lambda
+  or an imported view is not reported as a route.
+- Secret-looking values are not copied into the pack. A literal written to or compared with a secret-looking SQL
+  column (`password`, `token`, `api_key`, `hash`, …) is left out, and the table is still listed as read or written.
+  In a condition, a raised error or the text of an outside call that names something secret, string literals are
+  shown as `[value not copied]`; lookup keys such as `request.form['password']` stay. A harmless literal next to
+  such a word can be left out as well. The same holds for the default of a setting with such a name, for the
+  query values of a redirect, and for a message that names a secret and contains a word that reads as a value;
+  a message of ordinary words ("Wrong password") is kept, because it is what a user sees and asks about.
+- A role check inside a handler names a user type only in the plain form `if <role> != '<name>': abort(403)` or
+  `not in (...)`, on the role of the signed-in user (`session`, `current_user`, `g.user`, `request.user`), and
+  before any statement that can leave the handler. A helper call, a compound or nested condition, a check after an
+  early return or a check on another object derives no role: the route, and a page that only such a route renders,
+  are listed with *user type not derived*. A role read from a name the handler binds itself (`user = load(id)`)
+  names no user type either. Any refusal with 401 or 403 found anywhere in the handler is recorded: `abort`,
+  `raise HTTPException(...)`, `raise Forbidden`, `return …, 403`; a refusal written in another way is not seen.
+- Two routes that declare the same verb and path in different files or on different blueprints are kept as two
+  features, named with the file (`GET /list (admin.py)`). A link written as a literal path (`/list`) leads to both.
+- What counts as secret-looking is decided by names (`password`, `token`, `secret`, `api_key`, `pass`, `pin`, `otp`,
+  …), by the shape of well-known keys, and by credentials inside a URL. A value kept under a name that does not
+  say so (`code`, `signature`, `serial`) is copied like any other value.
 - A user type exists only where the code names a role. Access decided in middleware, in a base class, by the web
   server or by data (a permissions table) is not seen; such routes appear under `anyone` with that remark.
 - A button of a single-page app that a script wires up has no target in the page. It is listed with *not determined*,
@@ -622,6 +736,13 @@ handoff247 trace  PROJECT [WORDS…] [--user TYPE] [--feature ID] [--asset NAME]
 
 - Python is parsed with `ast`; the other languages use a comment/string-aware lexer plus patterns. Code that builds
   names at runtime (reflection, DI containers, string concatenation) is not followed.
+- A `.js`, `.mjs` or `.css` file with a licence banner in its first lines is treated as a vendored library when it
+  sits in a library-style folder (`static/`, `dist/`, `lib/`, …) or is 100 kB or larger, and fewer than half of the
+  other files of that language carry such a banner. It stays in FILES.md, tagged *vendored, inferred from licence
+  banner*; its dispatch tables are not turned into operations and it is left out of the reading order. Other facts
+  found in a vendored file, such as an MCP tool registration, are still listed.
+- Host names that occur only in data files (`.jsonl`, `.ndjson`, `.csv`, `.tsv`) are counted under *External hosts*
+  in HANDOVER.md, not listed.
 - Languages without an analyzer (Go, Rust, Java, …) are listed with line counts but not parsed yet.
 - MCP tool names from the C# SDK are derived from method names and marked `*`; confirm with the client's `tools/list`.
 - Diagrams are capped for readability (large folders collapse into one box; shared foundations lose their incoming arrows).
@@ -629,8 +750,17 @@ handoff247 trace  PROJECT [WORDS…] [--user TYPE] [--feature ID] [--asset NAME]
   variables, ports, hosts and tools switched off; switch them on in the legend.
 - Model summaries can be wrong: they are labelled, never counted as notes, and dropped when their file changes, but
   nobody has checked them. Codex is the only engine so far.
+- A folder of projects gets a report per project; there is no report across projects yet.
+- The report's diagrams are drawn by Mermaid from the network; printed without it, the report has no drawings.
 - A folder of projects gets a graph and a wiki per project. The index links them (`llms.txt`) but there is no single
   graph across projects yet.
+
+## Stability
+
+From 1.0 these are kept as they are, and a change that breaks one of them means a new major version: the commands
+and their options, the file names of a pack, the names and arguments of the MCP tools, and form 1 of the report
+(its sections, table ids and finding ids). What the analysers find can grow; a statement that turns out to be wrong
+is removed in any release. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Development
 
@@ -643,7 +773,11 @@ python -m handoff247 trace tests/fixtures/newsroom  # the user types of the test
 `tests/fixtures/mini` is a small fake app wired like PlayBookOS; every connection type the tool claims to find has an
 assertion in `tests/test_handoff.py`. `tests/fixtures/newsroom` is a small web application with three kinds of user;
 `UserContextTests` follows one user's action through the code, the data and the upload it changes, the next user's
-follow-up and the public page, and checks the lines the analysis points at in the fixture's own files. How the code is organised is in [docs/handoff](docs/handoff/README.md).
+follow-up and the public page, and checks the lines the analysis points at in the fixture's own files. `tests/test_report.py`
+checks the form of the standard report: every section for any project, the same tables in all three forms, markup
+and secret values kept out. The other `tests/test_*.py` files hold regression tests per module on small synthetic
+inputs. `tests/` has no `__init__.py`,
+so run the tests with `discover`. How the code is organised is in [docs/handoff](docs/handoff/README.md).
 
 ## License
 

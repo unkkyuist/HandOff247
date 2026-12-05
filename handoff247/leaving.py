@@ -30,6 +30,8 @@ HOST = re.compile(r"\bhttps?://([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-
 SKIP_HOSTS = {"example.com", "example.org", "example.net", "www.example.com", "www.w3.org", "json-schema.org",
               "schemas.microsoft.com", "schemas.xmlsoap.org", "schemas.openxmlformats.org", "img.shields.io"}
 SKIP_HOST_SUFFIX = (".example", ".invalid", ".test", ".localhost", ".example.com")
+# rows of data, not something the project calls: host names found only here are counted, not listed
+DATA_FILE_SUFFIX = (".jsonl", ".ndjson", ".csv", ".tsv")
 
 TODO = re.compile(r"(?:(?:^|[\s;{})])(?:#|//|/\*|<!--|--|::|[Rr][Ee][Mm]\b)\s*|^\s*\*\s*)(TODO|FIXME|HACK|XXX)\b[\s:(\])-]*(.*)")
 
@@ -158,12 +160,14 @@ def local_only(project: Project) -> list[dict] | None:
 def _scan(project: Project) -> dict:
     paths: dict[str, dict] = {}
     hosts: dict[str, dict] = {}
+    data_hosts: set[str] = set()
     todos, secrets, schedules = [], [], []
     for f in project.files:
         if not f.text or f.skipped or "vendored" in f.tags or f.path.rsplit("/", 1)[-1] == NOTES_FILE:
             continue
         in_code = f.category in ("code", "script", "web", "test", "config")
         workflow = f.path.lower().startswith(".github/workflows/")
+        data_file = f.path.lower().endswith(DATA_FILE_SUFFIX)
         for ln, line in enumerate(f.text.split("\n"), 1):
             if len(line) > 2000:
                 continue
@@ -185,6 +189,9 @@ def _scan(project: Project) -> dict:
                 for m in HOST.finditer(line):
                     host = m.group(1).lower()
                     if host in SKIP_HOSTS or host.endswith(SKIP_HOST_SUFFIX):
+                        continue
+                    if data_file:
+                        data_hosts.add(host)
                         continue
                     e = hosts.setdefault(host, {"host": host, "code": [], "docs": [], "count": 0})
                     e["count"] += 1
@@ -209,7 +216,11 @@ def _scan(project: Project) -> dict:
                 schedules.append({"file": f.path, "line": ln, "what": SCHEDULER.search(line).group(1).strip()})
     plist = sorted(paths.values(), key=lambda e: (not e["user"], not e["in_code"], -e["count"], e["path"].lower()))
     hlist = sorted(hosts.values(), key=lambda e: (not e["code"], -e["count"], e["host"]))
-    return {"machine_paths": plist, "hosts": hlist, "todos": todos, "secrets": secrets, "schedules": schedules}
+    out = {"machine_paths": plist, "hosts": hlist, "todos": todos, "secrets": secrets, "schedules": schedules}
+    data_only = len(data_hosts - set(hosts))
+    if data_only:                                       # key present only when something is left out of "hosts"
+        out["hosts_data_only"] = data_only
+    return out
 
 
 def _first_line(text: str) -> str:

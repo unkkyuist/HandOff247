@@ -12,7 +12,7 @@ source: "handoff247/wiki.py"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
 - **Kind of file:** code
-- **Lines:** 456
+- **Lines:** 462
 - **Source:** [handoff247/wiki.py](../../../../handoff247/wiki.py)
 
 **Notes from the previous owner**
@@ -21,7 +21,7 @@ source: "handoff247/wiki.py"
 
 **defines** →
 
-- `Wiki` · [handoff247/wiki.py:95](../../../../handoff247/wiki.py#L95)
+- `Wiki` · [handoff247/wiki.py:101](../../../../handoff247/wiki.py#L101)
 
 **imports** →
 
@@ -34,7 +34,7 @@ source: "handoff247/wiki.py"
 
 **refers to** →
 
-- [`README.md`](README.md.md) · [handoff247/wiki.py:266](../../../../handoff247/wiki.py#L266)
+- [`README.md`](README.md.md) · [handoff247/wiki.py:272](../../../../handoff247/wiki.py#L272)
 
 **is part of** ←
 
@@ -52,21 +52,21 @@ The LLM wiki: the ontology written out as small, interlinked Markdown pages that
 ## Defined here
 
 - `assign_pages` — function, [line 65](../../../../handoff247/wiki.py#L65) — Give every entity the pack-relative path of the wiki page that describes it.
-- `Wiki` — class, [line 95](../../../../handoff247/wiki.py#L95)
-- `Wiki.ctx` — method, [line 114](../../../../handoff247/wiki.py#L114) — The user-context sections, with links that work from ``page``.
-- `Wiki.href` — method, [line 120](../../../../handoff247/wiki.py#L120)
-- `Wiki.ref` — method, [line 123](../../../../handoff247/wiki.py#L123)
-- `Wiki.src` — method, [line 130](../../../../handoff247/wiki.py#L130)
-- `Wiki.front` — method, [line 133](../../../../handoff247/wiki.py#L133)
-- `Wiki.note` — method, [line 142](../../../../handoff247/wiki.py#L142)
-- `Wiki.relations` — method, [line 148](../../../../handoff247/wiki.py#L148)
-- `Wiki.body` — method, [line 172](../../../../handoff247/wiki.py#L172) — Summary, attributes, the owner's note and the relations of one entity.
-- `Wiki.entity_page` — method, [line 196](../../../../handoff247/wiki.py#L196)
-- `Wiki.list_page` — method, [line 232](../../../../handoff247/wiki.py#L232)
-- `Wiki.overview` — method, [line 253](../../../../handoff247/wiki.py#L253)
-- `Wiki.notes_page` — method, [line 291](../../../../handoff247/wiki.py#L291)
-- `Wiki.index` — method, [line 300](../../../../handoff247/wiki.py#L300)
-- `Wiki.line_summary` — method, [line 350](../../../../handoff247/wiki.py#L350)
-- `Wiki.agents` — method, [line 359](../../../../handoff247/wiki.py#L359)
-- `Wiki.llms_txt` — method, [line 412](../../../../handoff247/wiki.py#L412)
-- `Wiki.render` — method, [line 438](../../../../handoff247/wiki.py#L438) — Pack-relative path → text for every wiki file, llms.txt and llms-full.txt included.
+- `Wiki` — class, [line 101](../../../../handoff247/wiki.py#L101)
+- `Wiki.ctx` — method, [line 120](../../../../handoff247/wiki.py#L120) — The user-context sections, with links that work from ``page``.
+- `Wiki.href` — method, [line 126](../../../../handoff247/wiki.py#L126)
+- `Wiki.ref` — method, [line 129](../../../../handoff247/wiki.py#L129)
+- `Wiki.src` — method, [line 136](../../../../handoff247/wiki.py#L136)
+- `Wiki.front` — method, [line 139](../../../../handoff247/wiki.py#L139)
+- `Wiki.note` — method, [line 148](../../../../handoff247/wiki.py#L148)
+- `Wiki.relations` — method, [line 154](../../../../handoff247/wiki.py#L154)
+- `Wiki.body` — method, [line 178](../../../../handoff247/wiki.py#L178) — Summary, attributes, the owner's note and the relations of one entity.
+- `Wiki.entity_page` — method, [line 202](../../../../handoff247/wiki.py#L202)
+- `Wiki.list_page` — method, [line 238](../../../../handoff247/wiki.py#L238)
+- `Wiki.overview` — method, [line 259](../../../../handoff247/wiki.py#L259)
+- `Wiki.notes_page` — method, [line 297](../../../../handoff247/wiki.py#L297)
+- `Wiki.index` — method, [line 306](../../../../handoff247/wiki.py#L306)
+- `Wiki.line_summary` — method, [line 356](../../../../handoff247/wiki.py#L356)
+- `Wiki.agents` — method, [line 365](../../../../handoff247/wiki.py#L365)
+- `Wiki.llms_txt` — method, [line 418](../../../../handoff247/wiki.py#L418)
+- `Wiki.render` — method, [line 444](../../../../handoff247/wiki.py#L444) — Pack-relative path → text for every wiki file, llms.txt and llms-full.txt included.

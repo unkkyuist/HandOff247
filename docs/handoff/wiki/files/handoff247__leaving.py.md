@@ -12,7 +12,7 @@ source: "handoff247/leaving.py"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
 - **Kind of file:** code
-- **Lines:** 383
+- **Lines:** 394
 - **Source:** [handoff247/leaving.py](../../../../handoff247/leaving.py)
 
 **Notes from the previous owner**
@@ -21,7 +21,7 @@ source: "handoff247/leaving.py"
 
 **defines** →
 
-- [`handoff247/leaving.py:257`](../operations.md) · [handoff247/leaving.py:257](../../../../handoff247/leaving.py#L257)
+- [`handoff247/leaving.py:268`](../operations.md) · [handoff247/leaving.py:268](../../../../handoff247/leaving.py#L268)
 
 **imports** →
 
@@ -31,12 +31,12 @@ source: "handoff247/leaving.py"
 **refers to** →
 
 - [`HANDOFF.notes.md`](HANDOFF.notes.md.md) · [handoff247/leaving.py:18](../../../../handoff247/leaving.py#L18)
-- [`README.md`](README.md.md) · [handoff247/leaving.py:66](../../../../handoff247/leaving.py#L66)
-- [`pyproject.toml`](pyproject.toml.md) · [handoff247/leaving.py:239](../../../../handoff247/leaving.py#L239)
+- [`README.md`](README.md.md) · [handoff247/leaving.py:68](../../../../handoff247/leaving.py#L68)
+- [`pyproject.toml`](pyproject.toml.md) · [handoff247/leaving.py:250](../../../../handoff247/leaving.py#L250)
 
 **starts** →
 
-- [`git`](../commands.md) · [handoff247/leaving.py:73](../../../../handoff247/leaving.py#L73)
+- [`git`](../commands.md) · [handoff247/leaving.py:75](../../../../handoff247/leaving.py#L75)
 
 **is part of** ←
 
@@ -44,10 +44,13 @@ source: "handoff247/leaving.py"
 
 **is imported by** ←
 
-- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/cli.py:9](../../../../handoff247/cli.py#L9)
+- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/cli.py:10](../../../../handoff247/cli.py#L10)
+- [`handoff247/connect.py`](handoff247__connect.py.md) · [handoff247/connect.py:11](../../../../handoff247/connect.py#L11)
+- [`handoff247/handlers.py`](handoff247__handlers.py.md) · [handoff247/handlers.py:139](../../../../handoff247/handlers.py#L139)
 - [`handoff247/mcp.py`](handoff247__mcp.py.md) · [handoff247/mcp.py:27](../../../../handoff247/mcp.py#L27)
 - [`handoff247/pipeline.py`](handoff247__pipeline.py.md) · [handoff247/pipeline.py:6](../../../../handoff247/pipeline.py#L6)
-- [`handoff247/render_md.py`](handoff247__render_md.py.md) · [handoff247/render_md.py:7](../../../../handoff247/render_md.py#L7)
+- [`handoff247/render_md.py`](handoff247__render_md.py.md) · [handoff247/render_md.py:6](../../../../handoff247/render_md.py#L6)
+- [`handoff247/report.py`](handoff247__report.py.md) · [handoff247/report.py:19](../../../../handoff247/report.py#L19)
 - [`handoff247/summarize.py`](handoff247__summarize.py.md) · [handoff247/summarize.py:27](../../../../handoff247/summarize.py#L27)
 - [`handoff247/workspace.py`](handoff247__workspace.py.md) · [handoff247/workspace.py:16](../../../../handoff247/workspace.py#L16)
 
@@ -57,12 +60,12 @@ What the code alone cannot hand over: unfinished work, things that exist only on
 
 ## Defined here
 
-- `git_state` — function, [line 80](../../../../handoff247/leaving.py#L80) — State of the checkout the pack is generated from.
-- `local_only` — function, [line 127](../../../../handoff247/leaving.py#L127) — Files and folders Git ignores that are present in this checkout: the successor will not get them through the repository.
-- `prerequisites` — function, [line 228](../../../../handoff247/leaving.py#L228) — Runtimes and tool versions the project declares.
-- `commands_used` — function, [line 279](../../../../handoff247/leaving.py#L279) — Well-known command-line tools the project's scripts and configs start.
-- `secret_env` — function, [line 292](../../../../handoff247/leaving.py#L292)
-- `collect` — function, [line 300](../../../../handoff247/leaving.py#L300) — Fill ``project.links['leaving']``.
-- `start_known` — function, [line 319](../../../../handoff247/leaving.py#L319)
-- `readiness` — function, [line 325](../../../../handoff247/leaving.py#L325) — The handover checklist: one row per check, state 'ok', 'todo' or 'na' (cannot be known).
-- `score` — function, [line 381](../../../../handoff247/leaving.py#L381)
+- `git_state` — function, [line 82](../../../../handoff247/leaving.py#L82) — State of the checkout the pack is generated from.
+- `local_only` — function, [line 129](../../../../handoff247/leaving.py#L129) — Files and folders Git ignores that are present in this checkout: the successor will not get them through the repository.
+- `prerequisites` — function, [line 239](../../../../handoff247/leaving.py#L239) — Runtimes and tool versions the project declares.
+- `commands_used` — function, [line 290](../../../../handoff247/leaving.py#L290) — Well-known command-line tools the project's scripts and configs start.
+- `secret_env` — function, [line 303](../../../../handoff247/leaving.py#L303)
+- `collect` — function, [line 311](../../../../handoff247/leaving.py#L311) — Fill ``project.links['leaving']``.
+- `start_known` — function, [line 330](../../../../handoff247/leaving.py#L330)
+- `readiness` — function, [line 336](../../../../handoff247/leaving.py#L336) — The handover checklist: one row per check, state 'ok', 'todo' or 'na' (cannot be known).
+- `score` — function, [line 392](../../../../handoff247/leaving.py#L392)

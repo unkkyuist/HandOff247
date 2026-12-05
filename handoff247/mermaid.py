@@ -26,7 +26,10 @@ CLASSDEFS = [
 
 
 def esc(text: str) -> str:
-    text = str(text).replace('"', "#quot;").replace("<", "#lt;").replace(">", "#gt;")
+    # "#" and "&" first: Mermaid reads "#name;" and "&name;" in a label as an entity, so text that
+    # merely looks like one (a title written as "&lt;b&gt;") would be drawn as markup characters
+    text = str(text).replace("#", "#35;").replace("&", "#amp;")
+    text = text.replace('"', "#quot;").replace("<", "#lt;").replace(">", "#gt;")
     text = text.replace("*", "#42;").replace("_", "#95;").replace("`", "#96;")   # no accidental markdown
     return text.replace("|", "#124;").replace("\n", "<br/>")
 
@@ -106,7 +109,6 @@ def _apps(project: Project) -> list[dict]:
     """Runnable programs: build targets paired with their entry file, plus stand-alone entry files with modes."""
     L = project.links
     apps = []
-    entry_files = {e["file"] for e in L["entries"]}
     for bt in L["build_targets"]:
         d = posixpath.dirname(bt["file"])
         entry = next((e for e in L["entries"] if posixpath.dirname(e["file"]) == d and e["file"].endswith(".cs")), None)
@@ -175,7 +177,6 @@ def system_map(project: Project) -> Flow | None:
         http_routes = [r for r in L["routes"] if r["verb"] != "MCP"]
         if http_routes:
             http_id = fl.node("http", t("http_routes", n=len(http_routes)), "para", "iface", http_routes[0]["file"])
-        mcp_http = [r for r in L["routes"] if r["verb"] == "MCP"]
         for r in L["routes"]:
             for mname in r["modes"]:
                 if mname in mode_ids:
@@ -470,18 +471,27 @@ def users_map(project: Project, max_screens: int = 40) -> Flow | None:
     """Screens grouped by who sees them, joined through the states and files that pass work
     from one user type to the next."""
     from .explore import Explorer, applies
+    from .journeys import ANYONE
     ex = Explorer(project)
     j = ex.j
-    pages = [s for s in j["screens"] if s["routes"] or (s["kind"] == "page without a known route" and (s["terms"] or s["calls"]))]
+    pages =[s for s in j["screens"] if s["routes"] or (s["kind"] == "page without a known route" and (s["terms"] or s["calls"]))]
     if not pages:
         return None
     fl = Flow("LR")
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for s in pages[:max_screens]:
-        groups[tuple(ex.who_sees(s["id"]))].append(s)
+        who = ex.who_sees(s["id"])
+        # every unguarded route that shows the screen stops on a condition in its handler: not "anyone"
+        underived = bool(s.get("access_not_derived") or []) and ANYONE in who
+        if underived:
+            who = [u for u in who if u != ANYONE]
+        groups[(tuple(who), underived)].append(s)
     node: dict[str, str] = {}
-    for who, items in groups.items():
-        with fl.group("|".join(who), "seen by " + ", ".join(who)):
+    for (who, underived), items in groups.items():
+        title = "seen by " + ", ".join(who)
+        if underived:
+            title = (title + " and a user type not derived") if who else "user type not derived"
+        with fl.group("|".join(who) + ("|not derived" if underived else ""), title):
             for s in items:
                 label = (s["title"] + "\n" if s["title"] else "") + display(s["id"], project)
                 node[s["id"]] = fl.node("screen:" + s["id"], label, "rect", "iface", s["id"])

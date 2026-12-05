@@ -19,7 +19,8 @@ import re
 from .journeys import ANYONE, SIGNED_IN, empty
 
 CAVEAT = ("This is what the code does and under which conditions, read without running it. It does not tell which "
-          "condition applied to this user: check the live data, settings and logs at the points listed under `check`.")
+          "condition applied to this user: check the live data, settings and logs at the points each feature lists "
+          "as what to check.")
 STOP = {"the", "a", "an", "is", "are", "was", "be", "to", "of", "in", "on", "it", "my", "me", "i", "we", "you", "and",
         "or", "but", "not", "no", "can", "cannot", "cant", "t", "s", "do", "does", "did", "that", "this", "there",
         "with", "for", "at", "by", "from", "have", "has", "when", "what", "where", "why", "how", "please", "so"}
@@ -85,11 +86,94 @@ class Explorer:
         self.chains = j.get("chains", {})
 
     # ------------------------------------------------------------ small helpers
-    def who(self, fid: str) -> list[str]:
+    def _listed_for(self, fid: str) -> list[str]:
+        """The user types a feature is listed under; used to match, never shown."""
         f = self.features[fid]
         return list(f["roles"]) or [SIGNED_IN if f["signed_in"] or f["permissions"] else ANYONE]
 
+    def inline_checks(self, fid: str) -> list[dict]:
+        """Conditions in the handler that stop with abort(401/403) and for which no user type was derived."""
+        f = self.features[fid]
+        if f["roles"] or f["signed_in"] or f["permissions"]:
+            return []
+        return list(f.get("inline_checks") or [])
+
+    def who(self, fid: str) -> list[str]:
+        checks = self.inline_checks(fid)
+        if checks:                                      # not open to anyone, and not a derived user type either
+            c = checks[0]
+            return [f"user type not derived (a condition in the handler stops with abort(401/403) at {c['file']}:{c['line']})"]
+        return self._listed_for(fid)
+
+    def access_note(self, fid: str) -> str:
+        """What must be said wherever such a feature is listed under ``anyone``; empty when nothing needs saying."""
+        checks = self.inline_checks(fid)
+        if not checks:
+            return ""
+        at = ", ".join(f"{c['file']}:{c['line']}" for c in checks[:3])
+        return f"a condition in the handler stops with abort(401/403) at {at}; the user type it admits was not derived"
+
+    def feature_gaps(self, fid: str) -> list[dict]:
+        """The gaps the model recorded at the place of this feature's route, e.g. that the route is declared
+        on a blueprint whose URL prefix was not applied. A gap is matched on the file and line of the route,
+        not on its wording: a feature id can be qualified, and two routes can share a path. Only when several
+        routes are declared at the same place does the text decide, and then a gap goes to the feature
+        whose id it starts with (the longest one), or to all of them when it names none.
+        What the feature card states in its own words is left out."""
+        f = self.features[fid]
+        if not f.get("file"):
+            return []
+        here = sorted((x["id"] for x in self.j["features"] if x.get("file") == f["file"] and x.get("line") == f["line"]),
+                      key=len, reverse=True)
+        out = []
+        for g in self.j["gaps"]:
+            if g.get("file") != f["file"] or g.get("line") != f["line"]:
+                continue
+            what = g["what"]
+            named = next((x for x in here if what.startswith((x + ":", x + " "))), None) if len(here) > 1 else fid
+            if named not in (None, fid):
+                continue                                # at the same place, but about another route
+            if not f.get("analysed", True) and "the handler was not analysed" in what:
+                continue
+            out.append(g)
+        return out
+
+    def _not_derived(self, sid: str) -> list[str]:
+        """The features the model lists in ``screen["access_not_derived"]``: every route that shows the screen
+        without a role check stops on such a condition. The one source for every screen note below."""
+        return list((self.screens.get(sid) or {}).get("access_not_derived") or []) if sid else []
+
+    def screen_access_note(self, sid: str) -> str:
+        """What stands in place of ``anyone`` wherever such a screen is shown; empty when nothing needs saying.
+        The same sentence as ``who`` gives for the first listed feature."""
+        listed = self._not_derived(sid)
+        if not listed:
+            return ""
+        checks = (self.features.get(listed[0]) or {}).get("inline_checks") or []
+        at = f" at {checks[0]['file']}:{checks[0]['line']}" if checks else ""
+        return f"user type not derived (a condition in the handler stops with abort(401/403){at})"
+
+    def screen_note(self, sid: str) -> str:
+        """The longer note for such a screen: each listed feature with the place of its condition."""
+        listed = self._not_derived(sid)
+        return "; ".join(f"{fid}: {self.access_note(fid)}" for fid in listed
+                         if fid in self.features and self.access_note(fid)) or self.screen_access_note(sid)
+
+    def seen_by(self, sid: str) -> list[str]:
+        """``who_sees`` worded for display: the note stands where an unqualified ``anyone`` would."""
+        s = self.screens[sid]
+        if s["roles"] or s["signed_in"] or s["open"] or s["kind"] == "page without a known route":
+            note = self.screen_access_note(sid)
+            return [note if u == ANYONE and note else u for u in self.who_sees(sid)]
+        out = []                                        # a layout or partial: whoever sees the screens built on it
+        for child in s["extended_by"] + s["included_by"]:
+            for u in self.seen_by(child):
+                if u not in out:
+                    out.append(u)
+        return out
+
     def who_sees(self, sid: str) -> list[str]:
+        """The user types a screen is listed under; used to match. ``seen_by`` is what is shown."""
         s = self.screens[sid]
         out = list(s["roles"])
         if s["signed_in"]:
@@ -118,19 +202,24 @@ class Explorer:
                     out.append(t)
         return out
 
-    def triggers(self, fid: str) -> list[dict]:
-        """Where on which screen a user starts this feature."""
+    def triggers(self, fid: str, match: bool = False) -> list[dict]:
+        """Where on which screen a user starts this feature. ``seen_by`` is worded for display;
+        with ``match`` it holds the names a screen is listed under instead."""
+        sees = self.who_sees if match else self.seen_by
         out = []
         for t in self.j["terms"]:
             if fid in t["leads_to"] and t["kind"] in ("link", "button"):
                 out.append({"screen": t["screen"], "term": t["text"], "kind": t["kind"],
                             "file": t["file"], "line": t["line"], "shown_when": t["conditions"],
-                            "seen_by": t["roles"] or self.who_sees(t["screen"]), "method": t["method"]})
+                            "seen_by": t["roles"] or sees(t["screen"]), "method": t["method"]})
         for s in self.j["screens"]:
             for c in s["calls"]:
                 if c["feature"] == fid:
                     out.append({"screen": s["id"], "term": "", "kind": "script call", "file": c["file"], "line": c["line"],
-                                "shown_when": [], "seen_by": self.who_sees(s["id"]), "method": ""})
+                                "shown_when": [], "seen_by": sees(s["id"]), "method": ""})
+        for row in out:
+            if not match and self.screen_access_note(row["screen"]) in row["seen_by"]:
+                row["access_not_derived"] = self.screen_note(row["screen"])
         return out
 
     def label(self, fid: str) -> str:
@@ -169,8 +258,10 @@ class Explorer:
                            "read_at": {"file": t["file"], "line": t["line"], "via": ""},
                            "inferred": "the condition names the same column and value; that it reads the same rows was not traced"}
                     if t["where"] == "template":
-                        row.update({"to_feature": "", "to_screens": [t["screen"]], "to_user_types": self.who_sees(t["screen"]),
+                        row.update({"to_feature": "", "to_screens": [t["screen"]], "to_user_types": self.seen_by(t["screen"]),
                                     "controls": t["text"]})
+                        if self.screen_access_note(t["screen"]) in row["to_user_types"]:
+                            row["access_not_derived"] = self.screen_note(t["screen"])
                     else:
                         row.update({"to_feature": target, "to_screens": [], "to_user_types": self.who(target),
                                     "outcome": t.get("outcome", "")})
@@ -193,10 +284,22 @@ class Explorer:
     def users(self) -> dict:
         rows = []
         for u in self.j["user_types"]:
-            rows.append({"user_type": u["name"], "kind": u["kind"],
-                         "told_by": u["evidence"][:4] if u["kind"] != "anyone" else "no role check was found on these routes",
-                         "screens": [{"screen": s, "title": self.screens[s]["title"]} for s in u["screens"]],
-                         "can_do": [{"feature": fid, "called": self.label(fid)} for fid in u["features"]],
+            told = u["evidence"][:4]
+            if u["kind"] == "anyone":
+                told = "no role check was found on these routes"
+                checked = [fid for fid in u["features"] if self.access_note(fid)]
+                if checked:                             # listed here, but not open to anyone without qualification
+                    at = ", ".join(f"{c['file']}:{c['line']}" for fid in checked[:4] for c in self.inline_checks(fid)[:1])
+                    more = f" and {len(checked) - 4} more" if len(checked) > 4 else ""
+                    told += (f"; {len(checked)} of the {len(u['features'])} {'has' if len(checked) == 1 else 'have'} a condition in "
+                             f"the handler that stops with abort(401/403) at {at}{more}, and the user type it admits was not derived")
+            rows.append({"user_type": u["name"], "kind": u["kind"], "told_by": told,
+                         "screens": [{"screen": s, "title": self.screens[s]["title"],
+                                      **({"access_not_derived": self.screen_access_note(s)}
+                                         if u["kind"] == "anyone" and self.screen_access_note(s) else {})} for s in u["screens"]],
+                         "can_do": [{"feature": fid, "called": self.label(fid),
+                                     **({"access_not_derived": self.access_note(fid)} if self.access_note(fid) else {})}
+                                    for fid in u["features"]],
                          "note": self.notes.get(f"User: {u['name']}") if self.notes else ""})
         return {"user_types": rows, "screens_total": len(self.j["screens"]), "features_total": len(self.j["features"]),
                 "reminder": "These are the user types of the analysed application, not access levels of this tool: "
@@ -226,7 +329,7 @@ class Explorer:
                     row["external"] = t["external"]
                 for fid in t["leads_to"]:
                     f = self.features[fid]
-                    if u["name"] not in self.who(fid) and ANYONE not in self.who(fid):
+                    if u["name"] not in self._listed_for(fid) and ANYONE not in self._listed_for(fid):
                         row.setdefault("needs_other_user_type", self.who(fid))
                     hand = self.handoffs_from(fid, t["method"])
                     if hand:
@@ -234,17 +337,26 @@ class Explorer:
                             {"user_types": h["to_user_types"], "screens": h["to_screens"], "feature": h["to_feature"],
                              "because": h["because"], "inferred": True} for h in hand)
                     row.setdefault("implemented_in", []).append({"feature": fid, "file": f["file"], "line": f["line"],
-                                                                 "handler": f["handler"]})
+                                                                 "handler": f["handler"],
+                                                                 **({"access_not_derived": self.access_note(fid)}
+                                                                    if self.access_note(fid) else {})})
                 items.append(row)
-            screens.append({"screen": sid, "title": s["title"], "opened_by": [r for r in s["routes"] if u["name"] in self.who(r)],
-                            "also_seen_by": [x for x in self.who_sees(sid) if x != u["name"]],
+            screens.append({"screen": sid, "title": s["title"], "opened_by": [r for r in s["routes"] if u["name"] in self._listed_for(r)],
+                            # for ``anyone`` itself the note is carried by ``access_not_derived``, not as another viewer
+                            "also_seen_by": [x for x in self.seen_by(sid) if x != u["name"]
+                                             and not (u["kind"] == "anyone" and x == self.screen_access_note(sid))],
+                            **({"access_not_derived": self.screen_note(sid)} if self.screen_note(sid) else {}),
                             "layout": self.chains.get(sid, [sid])[1:], "can_do_here": items,
                             "fields": [{"label": t["text"], "field": t.get("field", ""), "line": t["line"]}
                                        for t in self.screen_terms(sid, own_only=True) if t["kind"] == "field"],
                             "assets": s["assets"]})
         other = [fid for fid in u["features"] if not any(fid in s["opened_by"] for s in screens)]
         return {"user_type": u["name"], "kind": u["kind"], "told_by": u["evidence"], "screens": screens,
-                "features_without_a_screen_of_their_own": [{"feature": fid, "called": self.label(fid)} for fid in other],
+                "features_with_access_not_derived": [{"feature": fid, "called": self.label(fid), "note": self.access_note(fid)}
+                                                     for fid in u["features"] if self.access_note(fid)],
+                "features_without_a_screen_of_their_own": [{"feature": fid, "called": self.label(fid),
+                                                            **({"access_not_derived": self.access_note(fid)}
+                                                               if self.access_note(fid) else {})} for fid in other],
                 "receives_from_others": [h for fid in u["features"] for h in self.handoffs_to(fid) if u["name"] not in h["from_user_types"]],
                 "other_user_types": [x["name"] for x in self.j["user_types"] if x["name"] != u["name"]],
                 "note": self.notes.get(f"User: {u['name']}") if self.notes else "", "how_to_read": CAVEAT}
@@ -261,12 +373,16 @@ class Explorer:
         for t in self.triggers(fid):
             cond = f", shown when `{'` and `'.join(t['shown_when'])}`" if t["shown_when"] else ""
             what = f'{t["kind"]} "{t["term"]}"' if t["term"] else (t["kind"] if t["kind"] == "script call" else f'{t["kind"]} whose text is set at run time')
-            steps.append({"seq": -3, "step": f"{', '.join(t['seen_by'])}: {what} on {t['screen']}{cond}", "file": t["file"], "line": t["line"]})
+            steps.append({"seq": -3, "step": f"{', '.join(t['seen_by'])}: {what} on {t['screen']}{cond}",
+                          "file": t["file"], "line": t["line"]})
         if f["roles"] or f["signed_in"] or f["permissions"]:
             need = ("role " + " or ".join(f["roles"])) if f["roles"] else ("permission " + ", ".join(f["permissions"]) if f["permissions"] else "a signed-in user")
             for ev in f["access_evidence"][:2]:
                 steps.append({"seq": -2, "step": f"the route lets through {need} ({ev['text']})", "file": ev["file"], "line": ev["line"]})
         steps.append({"seq": -1, "step": f"{f['id']} runs `{f['handler'] or 'its handler'}`", "file": f["file"], "line": f["line"]})
+        for c in self.inline_checks(fid):
+            steps.append({"seq": -0.5, "step": f"a condition in the handler stops with abort(401/403) ({c['text']}); "
+                                               "the user type it admits was not derived", "file": c["file"], "line": c["line"]})
         if f["analysed"]:
             for x in f["fields"]:
                 kind = {"file": "the uploaded file", "form": "the form field", "query": "the query parameter", "json": "the JSON field"}[x["source"]]
@@ -343,12 +459,21 @@ class Explorer:
         unverified = []
         if not f["analysed"]:
             unverified.append("the handler was not analysed (only Python handlers are followed), so what it reads and writes is unknown")
-        if not f["roles"] and not f["signed_in"] and not f["permissions"]:
+        inline = self.inline_checks(fid)
+        for c in inline:
+            unverified.append(f"a condition in the handler stops with abort(401/403) at {c['file']}:{c['line']} ({c['text']}); "
+                              "the user type it admits was not derived")
+        if not inline and not f["roles"] and not f["signed_in"] and not f["permissions"]:
             unverified.append("no access check was found on the route; a check made in middleware or a base class would not be seen")
+        for g in self.feature_gaps(fid):                # e.g. the real URL may start with a prefix that was not applied
+            what = g["what"][len(fid) + 1:].lstrip() if g["what"].startswith(fid + ":") else g["what"]
+            unverified.append(f"{what} ({g['file']}:{g['line']})")
         for d in f["unread_decorators"]:
             unverified.append(f"{d['text']} also wraps the handler and was not read as an access check ({d['file']}:{d['line']})")
         for d in f["dynamic"]:
-            unverified.append(f"{d['what']}: {d['text']} ({d['file']}:{d['line']})")
+            verb = d.get("verb") or ""
+            ran = f" - runs {'an' if verb[:1] in 'AEIOU' else 'a'} {verb} built at run time (not read)" if verb else ""
+            unverified.append(f"{d['what']}: {d['text']}{ran} ({d['file']}:{d['line']})")
         if not self.triggers(fid):
             unverified.append("no link, button or script call that starts this feature was found on a screen")
         if f["analysed"] and not f["sql"] and not f["files"] and not f["renders"]:
@@ -366,9 +491,11 @@ class Explorer:
             code.append({"what": f"`{c['func']}`", "file": c["def_file"], "line": c["def_line"], "called_at": f"{c['file']}:{c['line']}",
                          "shared_with": len(self.functions[key]["features"]) - 1})
         return {"feature": fid, "called": self.label(fid), "user_types": self.who(fid),
-                "access": {"roles": f["roles"], "permissions": f["permissions"], "signed_in": f["signed_in"], "evidence": f["access_evidence"]},
+                "access": {"roles": f["roles"], "permissions": f["permissions"], "signed_in": f["signed_in"], "evidence": f["access_evidence"],
+                           "inline_checks": inline},
                 "started_from": self.triggers(fid),
-                "shows": [{"screen": r["screen"], "title": self.screens[r["screen"]]["title"], "also_seen_by": self.who_sees(r["screen"])}
+                "shows": [{"screen": r["screen"], "title": self.screens[r["screen"]]["title"], "also_seen_by": self.seen_by(r["screen"]),
+                           **({"access_not_derived": self.screen_note(r["screen"])} if self.screen_note(r["screen"]) else {})}
                           for r in f["renders"] if r.get("screen")],
                 "normal_flow": steps,
                 "branches": [{"when": b["test"], "then": b["outcome"], "file": b["file"], "line": b["line"], "via": b["via"]} for b in f["branches"]],
@@ -433,7 +560,7 @@ class Explorer:
         for c in cand.values():
             f = self.features[c["feature"]]
             who = self.who(c["feature"])
-            sees = sorted({u for t in self.triggers(c["feature"]) for u in t["seen_by"]})
+            sees = sorted({u for t in self.triggers(c["feature"], match=True) for u in t["seen_by"]})
             row = {"feature": c["feature"], "called": self.label(c["feature"]), "score": round(c["score"], 2), "matched": c["matched"][:6],
                    "user_types": who, "started_from": sorted({t["screen"] for t in self.triggers(c["feature"])}),
                    "shows": [r["screen"] for r in f["renders"] if r.get("screen")],
@@ -441,7 +568,7 @@ class Explorer:
                    "hands_over_to": [{"user_types": h["to_user_types"], "to": h["to_screens"] or [h["to_feature"]],
                                       "because": h["because"]} for h in self.handoffs_from(c["feature"])][:4]}
             if wanted:
-                names = [w.lower() for w in who + sees]
+                names = [w.lower() for w in self._listed_for(c["feature"]) + sees]
                 row["for_this_user_type"] = wanted in names or ANYONE in names
             out.append(row)
         # the requester's own features come forward, but a clearly better match elsewhere still leads
@@ -449,16 +576,31 @@ class Explorer:
         if len(out) > 1 and out[0]["score"] > 0 and len({r["called"] for r in out[:limit]}) < len(out[:limit]):
             for r in out[:limit]:                       # same words in several places: say what tells them apart
                 r["tell_apart"] = f"{', '.join(r['user_types'])}; from {', '.join(r['started_from']) or 'no screen found'}; {r['implemented_in']}"
+        grouped: dict[tuple, dict] = {}                 # the same label on several pages is one answer with its places
+        for t in loose["terms"]:
+            g = grouped.setdefault((t["on_screen"], t["kind"]), {**t, "places": 0, "files": []})
+            g["places"] += 1
+            at = f"{t['file']}:{t['line']}"
+            if at not in g["files"] and len(g["files"]) < 6:
+                g["files"].append(at)
+        loose_terms = [g if g["places"] > 1 else {k: v for k, v in g.items() if k not in ("places", "files")}
+                       for g in grouped.values()]
         result = {"query": text, "words_used": query, "candidates": out[:limit], "more_candidates": max(0, len(out) - limit),
                   "also_matched": {k: v for k, v in (("assets", assets), ("data", data), ("screens_without_route", loose["screens"]),
-                                                      ("terms_without_feature", loose["terms"][:6])) if v},
+                                                      ("terms_without_feature", loose_terms[:6])) if v},
                   "next": "open a candidate with the feature id to see its flow, branches, hand-overs and what to check",
                   "how_to_read": CAVEAT}
         if wanted and wanted not in {u.lower() for u in self.users_by_name}:
             result["note"] = f"user type {user!r} is not one the code distinguishes; known: {', '.join(self.users_by_name) or 'none found'}"
-        if not out:
+        if not out and (loose["terms"] or loose["screens"]):
+            result["not_found"] = ("no feature (route) matched these words. The terms or screens listed as also matched contain "
+                                   "them, but no handler was linked to them; the action may be done by a script.")
+        elif not out:
             result["not_found"] = ("no term, screen or route matched these words. The words on screen may come from data or from "
                                    "a script; try the exact label, or start from the user type.")
+        elif out[0]["score"] < 1.0 and not any("on_screen" in m for m in out[0]["matched"]):
+            result["weak_match"] = ("matched only a route path, handler name or page title, not words found on a control; "
+                                    "treat the candidates as places to look, not as the answer")
         elif out[0]["score"] < 1.0:
             result["weak_match"] = "only partial word matches; treat the candidates as places to look, not as the answer"
         return result
@@ -477,14 +619,15 @@ class Explorer:
         for a in hits[:6]:
             def rows(key: str) -> list[dict]:
                 return [{**r, "user_types": self.who(r["feature"]), "called": self.label(r["feature"])} for r in a[key]]
-            affected = sorted({u for sid in a["screens"] for u in self.who_sees(sid)})
+            affected = sorted({u for sid in a["screens"] for u in self.seen_by(sid)})
             item = {"asset": a["id"], "kind": a["kind"], "name": a["name"],
                     "comes_from": {"picked_with": a.get("picked_with", []), "registered_by": rows("registered_by"),
                                    "written_by": rows("written_by")},
                     "stored_or_transformed_by": rows("stored_by"), "linked_data": a["columns"],
                     "delivered_by": rows("served_by"), "deleted_by": rows("deleted_by"),
-                    "appears_on": [{"screen": sid, "seen_by": self.who_sees(sid),
-                                    "through_layout": next((t["layout"] for t in a.get("through_layout", []) if t["screen"] == sid), "")}
+                    "appears_on": [{"screen": sid, "seen_by": self.seen_by(sid),
+                                    "through_layout": next((t["layout"] for t in a.get("through_layout", []) if t["screen"] == sid), ""),
+                                    **({"access_not_derived": self.screen_note(sid)} if self.screen_note(sid) else {})}
                                    for sid in a["screens"]],
                     "used_in": a["used_in"],
                     "if_replaced_or_deleted": {"screens": a["screens"], "user_types": affected,
@@ -509,6 +652,13 @@ class Explorer:
         f = self.p.file(path)
         if not f:
             raise KeyError(f"{path!r} is not a file of this project")
+        if line and f.lines and line > f.lines:
+            raise KeyError(f"{path} has only {f.lines} lines")
+        if symbol and f.lang == "python":
+            known = {s.name for s in f.symbols} | {feat["handler"] for feat in self.j["features"] if feat["file"] == path} \
+                | {c["func"] for feat in self.j["features"] for c in feat["calls"] if c["def_file"] == path}
+            if known and symbol not in known:           # nothing read from the file: cannot tell, so do not refuse
+                raise KeyError(f"no function {symbol!r} found in {path}")
         direct: dict[str, list[str]] = {}
 
         def add(fid: str, why: str) -> None:
@@ -570,8 +720,23 @@ class Explorer:
                         if x["file"] == path and line and x["line"] == line:
                             add(feat["id"], f"runs line {line}" + (f" through {x['via']}" if x["via"] else ""))
             if f.lang == "python" and not direct and not screens:
-                notes.append("no route reaches this code through calls the analysis could follow; "
-                             "callers that go through a class instance, a registry or a string are not seen")
+                funcs = [s for s in f.symbols if s.kind in ("function", "method")]
+                spans = [(s.line, s.end_line) for s in funcs if s.end_line]
+                for feat in self.j["features"]:
+                    if feat["file"] == path:
+                        spans.append((feat["line"] - 3, feat.get("end_line", feat["line"])))
+                    spans += [(c["def_line"], c["end_line"]) for c in feat["calls"] if c["def_file"] == path]
+                if line and not any(a <= line <= b for a, b in spans):
+                    # "no route reaches it" would be a statement about code that was never followed
+                    if funcs and all(s.end_line for s in funcs):
+                        notes.append(f"line {line} is outside every function the analysis read (imports, constants, setup); "
+                                     "which routes depend on it was not analysed")
+                    else:
+                        notes.append(f"line {line} is not inside a handler or a function a route was seen to call; "
+                                     "which routes depend on it was not analysed")
+                else:
+                    notes.append("no route reaches this code through calls the analysis could follow; "
+                                 "callers that go through a class instance, a registry or a string are not seen")
         rows = []
         users: list[str] = []
         for fid, why in direct.items():
@@ -589,11 +754,14 @@ class Explorer:
                 if u not in users:
                     users.append(u)
         for sid in screens:
-            for u in self.who_sees(sid):
+            for u in self.seen_by(sid):
                 if u not in users:
                     users.append(u)
         return {"file": path, **({"line": line} if line else {}), **({"symbol": symbol} if symbol else {}),
-                "features": rows, "screens": [{"screen": sid, "why": why, "seen_by": self.who_sees(sid)} for sid, why in screens.items()],
+                "features": rows,
+                "screens": [{"screen": sid, "why": why, "seen_by": self.seen_by(sid),
+                             **({"access_not_derived": self.screen_note(sid)} if self.screen_note(sid) else {})}
+                            for sid, why in screens.items()],
                 "user_types_affected": users,
                 "not_verified": notes + ["only calls that name a project function directly are followed; dynamic dispatch is not",
                                          "this lists who can be affected, not whether a given change breaks them"]}
@@ -612,6 +780,19 @@ class Explorer:
             for key in self.notes.order:
                 if key.startswith("Topic: ") and self.notes.get(key):
                     topics[key[7:]] = self.notes.get(key)
+        uses = []
+        for u in self.j["user_types"]:
+            row = {"user_type": u["name"], "screens": len(u["screens"]), "features": len(u["features"])}
+            checked = sum(1 for fid in u["features"] if self.access_note(fid))
+            if checked:                                 # counted under anyone, but not open to anyone without qualification
+                row["access_not_derived"] = (f"{checked} of these features {'has' if checked == 1 else 'have'} a condition in the "
+                                             "handler that stops with abort(401/403); the user type it admits was not derived")
+            behind = sum(1 for sid in u["screens"] if self.screen_access_note(sid)) if u["kind"] == "anyone" else 0
+            if behind:                                  # counted under anyone, but shown by no route without such a condition
+                said = f"{behind} of these screens {'is' if behind == 1 else 'are'} shown only by a route with"
+                row["access_not_derived"] = f"{row['access_not_derived']}; {said} such a condition" if checked else (
+                    f"{said} a condition in the handler that stops with abort(401/403); the user type it admits was not derived")
+            uses.append(row)
         out = {
             "project": self.p.name,
             "what_it_is": {"from_the_previous_owner": note, "from_the_readme": readme.summary if readme else ""},
@@ -623,7 +804,7 @@ class Explorer:
             "interfaces": {"http_routes": len(L.get("routes", [])), "mcp_tools": [t["name"] for t in L.get("mcp_tools", [])][:40],
                            "operations": sum(len(tb["ops"]) for tb in L.get("tables", []))},
             "settings": sorted(k for k, v in L.get("env", {}).items() if not v.get("system"))[:40],
-            "who_uses_it": [{"user_type": u["name"], "screens": len(u["screens"]), "features": len(u["features"])} for u in self.j["user_types"]],
+            "who_uses_it": uses,
             "screens": len(self.j["screens"]), "data": [d["id"] for d in self.j["data"]],
             "assets": {k: sum(1 for a in self.j["assets"] if a["kind"] == k) for k in ("uploaded", "generated", "external", "static")},
             "notes_from_the_previous_owner": topics,
@@ -676,12 +857,22 @@ def format_find(result: dict) -> str:
             if "on_screen" in m:
                 cond = f" (shown when {' and '.join(m['shown_when'])})" if m.get("shown_when") else ""
                 s.append(f"   matched {m['kind']} \"{m['on_screen']}\" at {m['file']}:{m['line']}{cond}")
+            elif "route" in m:
+                s.append(f"   matched route or handler name: {m['route']} ({m['handler']}) at {m['file']}:{m['line']}")
+            elif "screen_title" in m:
+                s.append(f"   matched page title \"{m['screen_title']}\" ({m['screen']})")
         for h in c["hands_over_to"]:
             s.append(f"   then: {', '.join(h['user_types'])} at {', '.join(h['to'])}, because {h['because']} (inferred)")
         s.append("")
     for k, v in result["also_matched"].items():
-        s.append(f"also matched {k.replace('_', ' ')}: " + "; ".join(str(next(iter(x.values()))) for x in v[:8]))
-    s += ["", result["how_to_read"]]
+        shown = [str(next(iter(x.values()))) + (f" ({x['places']} places: {', '.join(x['files'])})" if x.get("places", 1) > 1 else "")
+                 for x in v[:8]]
+        s.append(f"also matched {k.replace('_', ' ')}: " + "; ".join(shown))
+    if result["candidates"]:
+        # the candidates carry no check list; the feature card does
+        s += ["", result["how_to_read"].rstrip(".") + ": `handoff247 trace <project> --feature \"<route>\"`."]
+    while s and not s[-1]:
+        s.pop()
     return "\n".join(s)
 
 

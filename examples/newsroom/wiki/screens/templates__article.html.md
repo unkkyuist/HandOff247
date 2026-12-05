@@ -19,7 +19,7 @@ source: "templates/article.html"
 
 - [`static/logo.svg`](../assets/static__logo.svg.md) (through the layout templates/base.html) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
 - [`static/paper.png`](../assets/static__paper.png.md) (through the layout templates/base.html) · [static/site.css:2](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/static/site.css#L2)
-- [`upload:cover`](../assets/upload-cover.md) (<img>) · [templates/article.html:9](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/article.html#L9)
+- [`upload:cover`](../assets/upload-cover.md) (&lt;img>) · [templates/article.html:9](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/article.html#L9)
 
 **is defined in** ←
 
@@ -27,9 +27,9 @@ source: "templates/article.html"
 
 **is seen by** ←
 
-- [`anyone`](../users/anyone.md) (GET /articles/<int:article_id>) · [app.py:28](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L28)
-- [`author`](../users/author.md) (GET /preview/<int:article_id>) · [app.py:126](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L126)
-- [`editor`](../users/editor.md) (GET /preview/<int:article_id>) · [app.py:126](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L126)
+- [`anyone`](../users/anyone.md) (GET /articles/&lt;int:article_id>) · [app.py:28](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L28)
+- [`author`](../users/author.md) (GET /preview/&lt;int:article_id>) · [app.py:126](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L126)
+- [`editor`](../users/editor.md) (GET /preview/&lt;int:article_id>) · [app.py:126](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L126)
 
 **is shown by** ←
 

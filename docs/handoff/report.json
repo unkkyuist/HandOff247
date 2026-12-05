@@ -1,0 +1,5056 @@
+{
+ "schema": "handoff247.report/1",
+ "generator": "HandOff247",
+ "version": "1.0.0",
+ "generated": "2026-12-04",
+ "title": "Hand-over report: HandOff247",
+ "project": {
+  "name": "HandOff247",
+  "source": "https://github.com/unkkyuist/HandOff247@0c8200c",
+  "commit": "0c8200c",
+  "branch": "main",
+  "notes_file": "HANDOFF.notes.md"
+ },
+ "summary": {
+  "readiness": {
+   "ready": 12,
+   "total": 13
+  },
+  "findings": {
+   "High": 1,
+   "Medium": 0,
+   "Low": 0
+  },
+  "figures": {
+   "Files": 64,
+   "Lines": 21946,
+   "Languages": 1,
+   "Run modes": 0,
+   "Operations": 42,
+   "HTTP routes": 0,
+   "MCP tools": 0,
+   "Settings": 0,
+   "User types": 0,
+   "Screens": 0,
+   "Features": 0,
+   "Data tables": 0
+  }
+ },
+ "findings": [
+  {
+   "id": "HO-06",
+   "priority": "High",
+   "title": "There are uncommitted changes",
+   "detail": "226 uncommitted change(s)",
+   "action": "Commit them, or discard them on purpose.",
+   "section": "3",
+   "where": {
+    "refs": []
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "number": "1",
+   "title": "Summary",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "heading": "Project",
+     "text": "HandOff247 reads a project folder and writes a handoff pack for the next person: diagrams, structure, extracted comments and a map of how the tools connect. It is static analysis only (it never imports or runs the target's code) and it is standard-library Python, so `python -m handoff247` works on any machine with Python 3.10+.\nStatus: v0.6.0. `python -m handoff247 <folder>` does everything in one step (notes file, pack, handover checklist), and a folder that holds several projects gets one pack per project plus an index. Since v0.4.0 every pack also holds the ontology (`ontology.json`), a graph of it in the viewer, and a wiki for AI assistants (`wiki/`, `llms.txt`). v0.6.0 adds the user-context view: who uses the analysed application (user types found from role checks), what each of them sees and can do, how work passes from one user type to the next, the words on the screens, and assets in context (USERS.md, the Users tab, `handoff247 trace`, seven more MCP tools; see `examples/newsroom`). v0.5.0 added optional file summaries written through the signed-in Codex CLI (`--summarize`) and an MCP server (`handoff247 mcp`) through which an AI agent reads the project and writes notes. The first real target was PlayBookOS (see examples/playbookos). C#, Python, JavaScript/TypeScript, PowerShell, shell and batch have analyzers; other languages are inventoried but not parsed. Output is English; a project's own comments and headings in another language get English versions from the notes file's `## Translations` table."
+    },
+    {
+     "type": "text",
+     "text": "The README says: Hand Off 24-7 is a good-bye project for passing your existing projects to the next person."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "label": "Files",
+       "value": 64
+      },
+      {
+       "label": "Lines",
+       "value": 21946
+      },
+      {
+       "label": "Languages",
+       "value": 1
+      },
+      {
+       "label": "Operations",
+       "value": 42
+      }
+     ]
+    },
+    {
+     "type": "meter",
+     "label": "Hand-over checklist",
+     "value": 12,
+     "total": 13
+    },
+    {
+     "type": "bars",
+     "title": "Open findings by priority",
+     "unit": "",
+     "items": [
+      {
+       "label": "High",
+       "value": 1
+      },
+      {
+       "label": "Medium",
+       "value": 0
+      },
+      {
+       "label": "Low",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "top-findings",
+     "title": "Findings of high priority",
+     "columns": [
+      {
+       "name": "Id"
+      },
+      {
+       "name": "Finding"
+      },
+      {
+       "name": "Detail"
+      },
+      {
+       "name": "What to do"
+      }
+     ],
+     "rows": [
+      [
+       "HO-06",
+       "There are uncommitted changes",
+       "226 uncommitted change(s)",
+       "Commit them, or discard them on purpose."
+      ]
+     ],
+     "empty": "No finding of high priority."
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "number": "2",
+   "title": "Scope and method",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The report was produced by reading the files of the project folder. Nothing was run, no network request was made and no database was opened. This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "label": "Files read",
+       "value": 64
+      },
+      {
+       "label": "Files not parsed",
+       "value": 0
+      },
+      {
+       "label": "Third-party files kept in the project",
+       "value": 0
+      },
+      {
+       "label": "Commit",
+       "value": "0c8200c"
+      },
+      {
+       "label": "Branch",
+       "value": "main"
+      },
+      {
+       "label": "Notes file",
+       "value": "HANDOFF.notes.md"
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "title": "Code by language",
+     "unit": "lines",
+     "items": [
+      {
+       "label": "Python",
+       "value": 20313
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "languages",
+     "title": "Languages",
+     "columns": [
+      {
+       "name": "Language"
+      },
+      {
+       "name": "Files",
+       "num": true
+      },
+      {
+       "name": "Lines",
+       "num": true
+      }
+     ],
+     "rows": [
+      [
+       "Python",
+       54,
+       20313
+      ]
+     ],
+     "empty": "No source file in a language the analysers read."
+    },
+    {
+     "type": "table",
+     "id": "skipped",
+     "title": "Files that were not parsed",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Reason"
+      }
+     ],
+     "rows": [],
+     "empty": "Every file was parsed."
+    }
+   ]
+  },
+  {
+   "id": "readiness",
+   "number": "3",
+   "title": "Hand-over readiness",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "meter",
+     "label": "Checks ready",
+     "value": 12,
+     "total": 13
+    },
+    {
+     "type": "table",
+     "id": "checklist",
+     "title": "Checklist",
+     "columns": [
+      {
+       "name": "State",
+       "facet": true
+      },
+      {
+       "name": "Check"
+      },
+      {
+       "name": "Detail"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The project has a README",
+       "README.md"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "How to start it can be found in the files",
+       "launch scripts, an entry point or run modes were found"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "There are tests",
+       "21 test file(s)"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "A license file says who may use the code",
+       "LICENSE"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The folder is in Git with a remote",
+       "origin"
+      ],
+      [
+       {
+        "text": "To do",
+        "tag": true,
+        "sort": 2
+       },
+       "Everything is committed",
+       "226 uncommitted change(s)"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "Everything is pushed",
+       "every local commit is on a remote"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "Nothing the program needs exists only on this computer",
+       "no ignored settings or data files"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "No personal folder paths are written into code",
+       "none found"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "No secret-looking values are stored in files",
+       "no key or token patterns matched"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The notes say what the project is",
+       ""
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The handover questions are answered",
+       "8/8 answered"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The most important files have notes",
+       "all have notes"
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "findings",
+     "title": "Findings",
+     "columns": [
+      {
+       "name": "Id"
+      },
+      {
+       "name": "Priority",
+       "facet": true
+      },
+      {
+       "name": "Finding"
+      },
+      {
+       "name": "Detail"
+      },
+      {
+       "name": "What to do"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       "HO-06",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "There are uncommitted changes",
+       "226 uncommitted change(s)",
+       "Commit them, or discard them on purpose.",
+       {
+        "refs": []
+       }
+      ]
+     ],
+     "empty": "No open finding."
+    }
+   ]
+  },
+  {
+   "id": "system",
+   "number": "4",
+   "title": "System overview",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "diagram",
+     "name": "system",
+     "title": "System map",
+     "source": "flowchart LR\n  n1{{\"handoff247/analyzers/#95;#95;init#95;#95;.py:7 · 17 ops\"}}:::table\n  n2{{\"handoff247/build.py:22 · 3 ops\"}}:::table\n  n3{{\"handoff247/journeys.py:238 · 13 ops\"}}:::table\n  n4{{\"handoff247/leaving.py:268 · 3 ops\"}}:::table\n  n5{{\"handoff247/mcp.py:587 · 6 ops\"}}:::table\n  subgraph g6[\"Handlers\"]\n    n7[\"docs.py\"]:::file\n    n8[\"web.py\"]:::file\n    n9[\"shell.py\"]:::file\n    n10[\"csharp.py\"]:::file\n    n11[\"python.py\"]:::file\n  end\n  n1 -->|\"csharp\"| n10\n  n1 -->|\"python\"| n11\n  n1 -->|\"css, html, javascript … (4)\"| n8\n  n1 -->|\"batch, powershell, shell\"| n9\n  n1 -->|\"dockerfile, json, markdown … (8)\"| n7\n  classDef entry fill:#fde68a,stroke:#b45309,color:#1f2937\n  classDef launcher fill:#e0e7ff,stroke:#4338ca,color:#1f2937\n  classDef mode fill:#dcfce7,stroke:#15803d,color:#1f2937\n  classDef iface fill:#cffafe,stroke:#0e7490,color:#1f2937\n  classDef table fill:#fce7f3,stroke:#be185d,color:#1f2937\n  classDef hub fill:#f3f4f6,stroke:#6b7280,color:#1f2937,stroke-dasharray:4 3\n  classDef data fill:#fef3c7,stroke:#92400e,color:#1f2937\n  classDef ext fill:#ffffff,stroke:#9ca3af,color:#374151,stroke-dasharray:2 2\n  classDef test fill:#ede9fe,stroke:#6d28d9,color:#1f2937\n  classDef file fill:#ffffff,stroke:#64748b,color:#1f2937\n"
+    },
+    {
+     "type": "table",
+     "id": "starts",
+     "title": "How it starts",
+     "columns": [
+      {
+       "name": "Name"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Exposes"
+      }
+     ],
+     "rows": [
+      [
+       "entry point",
+       "console script handoff247 -> handoff247.cli:main",
+       {
+        "refs": [
+         {
+          "file": "pyproject.toml",
+          "line": 6
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_analyzers.py",
+          "line": 457
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_cli.py",
+          "line": 178
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_diagram.py",
+          "line": 136
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_explore.py",
+          "line": 478
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_handlers.py",
+          "line": 457
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_handoff.py",
+          "line": 1060
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_journeys.py",
+          "line": 348
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_leaving.py",
+          "line": 133
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_mcp.py",
+          "line": 256
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_notes.py",
+          "line": 142
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_ontology.py",
+          "line": 245
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_pages.py",
+          "line": 134
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_report.py",
+          "line": 339
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_handlers.py",
+          "line": 483
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_notes.py",
+          "line": 303
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_pages.py",
+          "line": 287
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_routes.py",
+          "line": 400
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_screens.py",
+          "line": 74
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_users_page.py",
+          "line": 382
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_viewer.py",
+          "line": 176
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "tests/test_wiki.py",
+          "line": 169
+         }
+        ]
+       },
+       ""
+      ]
+     ],
+     "empty": "No launch script, run mode or entry point was recognised."
+    },
+    {
+     "type": "table",
+     "id": "areas",
+     "title": "Areas",
+     "columns": [
+      {
+       "name": "Area"
+      },
+      {
+       "name": "Files",
+       "num": true
+      },
+      {
+       "name": "Lines",
+       "num": true
+      },
+      {
+       "name": "Note"
+      }
+     ],
+     "rows": [
+      [
+       "(root)",
+       9,
+       1598,
+       ""
+      ],
+      [
+       ".github",
+       1,
+       35,
+       "CI: unit tests on Linux and Windows (Python 3.10 and 3.12), a self-documentation run, and a run of the composite action against the test fixture."
+      ],
+      [
+       "handoff247",
+       33,
+       13655,
+       "The package. Data flows inventory → analyzers → connect → (mermaid, render_md, render_html) → build. pipeline.py wires the first three; cli.py and build.py the rest."
+      ],
+      [
+       "tests",
+       21,
+       6658,
+       "`test_handoff.py`, one regression test file per module (`test_handlers.py`, `test_screens.py`, `test_analyzers.py`, `test_journeys.py`, `test_explore.py`, `test_cli.py`, `test_mcp.py`, `test_viewer.py`, `test_users_page.py`, `test_pages.py`, `test_leaving.py`, `test_notes.py`, `test_wiki.py`, `test_ontology.py`, `test_diagram.py`) and two fixtures. The regression tests build small synthetic projects in a temporary folder; most go through the whole pipeline or a real pack build, so that a change on one side of two modules is caught on the other. There is no `__init__.py`, so run them with `python -m unittest discover -s tests`. `fixtures/newsroom` is a small Flask application with three user types (author, editor, anyone) used by `UserContextTests`: one user type's action, the code, the data and upload it changes, the next user type's follow-up and the public page are asserted end to end, and the lines the analysis points at are checked in the fixture's files. `fixtures/mini`, a small fake app (C# + JS + Python + PowerShell + batch) wired the same way as PlayBookOS: three modes, one dispatch switch, HTTP route, MCP tools, launch scripts. Every connection type the tool claims to detect has an assertion here."
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "reading-order",
+     "title": "Files to read first",
+     "columns": [
+      {
+       "name": "Order",
+       "num": true
+      },
+      {
+       "name": "File"
+      },
+      {
+       "name": "Why"
+      },
+      {
+       "name": "Note or leading comment"
+      }
+     ],
+     "rows": [
+      [
+       1,
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 0
+         }
+        ]
+       },
+       "what the project says about itself",
+       "Hand Off 24-7 is a good-bye project for passing your existing projects to the next person."
+      ],
+      [
+       2,
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 17 operations",
+       "Maps a file's language to its analyzer. An exception inside one analyzer marks only that file as \"not parsed\"; it never stops the run."
+      ],
+      [
+       3,
+       {
+        "refs": [
+         {
+          "file": "handoff247/build.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 3 operations",
+       "Writes the pack: eight Markdown pages (the standard report among them, plus `report.html` and `report.json`), `diagrams/*.mmd`, `handoff.json` (its first key `\"generator\": \"HandOff247\"` is how later runs recognise and skip an old pack), `ontology.json`, the wiki and `index.html`. `write_wiki` deletes wiki pages of an earlier run that no longer exist, but only files that start with the generator mark, so a page someone added by hand stays. `write_report` writes only the three report files, for the `report` command."
+      ],
+      [
+       4,
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 13 operations",
+       "Joins screens.py and handlers.py into `project.links[\"journeys\"]`: user types, screens, terms, features (one per route), data tables with states, assets, hand-overs, shared functions and gaps. `match_path` fits a path written in a template to a route; a hole in the path only fits a route parameter, never a fixed word. A hand-over is one feature setting a column value that another feature's query filters on; it is always marked inferred. Everything that could not be connected goes to `gaps` instead of being guessed. The user types are those of the analysed application and must never be used to hide part of the pack from its reader."
+      ],
+      [
+       5,
+       {
+        "refs": [
+         {
+          "file": "handoff247/leaving.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 3 operations",
+       "The handover findings: Git state (uncommitted, commits on no remote, stashes, authors), files Git ignores that are present, absolute paths, hosts in URLs, TODO comments, key and token patterns, declared tool versions, and the readiness rows. Two rules to keep: a secret hit records file, line and kind but never the value, and anything that cannot be known is left out (no history figures for shallow clones, no \"pushed\" row without a remote). `JUNK_DIRS` decides which ignored folders are build output; add to it when a pack lists noise."
+      ],
+      [
+       6,
+       {
+        "refs": [
+         {
+          "file": "handoff247/mcp.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 6 operations",
+       "The MCP server (`handoff247 mcp`): newline-delimited JSON-RPC on stdin/stdout, with `sys.stdout` pointed at stderr so stray prints cannot corrupt the protocol. Thirteen tools; only `handoff_write_note` and `handoff_build` write. `handoff_overview` is the briefing an agent starts with; `handoff_users`, `handoff_request`, `handoff_feature`, `handoff_asset` and `handoff_impact` are thin wrappers over `explore.Explorer`; `handoff_page` renders any page of the pack in memory, and the same pages are offered as MCP resources when the server was started with a project folder. `handoff_write_note` accepts only skeleton headings (plus `Op:` for real operations), never overwrites filled text without `replace`, rejects key-like text and appends the agent mark. The analysed project is cached per folder and dropped after every write."
+      ],
+      [
+       7,
+       {
+        "refs": [
+         {
+          "file": "handoff247/__init__.py",
+          "line": 0
+         }
+        ]
+       },
+       "shared foundation used by 26 files",
+       "Holds `__version__`; the version is printed in every generated page."
+      ],
+      [
+       8,
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/docs.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 8 operations",
+       "Markdown (summary, headings, relative links, code blocks for `<mode> <op>` usage), plus config formats: .csproj, package.json, pyproject, requirements, MCP client configs (`mcpServers` / `[mcp_servers]`), Dockerfile, GitHub workflows."
+      ],
+      [
+       9,
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/web.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 4 operations",
+       "JavaScript/TypeScript (imports, exported functions with spans, `fetch` calls, Express routes, MCP registrations, `case` tables), HTML (`<script src>`, `<link>`, inline scripts) and CSS imports."
+      ],
+      [
+       10,
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/shell.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 3 operations",
+       "PowerShell, POSIX shell and batch: leading comment / .SYNOPSIS as summary, `$env:` / `export` / `set` variables, and command lines that launch something (dotnet, python, powershell -File, `&` call operator, start URL)."
+      ],
+      [
+       11,
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/csharp.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 1 operations",
+       "The richest analyzer: types and primary-constructor dependencies, entry modes (`if (mode == \"x\")` in the entry file), `switch` dispatch tables with handler resolution, minimal-API routes, `[McpServerTool]` methods, environment variables and `Path.Combine` literals."
+      ],
+      [
+       12,
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/python.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 1 operations",
+       "Uses `ast`, never imports the file. Finds argparse sub-commands, subprocess launches (rendered with `{variable}` placeholders), env reads/writes, dict/if-chain/match dispatch tables, Flask/FastAPI routes and MCP tool decorators."
+      ]
+     ],
+     "empty": "No reading order could be derived."
+    }
+   ]
+  },
+  {
+   "id": "running",
+   "number": "5",
+   "title": "Running and environment",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "heading": "Topic: Successor checklist",
+     "text": "1. Run the tests: `python -m unittest discover -s tests`.\n2. Regenerate the examples after any analyzer change (`examples/newsroom` too: `python -m handoff247 build tests/fixtures/newsroom --name Newsroom -o examples/newsroom --notes examples/newsroom.notes.md --date <date> --link-base https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/`): `python -m handoff247 build <PlayBookOS checkout> --name PlayBookOS -o examples/playbookos --notes examples/playbookos.notes.md --date <date>`. If an analyzer change surfaces new Korean comments or headings, `check --notes examples/playbookos.notes.md` reports them; add their rows to the Translations table there. Read the diff of the generated pages: a change there is a change in what successors will be told.\n3. Regenerate this pack after committing and pushing, so its Handover page does not report your own work as uncommitted: `python -m handoff247 . --date <date>`.\n4. Open `index.html` of a pack in a browser and check that every diagram renders (Mermaid errors show as red text in the page)."
+    },
+    {
+     "type": "table",
+     "id": "launches",
+     "title": "Launch commands",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Runs"
+      }
+     ],
+     "rows": [],
+     "empty": "No launch command was found in scripts or configuration."
+    },
+    {
+     "type": "table",
+     "id": "prerequisites",
+     "title": "Tools and versions the project declares",
+     "columns": [
+      {
+       "name": "Tool"
+      },
+      {
+       "name": "Version"
+      },
+      {
+       "name": "Declared in"
+      }
+     ],
+     "rows": [
+      [
+       "Python",
+       {
+        "text": ">=3.10",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "pyproject.toml",
+          "line": 11
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No tool version is declared."
+    },
+    {
+     "type": "table",
+     "id": "commands",
+     "title": "Command-line tools the scripts start",
+     "columns": [
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Uses",
+       "num": true
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "git",
+        "code": true
+       },
+       5,
+       {
+        "refs": [
+         {
+          "file": "handoff247/inventory.py",
+          "line": 95
+         },
+         {
+          "file": "handoff247/leaving.py",
+          "line": 75
+         },
+         {
+          "file": "tests/test_handoff.py",
+          "line": 290
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "python",
+        "code": true
+       },
+       4,
+       {
+        "refs": [
+         {
+          "file": ".github/workflows/ci.yml",
+          "line": 20
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No well-known command-line tool is started."
+    },
+    {
+     "type": "table",
+     "id": "settings",
+     "title": "Settings (environment variables)",
+     "columns": [
+      {
+       "name": "Name"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Read at"
+      },
+      {
+       "name": "Set at"
+      }
+     ],
+     "rows": [],
+     "empty": "No environment variable is read."
+    },
+    {
+     "type": "table",
+     "id": "ports",
+     "title": "Ports",
+     "columns": [
+      {
+       "name": "Port"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Source"
+      }
+     ],
+     "rows": [
+      [
+       5050,
+       {
+        "refs": [
+         {
+          "file": "tests/test_handoff.py",
+          "line": 111
+         }
+        ]
+       },
+       "address literal"
+      ]
+     ],
+     "empty": "No port number was found."
+    },
+    {
+     "type": "table",
+     "id": "tests",
+     "title": "Tests",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Leading comment"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_analyzers.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for the per-language analysers (synthetic input only)."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_cli.py",
+          "line": 0
+         }
+        ]
+       },
+       "Command line behaviour: arguments that must be refused, and option order for trace."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_diagram.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for the Mermaid diagrams (mermaid.py)."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_explore.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for the answers of ``handoff247.explore``: no statement about code that does not exist, no denial of a match that is listed right below, no pointer to a missing list."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_handlers.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for handoff247/handlers.py: secret values, inline role checks, SQL built at run time."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_handoff.py",
+          "line": 0
+         }
+        ]
+       },
+       "End-to-end and unit tests."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_journeys.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for the journeys model."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_leaving.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for the notes file the folder command writes into the project."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_mcp.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for the MCP server: argument checking, the notes-writing guarantees and protocol edge cases."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_notes.py",
+          "line": 0
+         }
+        ]
+       },
+       "The notes file belongs to a person: updating it only adds, byte for byte."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_ontology.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for handoff247/ontology.py: every relation joins two entities that exist, and a route whose handler stops on a condition nobody derived a user type from is not called open without saying so."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_pages.py",
+          "line": 0
+         }
+        ]
+       },
+       "Tests for the page renderers (Markdown, Mermaid, labels, pack build)."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_report.py",
+          "line": 0
+         }
+        ]
+       },
+       "The standard report: fixed form, three renderings of one model, the command and the MCP tool."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_handlers.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for defects a reviewer reproduced in handoff247/handlers.py and screens.py: role checks that named the wrong user type or were not seen, and secret-looking values that reached the pack."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_notes.py",
+          "line": 0
+         }
+        ]
+       },
+       "Review findings about the notes file and secret-looking values: a note that states a password, key or token is refused while ordinary notes about where one is kept are accepted; writing a note or updating the notes file leaves every other line byte-identical and keeps a byte order mark; the default…"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_pages.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for two reviewed defects of the user-context pages."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_routes.py",
+          "line": 0
+         }
+        ]
+       },
+       "Routes on Flask blueprints and FastAPI routers: distinct features, endpoint lookup, URL prefixes."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_screens.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for handoff247/screens.py: template tokenising and on-screen wording."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_users_page.py",
+          "line": 0
+         }
+        ]
+       },
+       "Regression tests for the Markdown of the user-context pages (render_users.py)."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_viewer.py",
+          "line": 0
+         }
+        ]
+       },
+       "The single-file viewer (index.html) must open whatever text the analysed project contains."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_wiki.py",
+          "line": 0
+         }
+        ]
+       },
+       "Tests for the wiki pages and the ontology behind them."
+      ]
+     ],
+     "empty": "No test file was found."
+    },
+    {
+     "type": "note",
+     "heading": "Topic: Deploy and release",
+     "text": "There is no server and no package upload. A release is a push to `main` on GitHub; people run it from a clone or use the repository as a GitHub Action (`uses: unkkyuist/HandOff247@main`), so `main` is what users get. Bump the version in `handoff247/__init__.py` and `pyproject.toml` together. To roll back, revert the commit."
+    },
+    {
+     "type": "table",
+     "id": "ci",
+     "title": "Continuous integration files",
+     "columns": [
+      {
+       "name": "File"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": ".github/workflows/ci.yml",
+          "line": 0
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No CI configuration was found."
+    },
+    {
+     "type": "note",
+     "heading": "Topic: Routine operations",
+     "text": "Nothing runs on a schedule. CI runs on every push and pull request. The viewer loads marked, DOMPurify and Mermaid from jsDelivr at pinned versions (`render_html.py`); check now and then that those versions still load."
+    },
+    {
+     "type": "table",
+     "id": "schedules",
+     "title": "Scheduled jobs",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "What"
+      }
+     ],
+     "rows": [],
+     "empty": "No schedule was found in the files."
+    }
+   ]
+  },
+  {
+   "id": "interfaces",
+   "number": "6",
+   "title": "Interfaces",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "diagram",
+     "name": "operations",
+     "title": "Operations and their callers",
+     "source": "flowchart LR\n  n1{{\"handoff247/analyzers/#95;#95;init#95;#95;.py:7<br/>handoff247/analyzers/#95;#95;init#95;#95;.py:7\"}}:::table\n  subgraph g2[\"Callers\"]\n  end\n  subgraph g3[\"Handlers\"]\n    n4[\"csharp.py\"]:::file\n    n5[\"docs.py\"]:::file\n    n6[\"python.py\"]:::file\n    n7[\"shell.py\"]:::file\n    n8[\"web.py\"]:::file\n  end\n  n1 -->|\"csharp\"| n4\n  n1 -->|\"python\"| n6\n  n1 -->|\"css, html, javascript … (4)\"| n8\n  n1 -->|\"batch, powershell, shell\"| n7\n  n1 -->|\"dockerfile, json, markdown … (8)\"| n5\n  n9{{\"handoff247/build.py:22<br/>handoff247/build.py:22\"}}:::table\n  subgraph g10[\"Callers\"]\n  end\n  subgraph g11[\"Handlers\"]\n    n12(\"inline expression\"):::hub\n  end\n  n9 -->|\"html, json, md\"| n12\n  n13{{\"handoff247/journeys.py:238<br/>handoff247/journeys.py:238\"}}:::table\n  subgraph g14[\"Callers\"]\n  end\n  subgraph g15[\"Handlers\"]\n    n16(\"inline expression\"):::hub\n  end\n  n13 -->|\"background, branch, call … (13)\"| n16\n  n17{{\"handoff247/leaving.py:268<br/>handoff247/leaving.py:268\"}}:::table\n  subgraph g18[\"Callers\"]\n  end\n  subgraph g19[\"Handlers\"]\n    n20(\"inline expression\"):::hub\n  end\n  n17 -->|\".python-version, .tool-versions, go.mod\"| n20\n  n21{{\"handoff247/mcp.py:587<br/>handoff247/mcp.py:587\"}}:::table\n  subgraph g22[\"Callers\"]\n  end\n  subgraph g23[\"Handlers\"]\n    n24(\"inline expression\"):::hub\n  end\n  n21 -->|\"initialize, ping, resources/list … (6)\"| n24\n  classDef entry fill:#fde68a,stroke:#b45309,color:#1f2937\n  classDef launcher fill:#e0e7ff,stroke:#4338ca,color:#1f2937\n  classDef mode fill:#dcfce7,stroke:#15803d,color:#1f2937\n  classDef iface fill:#cffafe,stroke:#0e7490,color:#1f2937\n  classDef table fill:#fce7f3,stroke:#be185d,color:#1f2937\n  classDef hub fill:#f3f4f6,stroke:#6b7280,color:#1f2937,stroke-dasharray:4 3\n  classDef data fill:#fef3c7,stroke:#92400e,color:#1f2937\n  classDef ext fill:#ffffff,stroke:#9ca3af,color:#374151,stroke-dasharray:2 2\n  classDef test fill:#ede9fe,stroke:#6d28d9,color:#1f2937\n  classDef file fill:#ffffff,stroke:#64748b,color:#1f2937\n"
+    },
+    {
+     "type": "table",
+     "id": "routes",
+     "title": "HTTP routes",
+     "columns": [
+      {
+       "name": "Verb",
+       "facet": true
+      },
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Forwards to"
+      },
+      {
+       "name": "In run modes"
+      }
+     ],
+     "rows": [],
+     "empty": "No HTTP route was found."
+    },
+    {
+     "type": "table",
+     "id": "operations",
+     "title": "Operations",
+     "columns": [
+      {
+       "name": "Table"
+      },
+      {
+       "name": "Operation"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Handler"
+      },
+      {
+       "name": "Calling files",
+       "num": true
+      },
+      {
+       "name": "MCP tools"
+      },
+      {
+       "name": "Note"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "csharp",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 8
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "python",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 9
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "javascript",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 10
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "typescript",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 11
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "html",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 12
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "css",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 13
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "powershell",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 14
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "shell",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 15
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "batch",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 16
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "markdown",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 17
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "text",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 18
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 19
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "toml",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 20
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "requirements",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 21
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "msbuild",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 22
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "dockerfile",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 23
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/analyzers/__init__.py:7",
+        "code": true
+       },
+       {
+        "text": "yaml",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 24
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/build.py:22",
+        "code": true
+       },
+       {
+        "text": "md",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/build.py",
+          "line": 22
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/build.py:22",
+        "code": true
+       },
+       {
+        "text": "html",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/build.py",
+          "line": 22
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/build.py:22",
+        "code": true
+       },
+       {
+        "text": "json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/build.py",
+          "line": 23
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "render",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 238
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "render_dynamic",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 240
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "redirect",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 242
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "field",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 244
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "sql",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 246
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "sql_dynamic",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 249
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "file",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 251
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "setting",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 254
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "external",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 258
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "background",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 260
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "branch",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 262
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "message",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 264
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/journeys.py:238",
+        "code": true
+       },
+       {
+        "text": "call",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 266
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/leaving.py:268",
+        "code": true
+       },
+       {
+        "text": ".python-version",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/leaving.py",
+          "line": 268
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/leaving.py:268",
+        "code": true
+       },
+       {
+        "text": ".tool-versions",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/leaving.py",
+          "line": 270
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/leaving.py:268",
+        "code": true
+       },
+       {
+        "text": "go.mod",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/leaving.py",
+          "line": 275
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/mcp.py:587",
+        "code": true
+       },
+       {
+        "text": "initialize",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/mcp.py",
+          "line": 587
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/mcp.py:587",
+        "code": true
+       },
+       {
+        "text": "ping",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/mcp.py",
+          "line": 593
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/mcp.py:587",
+        "code": true
+       },
+       {
+        "text": "tools/list",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/mcp.py",
+          "line": 595
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/mcp.py:587",
+        "code": true
+       },
+       {
+        "text": "tools/call",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/mcp.py",
+          "line": 597
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/mcp.py:587",
+        "code": true
+       },
+       {
+        "text": "resources/list",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/mcp.py",
+          "line": 616
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "handoff247/mcp.py:587",
+        "code": true
+       },
+       {
+        "text": "resources/read",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/mcp.py",
+          "line": 621
+         }
+        ]
+       },
+       "",
+       0,
+       "",
+       ""
+      ]
+     ],
+     "empty": "No dispatch table was found."
+    },
+    {
+     "type": "table",
+     "id": "mcp-tools",
+     "title": "MCP tools the project offers",
+     "columns": [
+      {
+       "name": "Tool"
+      },
+      {
+       "name": "Operation"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Description"
+      }
+     ],
+     "rows": [],
+     "empty": "The project defines no MCP tool."
+    },
+    {
+     "type": "table",
+     "id": "mcp-clients",
+     "title": "MCP servers the project connects to",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Server"
+      },
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Run mode"
+      }
+     ],
+     "rows": [],
+     "empty": "No MCP client configuration was found."
+    },
+    {
+     "type": "table",
+     "id": "subcommands",
+     "title": "Subcommands",
+     "columns": [
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Description"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "go",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 257
+         }
+        ]
+       },
+       "one step: create or extend the notes file, build the pack, list what is left; a folder of projects gets one pack per project plus an index"
+      ],
+      [
+       {
+        "text": "build",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 267
+         }
+        ]
+       },
+       "analyze the project and write the handoff pack"
+      ],
+      [
+       {
+        "text": "report",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 275
+         }
+        ]
+       },
+       "write the standard hand-over report: the same numbered sections for every project, as Markdown, as an interactive HTML page and as JSON"
+      ],
+      [
+       {
+        "text": "notes",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 290
+         }
+        ]
+       },
+       "create the notes file or add headings for new files/modes/folders"
+      ],
+      [
+       {
+        "text": "check",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 292
+         }
+        ]
+       },
+       "report what is still undocumented; non-zero exit below --min"
+      ],
+      [
+       {
+        "text": "mcp",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 295
+         }
+        ]
+       },
+       "run an MCP server (stdio) so an AI agent can read the ontology and source and write notes; add it to Codex or Claude Code as a command"
+      ],
+      [
+       {
+        "text": "trace",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 298
+         }
+        ]
+       },
+       "answer a question about the application from a user's side: start from a user's words, a user type, a feature, an asset or a code file (no pack is written)"
+      ]
+     ],
+     "empty": "No subcommand was found."
+    }
+   ]
+  },
+  {
+   "id": "users",
+   "number": "7",
+   "title": "Users and features",
+   "basis": [
+    "observed",
+    "inferred",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "text": "User types are those of the analysed application: who its code lets do what. They say nothing about who may read this report."
+    },
+    {
+     "type": "table",
+     "id": "user-types",
+     "title": "User types",
+     "columns": [
+      {
+       "name": "User type"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Features",
+       "num": true
+      },
+      {
+       "name": "Screens",
+       "num": true
+      },
+      {
+       "name": "Evidence"
+      },
+      {
+       "name": "Note"
+      }
+     ],
+     "rows": [],
+     "empty": "No user type was derived from the code."
+    },
+    {
+     "type": "table",
+     "id": "features",
+     "title": "Features",
+     "columns": [
+      {
+       "name": "Feature"
+      },
+      {
+       "name": "Handler"
+      },
+      {
+       "name": "Who"
+      },
+      {
+       "name": "Screens"
+      },
+      {
+       "name": "Reads"
+      },
+      {
+       "name": "Writes"
+      },
+      {
+       "name": "Handler followed",
+       "facet": true
+      }
+     ],
+     "rows": [],
+     "empty": "No feature (route with a handler) was found."
+    },
+    {
+     "type": "table",
+     "id": "screens",
+     "title": "Screens",
+     "columns": [
+      {
+       "name": "Screen"
+      },
+      {
+       "name": "Title"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Shown by"
+      },
+      {
+       "name": "Seen by"
+      }
+     ],
+     "rows": [],
+     "empty": "No screen template was found."
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "number": "8",
+   "title": "Data and assets",
+   "basis": [
+    "observed",
+    "inferred",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "heading": "Topic: Data and backups",
+     "text": "The tool stores nothing. Its only state is the Git repository. Generated packs can always be rebuilt; a project's `HANDOFF.notes.md` cannot, so it belongs in that project's repository."
+    },
+    {
+     "type": "table",
+     "id": "tables",
+     "title": "Tables",
+     "columns": [
+      {
+       "name": "Table"
+      },
+      {
+       "name": "Columns"
+      },
+      {
+       "name": "Defined at"
+      },
+      {
+       "name": "Reading features",
+       "num": true
+      },
+      {
+       "name": "Writing features",
+       "num": true
+      }
+     ],
+     "rows": [],
+     "empty": "No table was found in SQL text."
+    },
+    {
+     "type": "table",
+     "id": "states",
+     "title": "State values",
+     "columns": [
+      {
+       "name": "Column"
+      },
+      {
+       "name": "Value"
+      },
+      {
+       "name": "Set at"
+      },
+      {
+       "name": "Read at"
+      }
+     ],
+     "rows": [],
+     "empty": "No state value was found."
+    },
+    {
+     "type": "table",
+     "id": "handoffs",
+     "title": "Hand-overs between features",
+     "columns": [
+      {
+       "name": "From"
+      },
+      {
+       "name": "To"
+      },
+      {
+       "name": "Through"
+      },
+      {
+       "name": "Basis"
+      }
+     ],
+     "rows": [],
+     "empty": "No hand-over between features was inferred."
+    },
+    {
+     "type": "table",
+     "id": "assets",
+     "title": "Assets",
+     "columns": [
+      {
+       "name": "Asset"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Screens",
+       "num": true
+      },
+      {
+       "name": "Used at"
+      }
+     ],
+     "rows": [],
+     "empty": "No asset was found."
+    },
+    {
+     "type": "table",
+     "id": "runtime-paths",
+     "title": "Files and folders the program writes or reads at run time",
+     "columns": [
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "__init__.py",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/handlers.py",
+          "line": 640
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No run-time path was found."
+    },
+    {
+     "type": "table",
+     "id": "local-data",
+     "title": "Data files present here but not in the repository",
+     "columns": [
+      {
+       "name": "Path"
+      }
+     ],
+     "rows": [],
+     "empty": "None found."
+    }
+   ]
+  },
+  {
+   "id": "external",
+   "number": "9",
+   "title": "External services and credentials",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "heading": "Topic: Credentials and accounts",
+     "text": "None. The tool needs no keys. The GitHub Action only uses the workflow's own checkout."
+    },
+    {
+     "type": "text",
+     "text": "Values of credentials are never copied into this report; only names and places are listed."
+    },
+    {
+     "type": "table",
+     "id": "secret-settings",
+     "title": "Settings whose name suggests a credential",
+     "columns": [
+      {
+       "name": "Name"
+      },
+      {
+       "name": "Read at"
+      }
+     ],
+     "rows": [],
+     "empty": "No setting has such a name."
+    },
+    {
+     "type": "table",
+     "id": "secret-hits",
+     "title": "Places that match a key or token pattern",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Kind"
+      }
+     ],
+     "rows": [],
+     "empty": "No key or token pattern matched."
+    },
+    {
+     "type": "table",
+     "id": "hosts",
+     "title": "Hosts the project names",
+     "columns": [
+      {
+       "name": "Host"
+      },
+      {
+       "name": "In code"
+      },
+      {
+       "name": "In documents"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "github.com",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 272
+         },
+         {
+          "file": "handoff247/render_md.py",
+          "line": 658
+         },
+         {
+          "file": "pyproject.toml",
+          "line": 26
+         }
+        ]
+       },
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 49
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "cdn.jsdelivr.net",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/render_html.py",
+          "line": 11
+         },
+         {
+          "file": "handoff247/report.py",
+          "line": 26
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "api.widget-maker.org",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "tests/test_leaving.py",
+          "line": 80
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "cdn.alpha-feed.net",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "tests/test_leaving.py",
+          "line": 84
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "docs.widget-maker.org",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "tests/test_leaving.py",
+          "line": 79
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "api.partner-billing.com",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "tests/test_handoff.py",
+          "line": 269
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "gamma-feed.io",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "tests/test_leaving.py",
+          "line": 88
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "hooks.slack.com",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_handlers.py",
+          "line": 452
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "news.beta-feed.net",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "tests/test_leaving.py",
+          "line": 85
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "llmstxt.org",
+        "code": true
+       },
+       {
+        "refs": []
+       },
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 140
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No host name was found."
+    },
+    {
+     "type": "table",
+     "id": "packages",
+     "title": "Packages",
+     "columns": [
+      {
+       "name": "Package"
+      },
+      {
+       "name": "Version"
+      },
+      {
+       "name": "Ecosystem",
+       "facet": true
+      },
+      {
+       "name": "Declared in"
+      }
+     ],
+     "rows": [],
+     "empty": "No package dependency is declared."
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "number": "10",
+   "title": "Open work and risks",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "heading": "Topic: Open work and next steps",
+     "text": "- Left from the review before 1.0: a value under a name that does not say it is secret (`code`, `signature`, `serial`, `sid`) is still copied (`handlers.SECRET_WORD`; adding `code` would hide too much); two role checks in a row name the first role and record the second as an inline check; a route on a mounted sub-application (`app.mount(\"/sub\", sub)`) is shown bare without a gap; FILES.md and CODEMAP.md print a template's title as its source characters; `Linker` does not escape `&` or `<` in a link label; the pages still word every recorded refusal as \"stops with abort(401/403)\" although `inline_checks[].text` holds the real form.\n- The standard report (`report.py`) exists per project. A folder of projects gets one report per pack and no report across projects; `workspace.py` would be the place to add a summary of the per-project findings.\n- The report's HTML form draws its diagrams with Mermaid from a CDN, as the viewer does. Everything else in it works offline; embedding rendered SVG would need a Mermaid renderer at build time, which the standard library does not have.\n- A folder of projects has a graph and a wiki per project but no single graph across projects; `workspace.py` only writes an `llms.txt` that links them.\n- Codex is the only engine for `--summarize` (`summarize.codex_call`). Another signed-in CLI (Claude Code's `claude -p`, for example) would be a second function with the same signature: prompt in, JSON text out.\n- The MCP server is tested by driving it over stdio (`test_mcp_server`) and was tried once by hand with Codex. It speaks protocol versions up to 2025-11-25 and offers 14 tools plus the pages of the pack as resources (`handoff://page/<name>`); it offers no prompts.\n- The user-context view follows Python handlers only (Flask-style routes, SQL written as strings). An ORM, Django URL patterns, and handlers in JavaScript or C# are not followed; their routes are listed with what sits on the route itself and reported under \"Not verified\". Controls of a single-page app that a script wires up are listed without a target. The next analyzers to write are an Express handler reader and an ORM model reader, each with an assertion per fact in `UserContextTests`.\n- A Blueprint or APIRouter prefix is applied to a route only when the blueprint and its registration are in the same file (`analyzers/python.py`, `_blueprint_prefixes`). Otherwise the path stays as declared and the route fact keeps `blueprint` and `declared_prefix`. Resolving registrations across files (imports, application factories) is the next step for route URLs; it needs a project-level pass, because the analyzers see one file at a time.\n- A vendored file (under `vendor/`, or a library bundle recognised by its licence banner in `inventory.py`) no longer contributes dispatch tables or reading-order entries. Its other facts (an MCP tool registration, a route, an environment read) are still linked as the project's own in `connect.link`.\n- A condition in a handler that stops with `abort(401/403)` names a user type only in one plain shape (`handlers.py`, `PyIndex.access`). Everything else is carried as `inline_checks` on the feature and worded as *user type not derived*; reading helper functions such as `require_admin()` would be the next step there.\n- Every `.html` file counts as a screen, including backup copies and the demo pages of a bundled tool. The path is printed with each screen, so nothing false is said, but the screen count is inflated on such projects. Dropping them by folder name would hide real pages, so it was left alone; a reported group (\"pages no route or link reaches\") would be the honest way to separate them.\n- Go, Rust, Java and other languages are only inventoried. An analyzer for one of them is the natural next piece: copy the shape of `analyzers/python.py` and add an assertion per fact to the tests.\n- The workspace index has no example in `examples/`; it is covered by `test_go_folder_of_projects` only."
+    },
+    {
+     "type": "note",
+     "heading": "Topic: Known issues and risks",
+     "text": "- The rule that matters most: a wrong statement is worse than a missing one. When a pattern is ambiguous the analyzers leave it out; inferences (for example a wrapper passed in as a parameter) are labelled and drawn dashed. Keep it that way.\n- Analysis is regex/lexer based for everything except Python (which uses `ast`). Code built from runtime strings, reflection or dependency-injection containers is not followed.\n- MCP tool names from the C# SDK are derived from method names (snake_case, `Async` removed) and marked with * in the pack.\n- Mermaid labels must go through `mermaid.esc`; `*`, `_` and backticks are escaped because Mermaid otherwise formats them as Markdown."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "label": "In Git",
+       "value": "yes"
+      },
+      {
+       "label": "Branch",
+       "value": "main"
+      },
+      {
+       "label": "Remotes",
+       "value": "origin"
+      },
+      {
+       "label": "Uncommitted changes",
+       "value": 226
+      },
+      {
+       "label": "Commits on no remote",
+       "value": 0
+      },
+      {
+       "label": "Stashes",
+       "value": 0
+      },
+      {
+       "label": "Commits",
+       "value": 12
+      },
+      {
+       "label": "Last commit",
+       "value": "2026-11-19"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "uncommitted",
+     "title": "Uncommitted files",
+     "columns": [
+      {
+       "name": "State"
+      },
+      {
+       "name": "File"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": ".github/workflows/ci.yml",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "A",
+        "code": true
+       },
+       {
+        "text": "CHANGELOG.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "HANDOFF.notes.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "README.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/CODEMAP.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/CONNECTIONS.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/FILES.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/HANDOVER.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/README.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "A",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/REPORT.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/RUNNING.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/USERS.md",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/diagrams/areas.mmd",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/diagrams/code.mmd",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "M",
+        "code": true
+       },
+       {
+        "text": "docs/handoff/diagrams/operations.mmd",
+        "code": true
+       }
+      ]
+     ],
+     "empty": "The work tree is clean."
+    },
+    {
+     "type": "table",
+     "id": "todos",
+     "title": "TODO and FIXME comments",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Tag",
+       "facet": true
+      },
+      {
+       "name": "Text"
+      }
+     ],
+     "rows": [],
+     "empty": "No such comment was found in code."
+    },
+    {
+     "type": "table",
+     "id": "local-only",
+     "title": "Files Git ignores that are present on this computer",
+     "columns": [
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      }
+     ],
+     "rows": [],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "machine-paths",
+     "title": "Folder paths of one computer written into files",
+     "columns": [
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Personal folder",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "C:\\x\\y.py",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 214
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:/tools/HandOff247",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 469
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:/work/my-project",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 468
+         }
+        ]
+       },
+       "no"
+      ]
+     ],
+     "empty": "No absolute path was found."
+    }
+   ]
+  },
+  {
+   "id": "knowledge",
+   "number": "11",
+   "title": "Knowledge transfer",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "questions",
+     "title": "Hand-over questions",
+     "columns": [
+      {
+       "name": "Question"
+      },
+      {
+       "name": "Answered",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       "Project",
+       "yes"
+      ],
+      [
+       "Successor checklist",
+       "yes"
+      ],
+      [
+       "Known issues and risks",
+       "yes"
+      ],
+      [
+       "Credentials and accounts",
+       "yes"
+      ],
+      [
+       "Open work and next steps",
+       "yes"
+      ],
+      [
+       "Deploy and release",
+       "yes"
+      ],
+      [
+       "Routine operations",
+       "yes"
+      ],
+      [
+       "Data and backups",
+       "yes"
+      ],
+      [
+       "People and contacts",
+       "yes"
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "file-notes",
+     "title": "Notes on the important files",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Why it matters"
+      },
+      {
+       "name": "Has a note",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 0
+         }
+        ]
+       },
+       "what the project says about itself",
+       "document"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 17 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/build.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 3 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 13 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/leaving.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 3 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/mcp.py",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 6 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/__init__.py",
+          "line": 0
+         }
+        ]
+       },
+       "shared foundation used by 26 files",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/docs.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 8 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/web.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 4 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/shell.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 3 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/csharp.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 1 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/python.py",
+          "line": 0
+         }
+        ]
+       },
+       "handles 1 operations",
+       "yes"
+      ]
+     ],
+     "empty": "No important file was derived."
+    },
+    {
+     "type": "note",
+     "heading": "Topic: People and contacts",
+     "text": "Owner: the GitHub account `unkkyuist` (issues on the repository). There are no other maintainers and no known outside users yet."
+    },
+    {
+     "type": "table",
+     "id": "authors",
+     "title": "Authors in the Git history",
+     "columns": [
+      {
+       "name": "Author"
+      },
+      {
+       "name": "Commits",
+       "num": true
+      },
+      {
+       "name": "First commit"
+      },
+      {
+       "name": "Last commit"
+      }
+     ],
+     "rows": [
+      [
+       "R B",
+       11,
+       "2026-11-09",
+       "2026-11-14"
+      ],
+      [
+       "언뀨이스트",
+       1,
+       "2026-11-19",
+       "2026-11-19"
+      ]
+     ],
+     "empty": "No author is known (no Git history, or a shallow clone)."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "number": "12",
+   "title": "Limits and items not verified",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "text": "What is not listed was not found, which does not mean it does not exist. The items below were seen but could not be followed; treat every statement about them as incomplete."
+    },
+    {
+     "type": "table",
+     "id": "gaps",
+     "title": "Not verified",
+     "columns": [
+      {
+       "name": "What"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [],
+     "empty": "Nothing was recorded as not verified."
+    },
+    {
+     "type": "table",
+     "id": "unfollowed",
+     "title": "Features whose handler was not followed",
+     "columns": [
+      {
+       "name": "Feature"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [],
+     "empty": "Every handler that was found was followed."
+    },
+    {
+     "type": "table",
+     "id": "vendored-tables",
+     "title": "Third-party files with dispatch tables that were left out",
+     "columns": [
+      {
+       "name": "File"
+      }
+     ],
+     "rows": [],
+     "empty": "None."
+    }
+   ]
+  },
+  {
+   "id": "inventory",
+   "number": "A",
+   "title": "File inventory",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "files",
+     "title": "Files",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Language",
+       "facet": true
+      },
+      {
+       "name": "Lines",
+       "num": true
+      },
+      {
+       "name": "Category",
+       "facet": true
+      },
+      {
+       "name": "Area"
+      },
+      {
+       "name": "Has a note",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": ".github/workflows/ci.yml",
+          "line": 0
+         }
+        ]
+       },
+       "YAML",
+       35,
+       "config",
+       ".github",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": ".gitignore",
+          "line": 0
+         }
+        ]
+       },
+       "ignore",
+       9,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": ".handoffignore",
+          "line": 0
+         }
+        ]
+       },
+       "other",
+       5,
+       "other",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "AiInstruction.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       435,
+       "docs",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "CHANGELOG.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       44,
+       "docs",
+       "(root)",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "HANDOFF.notes.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       228,
+       "docs",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "LICENSE",
+          "line": 0
+         }
+        ]
+       },
+       "other",
+       21,
+       "other",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       784,
+       "docs",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "action.yml",
+          "line": 0
+         }
+        ]
+       },
+       "YAML",
+       40,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/__init__.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       5,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/__main__.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       3,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/__init__.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       37,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/csharp.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       435,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/docs.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       213,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/python.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       513,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/shell.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       178,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/analyzers/web.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       138,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/build.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       124,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/cli.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       396,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/connect.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       702,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/explore.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       909,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/handlers.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       1139,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/inventory.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       297,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/journeys.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       815,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/labels.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       292,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/leaving.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       394,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/lexer.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       311,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/mcp.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       672,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/mermaid.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       548,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/model.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       91,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/notes.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       241,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/ontology.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       488,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/pipeline.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       22,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/render_html.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       616,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/render_md.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       674,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/render_users.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       643,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/report.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       1045,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/screens.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       484,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/summarize.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       325,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/translate.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       93,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/wiki.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       462,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "handoff247/workspace.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       350,
+       "code",
+       "handoff247",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "pyproject.toml",
+          "line": 0
+         }
+        ]
+       },
+       "TOML",
+       32,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_analyzers.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       458,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_cli.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       179,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_diagram.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       137,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_explore.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       479,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_handlers.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       458,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_handoff.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       1061,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_journeys.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       349,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_leaving.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       134,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_mcp.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       257,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_notes.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       143,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_ontology.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       246,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_pages.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       135,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_report.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       340,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_handlers.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       484,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_notes.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       304,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_pages.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       288,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_review_routes.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       401,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_screens.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       75,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_users_page.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       383,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_viewer.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       177,
+       "test",
+       "tests",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "tests/test_wiki.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       170,
+       "test",
+       "tests",
+       "yes"
+      ]
+     ],
+     "empty": "None found."
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "number": "B",
+   "title": "How to read this report",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "basis",
+     "title": "Basis of a statement",
+     "columns": [
+      {
+       "name": "Label"
+      },
+      {
+       "name": "Meaning"
+      }
+     ],
+     "rows": [
+      [
+       "observed",
+       "Read from the project's files without running them; each row names the file and line."
+      ],
+      [
+       "inferred",
+       "Concluded from two observations that fit together; not verified."
+      ],
+      [
+       "person",
+       "Written by a person in the notes file; the report repeats it unchanged."
+      ],
+      [
+       "model",
+       "Written by a language model and labelled as such; never counted as a note."
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "priorities",
+     "title": "Priority of a finding",
+     "columns": [
+      {
+       "name": "Priority"
+      },
+      {
+       "name": "Meaning"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Something would be lost or exposed once the previous owner's computer or account is gone."
+      ],
+      [
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "The successor would have to work it out again from the code."
+      ],
+      [
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "Housekeeping; nothing is lost by leaving it."
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "finding-ids",
+     "title": "Finding ids",
+     "columns": [
+      {
+       "name": "Id"
+      },
+      {
+       "name": "Priority"
+      },
+      {
+       "name": "Finding"
+      }
+     ],
+     "rows": [
+      [
+       "HO-01",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "The project has no README"
+      ],
+      [
+       "HO-02",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "How to start the program was not found in the files"
+      ],
+      [
+       "HO-03",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "No tests were found"
+      ],
+      [
+       "HO-04",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "No license file"
+      ],
+      [
+       "HO-05",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "The folder is not in Git, or the repository has no remote"
+      ],
+      [
+       "HO-06",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "There are uncommitted changes"
+      ],
+      [
+       "HO-07",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Commits or stashes exist on no remote"
+      ],
+      [
+       "HO-08",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Settings or data files exist only on this computer"
+      ],
+      [
+       "HO-09",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Personal folder paths are written into code"
+      ],
+      [
+       "HO-10",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Secret-looking values are stored in files"
+      ],
+      [
+       "HO-11",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "The notes do not say what the project is"
+      ],
+      [
+       "HO-12",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Hand-over questions are unanswered"
+      ],
+      [
+       "HO-13",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Important files have no notes"
+      ],
+      [
+       "HO-14",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "Comments in another language have no English version"
+      ],
+      [
+       "HO-20",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Credentials have to be handed over outside the repository"
+      ],
+      [
+       "HO-21",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "TODO and FIXME comments mark unfinished work"
+      ]
+     ],
+     "empty": "None found."
+    }
+   ]
+  }
+ ]
+}

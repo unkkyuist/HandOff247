@@ -108,4 +108,4 @@ Settings, states and outside dependencies this feature depends on.
 
 - no access check was found on the route; a check made in middleware or a base class would not be seen
 
-*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points listed under `check`.*
+*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check.*

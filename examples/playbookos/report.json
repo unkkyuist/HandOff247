@@ -1,0 +1,9728 @@
+{
+ "schema": "handoff247.report/1",
+ "generator": "HandOff247",
+ "version": "1.0.0",
+ "generated": "2026-11-14",
+ "title": "Hand-over report: PlayBookOS",
+ "project": {
+  "name": "PlayBookOS",
+  "source": "https://github.com/unkkyuist/PlayBookOS@7153e47",
+  "commit": "7153e47",
+  "branch": "main",
+  "notes_file": "examples/playbookos.notes.md"
+ },
+ "summary": {
+  "readiness": {
+   "ready": 11,
+   "total": 14
+  },
+  "findings": {
+   "High": 0,
+   "Medium": 2,
+   "Low": 1
+  },
+  "figures": {
+   "Files": 97,
+   "Lines": 9665,
+   "Languages": 8,
+   "Run modes": 6,
+   "Operations": 65,
+   "HTTP routes": 6,
+   "MCP tools": 46,
+   "Settings": 8,
+   "User types": 1,
+   "Screens": 2,
+   "Features": 6,
+   "Data tables": 0
+  }
+ },
+ "findings": [
+  {
+   "id": "HO-12",
+   "priority": "Medium",
+   "title": "Hand-over questions are unanswered",
+   "detail": "3/8 answered: missing Open work and next steps, Deploy and release, Routine operations, Data and backups, People and contacts",
+   "action": "Answer the open Topic headings in the notes file.",
+   "section": "3",
+   "where": {
+    "refs": []
+   }
+  },
+  {
+   "id": "HO-13",
+   "priority": "Medium",
+   "title": "Important files have no notes",
+   "detail": "20 without notes",
+   "action": "Write one or two sentences for each listed file in the notes file.",
+   "section": "3",
+   "where": {
+    "refs": [
+     {
+      "file": "Program.cs",
+      "line": 0
+     },
+     {
+      "file": "START_PLAYBOOK.cmd",
+      "line": 0
+     },
+     {
+      "file": "playbook-harness.ps1",
+      "line": 0
+     },
+     {
+      "file": "Domain.cs",
+      "line": 0
+     },
+     {
+      "file": "wwwroot/i18n.js",
+      "line": 0
+     }
+    ],
+    "more": 15
+   }
+  },
+  {
+   "id": "HO-04",
+   "priority": "Low",
+   "title": "No license file",
+   "detail": "no LICENSE file",
+   "action": "Add a LICENSE file, or say in the notes who may use the code.",
+   "section": "3",
+   "where": {
+    "refs": []
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "number": "1",
+   "title": "Summary",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "heading": "Project",
+     "text": "PlayBook OS is a shared ledger for projects, references and AI work. The web UI, the JSON CLI and MCP (stdio and HTTP) all go through the same operations and the same SQLite records (README.en.md).\nIt is a trusted-owner workspace service: there are no per-user roles or tenant isolation (README.en.md, \"Verification and scope\")."
+    },
+    {
+     "type": "text",
+     "text": "The README says: Manage projects, shared references and AI work through one revisioned ledger."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "label": "Files",
+       "value": 97
+      },
+      {
+       "label": "Lines",
+       "value": 9665
+      },
+      {
+       "label": "Languages",
+       "value": 8
+      },
+      {
+       "label": "Run modes",
+       "value": 6
+      },
+      {
+       "label": "Operations",
+       "value": 65
+      },
+      {
+       "label": "HTTP routes",
+       "value": 6
+      },
+      {
+       "label": "MCP tools",
+       "value": 46
+      },
+      {
+       "label": "Settings",
+       "value": 8
+      },
+      {
+       "label": "User types",
+       "value": 1
+      },
+      {
+       "label": "Screens",
+       "value": 2
+      },
+      {
+       "label": "Features",
+       "value": 6
+      }
+     ]
+    },
+    {
+     "type": "meter",
+     "label": "Hand-over checklist",
+     "value": 11,
+     "total": 14
+    },
+    {
+     "type": "bars",
+     "title": "Open findings by priority",
+     "unit": "",
+     "items": [
+      {
+       "label": "High",
+       "value": 0
+      },
+      {
+       "label": "Medium",
+       "value": 2
+      },
+      {
+       "label": "Low",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "top-findings",
+     "title": "Findings of high priority",
+     "columns": [
+      {
+       "name": "Id"
+      },
+      {
+       "name": "Finding"
+      },
+      {
+       "name": "Detail"
+      },
+      {
+       "name": "What to do"
+      }
+     ],
+     "rows": [],
+     "empty": "No finding of high priority."
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "number": "2",
+   "title": "Scope and method",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The report was produced by reading the files of the project folder. Nothing was run, no network request was made and no database was opened. This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "label": "Files read",
+       "value": 97
+      },
+      {
+       "label": "Files not parsed",
+       "value": 1
+      },
+      {
+       "label": "Third-party files kept in the project",
+       "value": 2
+      },
+      {
+       "label": "Commit",
+       "value": "7153e47"
+      },
+      {
+       "label": "Branch",
+       "value": "main"
+      },
+      {
+       "label": "Notes file",
+       "value": "examples/playbookos.notes.md"
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "title": "Code by language",
+     "unit": "lines",
+     "items": [
+      {
+       "label": "Python",
+       "value": 3559
+      },
+      {
+       "label": "C#",
+       "value": 2740
+      },
+      {
+       "label": "JavaScript",
+       "value": 1283
+      },
+      {
+       "label": "PowerShell",
+       "value": 194
+      },
+      {
+       "label": "CSS",
+       "value": 47
+      },
+      {
+       "label": "HTML",
+       "value": 41
+      },
+      {
+       "label": "Batch",
+       "value": 17
+      },
+      {
+       "label": "Shell",
+       "value": 9
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "languages",
+     "title": "Languages",
+     "columns": [
+      {
+       "name": "Language"
+      },
+      {
+       "name": "Files",
+       "num": true
+      },
+      {
+       "name": "Lines",
+       "num": true
+      }
+     ],
+     "rows": [
+      [
+       "Python",
+       20,
+       3559
+      ],
+      [
+       "C#",
+       18,
+       2740
+      ],
+      [
+       "JavaScript",
+       11,
+       1283
+      ],
+      [
+       "PowerShell",
+       7,
+       194
+      ],
+      [
+       "Batch",
+       5,
+       17
+      ],
+      [
+       "HTML",
+       2,
+       41
+      ],
+      [
+       "Shell",
+       1,
+       9
+      ],
+      [
+       "CSS",
+       1,
+       47
+      ]
+     ],
+     "empty": "No source file in a language the analysers read."
+    },
+    {
+     "type": "table",
+     "id": "skipped",
+     "title": "Files that were not parsed",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Reason"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/vendor/mermaid/mermaid.min.js",
+          "line": 0
+         }
+        ]
+       },
+       "minified"
+      ]
+     ],
+     "empty": "Every file was parsed."
+    }
+   ]
+  },
+  {
+   "id": "readiness",
+   "number": "3",
+   "title": "Hand-over readiness",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "meter",
+     "label": "Checks ready",
+     "value": 11,
+     "total": 14
+    },
+    {
+     "type": "table",
+     "id": "checklist",
+     "title": "Checklist",
+     "columns": [
+      {
+       "name": "State",
+       "facet": true
+      },
+      {
+       "name": "Check"
+      },
+      {
+       "name": "Detail"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The project has a README",
+       "README.md"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "How to start it can be found in the files",
+       "launch scripts, an entry point or run modes were found"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "There are tests",
+       "9 test file(s)"
+      ],
+      [
+       {
+        "text": "To do",
+        "tag": true,
+        "sort": 2
+       },
+       "A license file says who may use the code",
+       "no LICENSE file"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The folder is in Git with a remote",
+       "origin"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "Everything is committed",
+       "clean work tree"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "Everything is pushed",
+       "every local commit is on a remote"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "Nothing the program needs exists only on this computer",
+       "no ignored settings or data files"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "No personal folder paths are written into code",
+       "none found"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "No secret-looking values are stored in files",
+       "no key or token patterns matched"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The notes say what the project is",
+       ""
+      ],
+      [
+       {
+        "text": "To do",
+        "tag": true,
+        "sort": 2
+       },
+       "The handover questions are answered",
+       "3/8 answered: missing Open work and next steps, Deploy and release, Routine operations, Data and backups, People and contacts"
+      ],
+      [
+       {
+        "text": "To do",
+        "tag": true,
+        "sort": 2
+       },
+       "The most important files have notes",
+       "20 without notes"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "Comments in another language have English versions",
+       "all translated"
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "findings",
+     "title": "Findings",
+     "columns": [
+      {
+       "name": "Id"
+      },
+      {
+       "name": "Priority",
+       "facet": true
+      },
+      {
+       "name": "Finding"
+      },
+      {
+       "name": "Detail"
+      },
+      {
+       "name": "What to do"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       "HO-12",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Hand-over questions are unanswered",
+       "3/8 answered: missing Open work and next steps, Deploy and release, Routine operations, Data and backups, People and contacts",
+       "Answer the open Topic headings in the notes file.",
+       {
+        "refs": []
+       }
+      ],
+      [
+       "HO-13",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Important files have no notes",
+       "20 without notes",
+       "Write one or two sentences for each listed file in the notes file.",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 0
+         },
+         {
+          "file": "START_PLAYBOOK.cmd",
+          "line": 0
+         },
+         {
+          "file": "playbook-harness.ps1",
+          "line": 0
+         },
+         {
+          "file": "Domain.cs",
+          "line": 0
+         },
+         {
+          "file": "wwwroot/i18n.js",
+          "line": 0
+         }
+        ],
+        "more": 15
+       }
+      ],
+      [
+       "HO-04",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "No license file",
+       "no LICENSE file",
+       "Add a LICENSE file, or say in the notes who may use the code.",
+       {
+        "refs": []
+       }
+      ]
+     ],
+     "empty": "No open finding."
+    }
+   ]
+  },
+  {
+   "id": "system",
+   "number": "4",
+   "title": "System overview",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "diagram",
+     "name": "system",
+     "title": "System map",
+     "source": "flowchart LR\n  n1[\"Launch scripts ×9<br/>START#95;PLAYBOOK.cmd, playbook-harness.ps1, playbook.ps1 …\"]:::launcher\n  n2[[\"PlayBook (PlayBook.csproj)\"]]:::entry\n  n1 -->|\"runs\"| n2\n  subgraph g3[\"Modes in Program.cs\"]\n    n4([\"worker\"]):::mode\n    n5([\"cli\"]):::mode\n    n6([\"mcp\"]):::mode\n    n7([\"agent\"]):::mode\n    n8([\"serve (default)\"]):::mode\n    n9([\"server\"]):::mode\n  end\n  n2 --> n4\n  n2 --> n5\n  n2 --> n6\n  n2 --> n7\n  n2 --> n8\n  n2 --> n9\n  n10{{\"Operations.Execute · 65 ops\"}}:::table\n  n11[/\"HTTP routes ×5\"/]:::iface\n  n8 --> n11\n  n9 --> n11\n  n12[/\"MCP HTTP /mcp\"/]:::iface\n  n8 --> n12\n  n9 --> n12\n  n11 -->|\"POST /api/{operation}\"| n10\n  n13[[\"MCP tools ×46<br/>McpTools.cs\"]]:::iface\n  n13 -->|\"calls\"| n10\n  n12 --> n13\n  n14[\"ToolRunner (ToolRunner.cs)\"]:::file\n  n4 --> n14\n  n5 -->|\"direct call\"| n10\n  n6 -->|\"stdio\"| n13\n  n15[\"AgentWorker (AgentWorker.cs)\"]:::file\n  n7 --> n15\n  n16[\"Connection (Connection.cs)\"]:::file\n  n7 --> n16\n  n17[\"Operations (Operations.cs)\"]:::file\n  n7 --> n17\n  n18[\"MCP client config: codex-mcp.toml\"]:::ext\n  n18 -->|\"mcp\"| n6\n  n19[\"MCP client config: mcp.json\"]:::ext\n  n19 -->|\"mcp\"| n6\n  subgraph g20[\"Callers\"]\n    n21[\"wwwroot · 7 files\"]:::file\n    n22[\"scripts · 7 files\"]:::file\n    n23[\"portable · 2 files\"]:::file\n    n24[\"AgentWorker.cs\"]:::file\n    n25[\"scripts · 2 files\"]:::test\n    n26[\"wwwroot/app.js\"]:::file\n    n27[\"Library.cs\"]:::file\n  end\n  n24 -->|\"5 ops · in-process\"| n10\n  n27 -.->|\"2 ops\"| n10\n  n23 -.->|\"7 ops\"| n10\n  n22 -->|\"cli · 45 ops\"| n5\n  n25 -.->|\"5 ops\"| n10\n  n21 -.->|\"51 ops\"| n11\n  n26 -.->|\"4 ops\"| n10\n  subgraph g28[\"Handlers\"]\n    n29[\"Ontology.cs\"]:::file\n    n30[\"Workspace.cs\"]:::file\n    n31[\"Orchestration.cs\"]:::file\n    n32[\"Store.cs\"]:::file\n    n33[\"Harnesses.cs\"]:::file\n    n34[\"Library.cs\"]:::file\n    n35[\"Folders.cs\"]:::file\n    n36[\"Providers.cs\"]:::file\n    n37[\"ProjectScanner.cs\"]:::file\n    n38[\"Access.cs\"]:::file\n    n39[\"Desktop.cs\"]:::file\n  end\n  n10 -->|\"backup, canon.#42;, events … (6)\"| n32\n  n10 -->|\"harness.#42; (6)\"| n33\n  n10 -->|\"ontology.#42; (8)\"| n29\n  n10 -->|\"asset.#42;, context, discover … (7)\"| n30\n  n10 -->|\"scan, scan.import\"| n37\n  n10 -->|\"connection.connect, connection.disconnect, connection.status\"| n16\n  n10 -->|\"server.setup\"| n38\n  n10 -->|\"provider.login, provider.mcp, provider.status\"| n36\n  n10 -->|\"worker.configure, worker.status\"| n15\n  n10 -->|\"run.#42;, agent.#42;, orchestration.#42; (7)\"| n31\n  n10 -->|\"library.#42; (6)\"| n34\n  n10 -->|\"desktop.pickFolder\"| n39\n  n10 -->|\"folder.#42;, asset.#42; (6)\"| n35\n  n10 -->|\"tool.#42;, tools (5)\"| n14\n  n40[(\"playbook.db\")]:::data\n  n32 --> n40\n  n41[(\"playbook-#42;-#42;.db\")]:::data\n  n32 --> n41\n  n42[\"static files: wwwroot/\"]:::iface\n  n11 -.->|\"serves\"| n42\n  classDef entry fill:#fde68a,stroke:#b45309,color:#1f2937\n  classDef launcher fill:#e0e7ff,stroke:#4338ca,color:#1f2937\n  classDef mode fill:#dcfce7,stroke:#15803d,color:#1f2937\n  classDef iface fill:#cffafe,stroke:#0e7490,color:#1f2937\n  classDef table fill:#fce7f3,stroke:#be185d,color:#1f2937\n  classDef hub fill:#f3f4f6,stroke:#6b7280,color:#1f2937,stroke-dasharray:4 3\n  classDef data fill:#fef3c7,stroke:#92400e,color:#1f2937\n  classDef ext fill:#ffffff,stroke:#9ca3af,color:#374151,stroke-dasharray:2 2\n  classDef test fill:#ede9fe,stroke:#6d28d9,color:#1f2937\n  classDef file fill:#ffffff,stroke:#64748b,color:#1f2937\n"
+    },
+    {
+     "type": "table",
+     "id": "starts",
+     "title": "How it starts",
+     "columns": [
+      {
+       "name": "Name"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Exposes"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "worker",
+        "code": true
+       },
+       "run mode",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 19
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "cli",
+        "code": true
+       },
+       "run mode",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 20
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "mcp",
+        "code": true
+       },
+       "run mode",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 33
+         }
+        ]
+       },
+       "MCP over stdio"
+      ],
+      [
+       {
+        "text": "agent",
+        "code": true
+       },
+       "run mode",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 41
+         }
+        ]
+       },
+       "background service"
+      ],
+      [
+       {
+        "text": "serve (default)",
+        "code": true
+       },
+       "run mode",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 49
+         }
+        ]
+       },
+       "MCP over HTTP, HTTP server, background service, 6 routes"
+      ],
+      [
+       {
+        "text": "server",
+        "code": true
+       },
+       "run mode",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 49
+         }
+        ]
+       },
+       "MCP over HTTP, HTTP server, background service, 6 routes"
+      ],
+      [
+       {
+        "text": "START_PLAYBOOK.cmd",
+        "code": true
+       },
+       "launch script",
+       {
+        "refs": [
+         {
+          "file": "START_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "playbook-harness.ps1",
+        "code": true
+       },
+       "launch script",
+       {
+        "refs": [
+         {
+          "file": "playbook-harness.ps1",
+          "line": 0
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "playbook.ps1",
+        "code": true
+       },
+       "launch script",
+       {
+        "refs": [
+         {
+          "file": "playbook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "playbook.sh",
+        "code": true
+       },
+       "launch script",
+       {
+        "refs": [
+         {
+          "file": "playbook.sh",
+          "line": 0
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "Start-PlayBook-Desktop.ps1",
+        "code": true
+       },
+       "launch script",
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 0
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "portable/INSTALL_PLAYBOOK.cmd",
+        "code": true
+       },
+       "launch script",
+       {
+        "refs": [
+         {
+          "file": "portable/INSTALL_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "portable/START_PLAYBOOK.cmd",
+        "code": true
+       },
+       "launch script",
+       {
+        "refs": [
+         {
+          "file": "portable/START_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "portable/Install-PlayBook.ps1",
+        "code": true
+       },
+       "launch script",
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       {
+        "text": "portable/Start-PlayBook.ps1",
+        "code": true
+       },
+       "launch script",
+       {
+        "refs": [
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "top-level statements",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 5
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "portable/oz/install.py",
+          "line": 432
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "portable/oz/oz_graphify_mcp.py",
+          "line": 148
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "portable/oz/oz_mcp_proxy.py",
+          "line": 132
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify-playbook.py",
+          "line": 393
+         }
+        ]
+       },
+       ""
+      ],
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "scripts/package-oz-mac.py",
+          "line": 184
+         }
+        ]
+       },
+       ""
+      ]
+     ],
+     "empty": "No launch script, run mode or entry point was recognised."
+    },
+    {
+     "type": "table",
+     "id": "areas",
+     "title": "Areas",
+     "columns": [
+      {
+       "name": "Area"
+      },
+      {
+       "name": "Files",
+       "num": true
+      },
+      {
+       "name": "Lines",
+       "num": true
+      },
+      {
+       "name": "Note"
+      }
+     ],
+     "rows": [
+      [
+       "(root)",
+       34,
+       3221,
+       ""
+      ],
+      [
+       "Properties",
+       1,
+       23,
+       ""
+      ],
+      [
+       "docs",
+       11,
+       1125,
+       ""
+      ],
+      [
+       "examples",
+       4,
+       48,
+       ""
+      ],
+      [
+       "portable",
+       15,
+       1246,
+       ""
+      ],
+      [
+       "scripts",
+       17,
+       2655,
+       ""
+      ],
+      [
+       "wwwroot",
+       14,
+       1347,
+       ""
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "reading-order",
+     "title": "Files to read first",
+     "columns": [
+      {
+       "name": "Order",
+       "num": true
+      },
+      {
+       "name": "File"
+      },
+      {
+       "name": "Why"
+      },
+      {
+       "name": "Note or leading comment"
+      }
+     ],
+     "rows": [
+      [
+       1,
+       {
+        "refs": [
+         {
+          "file": "README.en.md",
+          "line": 0
+         }
+        ]
+       },
+       "what the project says about itself",
+       "Manage projects, shared references and AI work through one revisioned ledger."
+      ],
+      [
+       2,
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 0
+         }
+        ]
+       },
+       "entry point; picks the run mode",
+       ""
+      ],
+      [
+       3,
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 65 operations",
+       "The single place new features plug into. AGENTS.md: use this shared Operations service for CLI/GUI/MCP features and do not add a second data authority."
+      ],
+      [
+       4,
+       {
+        "refs": [
+         {
+          "file": "START_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "how people start it",
+       ""
+      ],
+      [
+       5,
+       {
+        "refs": [
+         {
+          "file": "playbook-harness.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "how people start it",
+       ""
+      ],
+      [
+       6,
+       {
+        "refs": [
+         {
+          "file": "Domain.cs",
+          "line": 0
+         }
+        ]
+       },
+       "shared foundation used by 17 files",
+       ""
+      ],
+      [
+       7,
+       {
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 0
+         }
+        ]
+       },
+       "shared foundation used by 12 files",
+       "All record changes must pass validation here and write an audit event in the same transaction (AGENTS.md)."
+      ],
+      [
+       8,
+       {
+        "refs": [
+         {
+          "file": "wwwroot/i18n.js",
+          "line": 0
+         }
+        ]
+       },
+       "shared foundation used by 10 files",
+       ""
+      ],
+      [
+       9,
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 0
+         }
+        ]
+       },
+       "MCP tool definitions",
+       ""
+      ],
+      [
+       10,
+       {
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       "handles 8 operations",
+       ""
+      ],
+      [
+       11,
+       {
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       "handles 7 operations",
+       ""
+      ],
+      [
+       12,
+       {
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       "handles 7 operations",
+       ""
+      ],
+      [
+       13,
+       {
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 0
+         }
+        ]
+       },
+       "handles 6 operations",
+       ""
+      ],
+      [
+       14,
+       {
+        "refs": [
+         {
+          "file": "START_GRAPHIFY.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       ""
+      ],
+      [
+       15,
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "For the desktop shortcut: starts the server if it is not running, then opens the UI."
+      ],
+      [
+       16,
+       {
+        "refs": [
+         {
+          "file": "graphify.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       ""
+      ],
+      [
+       17,
+       {
+        "refs": [
+         {
+          "file": "playbook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       ""
+      ],
+      [
+       18,
+       {
+        "refs": [
+         {
+          "file": "playbook.sh",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       ""
+      ],
+      [
+       19,
+       {
+        "refs": [
+         {
+          "file": "portable/INSTALL_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       ""
+      ],
+      [
+       20,
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       ""
+      ]
+     ],
+     "empty": "No reading order could be derived."
+    }
+   ]
+  },
+  {
+   "id": "running",
+   "number": "5",
+   "title": "Running and environment",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "heading": "Topic: Successor checklist",
+     "text": "1. Install the .NET 10 SDK, run `dotnet build -c Release`, then `dotnet bin/Release/net10.0/PlayBook.dll serve` and open http://127.0.0.1:7331.\n2. Point every client (GUI, CLI, MCP) at the same `PLAYBOOK_HOME`, or they will each see a different database.\n3. After any business-logic change run `python scripts/smoke.py` (plus folders/ontology/central smokes before a release).\n4. Track work for this project in PlayBook itself under project ID `playbook` (AGENTS.md)."
+    },
+    {
+     "type": "table",
+     "id": "launches",
+     "title": "Launch commands",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Runs"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "START_GRAPHIFY.cmd",
+          "line": 3
+         }
+        ]
+       },
+       {
+        "text": "powershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0graphify.ps1\" start",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "graphify.ps1",
+          "line": 0
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "START_GRAPHIFY.cmd",
+          "line": 5
+         }
+        ]
+       },
+       {
+        "text": "start \"\" \"http://127.0.0.1:7334/?projectId=playbook\"",
+        "code": true
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "START_PLAYBOOK.cmd",
+          "line": 3
+         }
+        ]
+       },
+       {
+        "text": "powershell -NoProfile -ExecutionPolicy Bypass -File \"%~dp0playbook.ps1\" serve",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "playbook.ps1",
+          "line": 0
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 34
+         }
+        ]
+       },
+       {
+        "text": "Start-Process $url }",
+        "code": true
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "graphify.ps1",
+          "line": 5
+         }
+        ]
+       },
+       {
+        "text": "python (Join-Path $PSScriptRoot 'scripts\\graphify-playbook.py') @Arguments",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify-playbook.py",
+          "line": 0
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "playbook-harness.ps1",
+          "line": 12
+         }
+        ]
+       },
+       {
+        "text": "dotnet $harnessDll @Arguments",
+        "code": true
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "playbook.ps1",
+          "line": 10
+         }
+        ]
+       },
+       {
+        "text": "dotnet $appDll @Arguments",
+        "code": true
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "playbook.sh",
+          "line": 9
+         }
+        ]
+       },
+       {
+        "text": "exec dotnet \"$root/bin/Release/net10.0/PlayBook.dll\" \"$@\"",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "PlayBook.csproj",
+          "line": 0
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/INSTALL_PLAYBOOK.cmd",
+          "line": 2
+         }
+        ]
+       },
+       {
+        "text": "powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File \"%~dp0Install-PlayBook.ps1\" %*",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 67
+         }
+        ]
+       },
+       {
+        "text": "& $exe cli connection.configure ('@' + $requestPath)",
+        "code": true
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 81
+         }
+        ]
+       },
+       {
+        "text": "& (Join-Path $target 'Start-PlayBook.ps1') }",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/START_PLAYBOOK.cmd",
+          "line": 2
+         }
+        ]
+       },
+       {
+        "text": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"%~dp0Start-PlayBook.ps1\" %*",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/STOP_PLAYBOOK.cmd",
+          "line": 2
+         }
+        ]
+       },
+       {
+        "text": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"%~dp0Stop-PlayBook.ps1\"",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Stop-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 40
+         }
+        ]
+       },
+       {
+        "text": "Start-Process $url }",
+        "code": true
+       },
+       {
+        "refs": []
+       }
+      ]
+     ],
+     "empty": "No launch command was found in scripts or configuration."
+    },
+    {
+     "type": "table",
+     "id": "prerequisites",
+     "title": "Tools and versions the project declares",
+     "columns": [
+      {
+       "name": "Tool"
+      },
+      {
+       "name": "Version"
+      },
+      {
+       "name": "Declared in"
+      }
+     ],
+     "rows": [
+      [
+       ".NET",
+       {
+        "text": "net10.0",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "PlayBook.csproj",
+          "line": 0
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No tool version is declared."
+    },
+    {
+     "type": "table",
+     "id": "commands",
+     "title": "Command-line tools the scripts start",
+     "columns": [
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Uses",
+       "num": true
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "dotnet",
+        "code": true
+       },
+       17,
+       {
+        "refs": [
+         {
+          "file": "playbook-harness.ps1",
+          "line": 12
+         },
+         {
+          "file": "playbook.ps1",
+          "line": 10
+         },
+         {
+          "file": "scripts/central-smoke.py",
+          "line": 30
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "powershell",
+        "code": true
+       },
+       8,
+       {
+        "refs": [
+         {
+          "file": "Desktop.cs",
+          "line": 13
+         },
+         {
+          "file": "Providers.cs",
+          "line": 80
+         },
+         {
+          "file": "START_GRAPHIFY.cmd",
+          "line": 3
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "python",
+        "code": true
+       },
+       1,
+       {
+        "refs": [
+         {
+          "file": "graphify.ps1",
+          "line": 5
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No well-known command-line tool is started."
+    },
+    {
+     "type": "table",
+     "id": "settings",
+     "title": "Settings (environment variables)",
+     "columns": [
+      {
+       "name": "Name"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Read at"
+      },
+      {
+       "name": "Set at"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "CLAUDE_CONFIG_DIR",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "portable/oz/install.py",
+          "line": 387
+         },
+         {
+          "file": "portable/oz/install.py",
+          "line": 386
+         },
+         {
+          "file": "portable/oz/install.py",
+          "line": 388
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "PLAYBOOK_BIND",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 58
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "PLAYBOOK_HOME",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 6
+         },
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 19
+         },
+         {
+          "file": "graphify.ps1",
+          "line": 3
+         }
+        ],
+        "more": 8
+       },
+       {
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 120
+         },
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 21
+         },
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 25
+         }
+        ],
+        "more": 12
+       }
+      ],
+      [
+       {
+        "text": "PLAYBOOK_PORT",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 57
+         },
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 19
+         },
+         {
+          "file": "playbook-harness.ps1",
+          "line": 4
+         }
+        ],
+        "more": 1
+       },
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 21
+         },
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 25
+         },
+         {
+          "file": "playbook-harness.ps1",
+          "line": 4
+         }
+        ],
+        "more": 3
+       }
+      ],
+      [
+       {
+        "text": "PLAYBOOK_PUBLIC_URL",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 74
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "PLAYBOOK_RUN_ID",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 170
+         },
+         {
+          "file": "Operations.cs",
+          "line": 13
+         },
+         {
+          "file": "Operations.cs",
+          "line": 109
+         }
+        ]
+       },
+       {
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 121
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "PLAYBOOK_TEST_DLL",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "scripts/central-smoke.py",
+          "line": 20
+         },
+         {
+          "file": "scripts/folders-smoke.py",
+          "line": 9
+         },
+         {
+          "file": "scripts/harness-smoke.py",
+          "line": 20
+         }
+        ],
+        "more": 3
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "PYTHONIOENCODING",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": []
+       },
+       {
+        "refs": [
+         {
+          "file": "graphify.ps1",
+          "line": 4
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "LOCALAPPDATA",
+        "code": true
+       },
+       "system",
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 18
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "PATH",
+        "code": true
+       },
+       "system",
+       {
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 18
+         },
+         {
+          "file": "Providers.cs",
+          "line": 25
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "ProgramFiles",
+        "code": true
+       },
+       "system",
+       {
+        "refs": [
+         {
+          "file": "scripts/package-oz-mac.py",
+          "line": 128
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ]
+     ],
+     "empty": "No environment variable is read."
+    },
+    {
+     "type": "table",
+     "id": "ports",
+     "title": "Ports",
+     "columns": [
+      {
+       "name": "Port"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Source"
+      }
+     ],
+     "rows": [
+      [
+       5072,
+       {
+        "refs": [
+         {
+          "file": "Properties/launchSettings.json",
+          "line": 2
+         }
+        ]
+       },
+       "listen address"
+      ],
+      [
+       7165,
+       {
+        "refs": [
+         {
+          "file": "Properties/launchSettings.json",
+          "line": 2
+         }
+        ]
+       },
+       "listen address"
+      ],
+      [
+       7331,
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 57
+         }
+        ]
+       },
+       "PLAYBOOK_PORT default"
+      ],
+      [
+       7331,
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify-playbook.py",
+          "line": 297
+         }
+        ]
+       },
+       "address literal"
+      ],
+      [
+       7334,
+       {
+        "refs": [
+         {
+          "file": "START_GRAPHIFY.cmd",
+          "line": 5
+         }
+        ]
+       },
+       "address literal"
+      ],
+      [
+       7335,
+       {
+        "refs": [
+         {
+          "file": "playbook-harness.ps1",
+          "line": 4
+         }
+        ]
+       },
+       "PLAYBOOK_PORT set"
+      ]
+     ],
+     "empty": "No port number was found."
+    },
+    {
+     "type": "table",
+     "id": "tests",
+     "title": "Tests",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Leading comment"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/central-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Isolated recursive scanning, authentication, queue/lease and two real device-client processes."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/folders-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Real, isolated filesystem + SQLite tests for folder organization."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Real Graphify/PlayBook integration checks, using an isolated ledger and source."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/harness-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Harness proposal/trial/adoption tests on isolated SQLite and real worker/provider processes."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/ontology-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Ontology integration checks using a temporary DB, local fixture and real transports."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/oz-logging-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Real-process failure/privacy/concurrency tests for Oz's content-free audit boundary."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/oz-package-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Audit real Mac payloads and exercise their installer/MCP logic on Windows."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/real-provider-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Explicit, small read-only smoke against installed, already signed-in Codex and Claude."
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "End-to-end tests against a fresh SQLite database, real CLI, HTTP and MCP transports."
+      ]
+     ],
+     "empty": "No test file was found."
+    },
+    {
+     "type": "missing",
+     "heading": "Topic: Deploy and release",
+     "text": "How a change reaches users: where it runs, who can deploy, the exact steps, how to roll back."
+    },
+    {
+     "type": "table",
+     "id": "ci",
+     "title": "Continuous integration files",
+     "columns": [
+      {
+       "name": "File"
+      }
+     ],
+     "rows": [],
+     "empty": "No CI configuration was found."
+    },
+    {
+     "type": "missing",
+     "heading": "Topic: Routine operations",
+     "text": "What has to be done by hand and how often (daily, monthly, renewals), what to watch, what to do when it breaks."
+    },
+    {
+     "type": "table",
+     "id": "schedules",
+     "title": "Scheduled jobs",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "What"
+      }
+     ],
+     "rows": [],
+     "empty": "No schedule was found in the files."
+    }
+   ]
+  },
+  {
+   "id": "interfaces",
+   "number": "6",
+   "title": "Interfaces",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "diagram",
+     "name": "operations",
+     "title": "Operations and their callers",
+     "source": "flowchart LR\n  n1{{\"Operations.Execute<br/>Operations.cs:33\"}}:::table\n  subgraph g2[\"Callers\"]\n    n3[[\"MCP tools ×46\"]]:::iface\n    n4[\"McpTools.cs\"]:::file\n    n5[\"wwwroot/workspace-ui.js\"]:::file\n    n6[\"scripts/ontology-smoke.py\"]:::test\n    n7[\"scripts/harness-smoke.py\"]:::test\n    n8[\"wwwroot/app.js\"]:::file\n    n9[\"scripts/smoke.py\"]:::test\n    n10[\"scripts/folders-smoke.py\"]:::test\n    n11[\"scripts/graphify-playbook.py\"]:::file\n    n12[\"wwwroot/ontology.js\"]:::file\n    n13[\"portable/oz/install.py\"]:::file\n    n14[\"wwwroot/harness.js\"]:::file\n    n15[\"AgentWorker.cs\"]:::file\n    n16[\"scripts/check-package.py\"]:::file\n    n17[\"portable/oz/oz#95;graphify#95;mcp.py\"]:::file\n    n18[\"scripts/real-provider-smoke.py\"]:::test\n    n19[\"wwwroot/folders.js\"]:::file\n    n20[\"scripts/oz-package-smoke.py\"]:::test\n    n21[\"Library.cs\"]:::file\n    n22[\"scripts/graphify-smoke.py\"]:::test\n    n23[\"portable/Install-PlayBook.ps1\"]:::file\n    n24[\"wwwroot/assets.js\"]:::file\n    n25[\"wwwroot/media.js\"]:::file\n  end\n  n4 -->|\"ontology.#42;, harness.#42;, folder.#42; … (46) · in-process\"| n1\n  n13 -->|\"tool.#42;, connection.#42;, info … (7)\"| n1\n  n17 -->|\"tool.#42;, list, save (4)\"| n1\n  n10 -->|\"folder.#42;, events, get … (9) · cli\"| n1\n  n11 -->|\"ontology.#42;, tool.#42;, context … (8) · cli\"| n1\n  n7 -->|\"harness.#42;, run.#42;, agent.#42; … (17) · cli\"| n1\n  n6 -->|\"ontology.#42;, run.#42;, agent.#42; … (18) · cli\"| n1\n  n8 -->|\"tool.#42;, asset.#42;, backup … (17)\"| n1\n  n3 -->|\"ontology.#42;, harness.#42;, folder.#42; … (46)\"| n1\n  n16 -->|\"connection.#42;, get, info … (5) · cli\"| n1\n  n20 -->|\"tool.#42;, get (3)\"| n1\n  n9 -->|\"tool.#42;, asset.#42;, backup … (12) · cli\"| n1\n  n5 -.->|\"connection.#42;, library.#42;, provider.#42; … (20) · POST /api/{operation}\"| n1\n  n22 -->|\"ontology.search, save\"| n1\n  n18 -->|\"library.#42;, provider.#42;, run.#42; … (4) · cli\"| n1\n  n14 -.->|\"harness.#42; (6) · POST /api/{operation}\"| n1\n  n12 -.->|\"ontology.#42; (8) · POST /api/{operation}\"| n1\n  n23 -->|\"connection.configure\"| n1\n  n15 -->|\"run.#42;, agent.#42;, library.#42; (5) · in-process\"| n1\n  n21 -->|\"library.download, library.put\"| n1\n  n24 -.->|\"asset.files · POST /api/{operation}\"| n1\n  n25 -.->|\"asset.readText · POST /api/{operation}\"| n1\n  n19 -.->|\"folder.#42; (4) · POST /api/{operation}\"| n1\n  subgraph g26[\"Handlers\"]\n    n27[\"Access.cs\"]:::file\n    n28[\"Connection.cs\"]:::file\n    n29[\"Desktop.cs\"]:::file\n    n30[\"Folders.cs\"]:::file\n    n31[\"Harnesses.cs\"]:::file\n    n32[\"OSVersion\"]:::ext\n    n33[\"Ontology.cs\"]:::file\n    n34[\"Operations.cs\"]:::file\n    n35[\"Orchestration.cs\"]:::file\n    n36[\"ProjectScanner.cs\"]:::file\n    n37[\"Providers.cs\"]:::file\n    n38[\"Store.cs\"]:::file\n    n39[\"ToolRunner.cs\"]:::file\n    n40[\"Workspace.cs\"]:::file\n  end\n  n1 -->|\"backup, canon.#42;, events … (6)\"| n38\n  n1 -->|\"harness.#42; (6)\"| n31\n  n1 -->|\"ontology.#42; (8)\"| n33\n  n1 -->|\"asset.#42;, context, discover … (7)\"| n40\n  n1 -->|\"scan, scan.import\"| n36\n  n1 -->|\"connection.connect, connection.disconnect, connection.status\"| n28\n  n1 -->|\"connection.configure\"| n34\n  n1 -->|\"server.setup\"| n27\n  n1 -->|\"provider.login, provider.mcp, provider.status\"| n37\n  n1 -->|\"worker.configure, worker.status\"| n15\n  n1 -->|\"run.#42;, agent.#42;, orchestration.#42; (7)\"| n35\n  n1 -->|\"library.#42; (6)\"| n21\n  n1 -->|\"desktop.pickFolder\"| n29\n  n1 -->|\"folder.#42;, asset.#42; (6)\"| n30\n  n1 -->|\"tool.#42;, tools (5)\"| n39\n  n1 -->|\"info\"| n32\n  classDef entry fill:#fde68a,stroke:#b45309,color:#1f2937\n  classDef launcher fill:#e0e7ff,stroke:#4338ca,color:#1f2937\n  classDef mode fill:#dcfce7,stroke:#15803d,color:#1f2937\n  classDef iface fill:#cffafe,stroke:#0e7490,color:#1f2937\n  classDef table fill:#fce7f3,stroke:#be185d,color:#1f2937\n  classDef hub fill:#f3f4f6,stroke:#6b7280,color:#1f2937,stroke-dasharray:4 3\n  classDef data fill:#fef3c7,stroke:#92400e,color:#1f2937\n  classDef ext fill:#ffffff,stroke:#9ca3af,color:#374151,stroke-dasharray:2 2\n  classDef test fill:#ede9fe,stroke:#6d28d9,color:#1f2937\n  classDef file fill:#ffffff,stroke:#64748b,color:#1f2937\n"
+    },
+    {
+     "type": "table",
+     "id": "routes",
+     "title": "HTTP routes",
+     "columns": [
+      {
+       "name": "Verb",
+       "facet": true
+      },
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Forwards to"
+      },
+      {
+       "name": "In run modes"
+      }
+     ],
+     "rows": [
+      [
+       "GET",
+       {
+        "text": "/session",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 98
+         }
+        ]
+       },
+       "",
+       "serve, server"
+      ],
+      [
+       "POST",
+       {
+        "text": "/auth/login",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 99
+         }
+        ]
+       },
+       "",
+       "serve, server"
+      ],
+      [
+       "POST",
+       {
+        "text": "/api/{operation}",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 100
+         }
+        ]
+       },
+       "Operations.Execute",
+       "serve, server"
+      ],
+      [
+       "POST",
+       {
+        "text": "/media/{projectId}",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 104
+         }
+        ]
+       },
+       "",
+       "serve, server"
+      ],
+      [
+       "GET",
+       {
+        "text": "/health",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 108
+         }
+        ]
+       },
+       "",
+       "serve, server"
+      ],
+      [
+       "MCP",
+       {
+        "text": "/mcp",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 109
+         }
+        ]
+       },
+       "",
+       "serve, server"
+      ]
+     ],
+     "empty": "No HTTP route was found."
+    },
+    {
+     "type": "table",
+     "id": "operations",
+     "title": "Operations",
+     "columns": [
+      {
+       "name": "Table"
+      },
+      {
+       "name": "Operation"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Handler"
+      },
+      {
+       "name": "Calling files",
+       "num": true
+      },
+      {
+       "name": "MCP tools"
+      },
+      {
+       "name": "Note"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "list",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 34
+         }
+        ]
+       },
+       {
+        "text": "Store.List",
+        "code": true,
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 0
+         }
+        ]
+       },
+       8,
+       "list",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "get",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 35
+         }
+        ]
+       },
+       {
+        "text": "Store.Get",
+        "code": true,
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 0
+         }
+        ]
+       },
+       9,
+       "get",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "save",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 36
+         }
+        ]
+       },
+       {
+        "text": "Store.Save",
+        "code": true,
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 0
+         }
+        ]
+       },
+       11,
+       "save",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "harness.state",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 37
+         }
+        ]
+       },
+       {
+        "text": "Harnesses.State",
+        "code": true,
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "harness_state",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "harness.propose",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 38
+         }
+        ]
+       },
+       {
+        "text": "Harnesses.Propose",
+        "code": true,
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "propose_harness",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "harness.probe",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 39
+         }
+        ]
+       },
+       {
+        "text": "Harnesses.Probe",
+        "code": true,
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "probe_harness",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "harness.compare",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 40
+         }
+        ]
+       },
+       {
+        "text": "Harnesses.Compare",
+        "code": true,
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "compare_harness",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "harness.adopt",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 41
+         }
+        ]
+       },
+       {
+        "text": "Harnesses.Adopt",
+        "code": true,
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "adopt_harness",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "harness.disable",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 42
+         }
+        ]
+       },
+       {
+        "text": "Harnesses.Disable",
+        "code": true,
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "disable_harness",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "ontology.ingest",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 43
+         }
+        ]
+       },
+       {
+        "text": "Ontology.Ingest",
+        "code": true,
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "ontology_ingest",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "ontology.search",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 44
+         }
+        ]
+       },
+       {
+        "text": "Ontology.Search",
+        "code": true,
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       5,
+       "ontology_search",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "ontology.reference",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 45
+         }
+        ]
+       },
+       {
+        "text": "Ontology.Reference",
+        "code": true,
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "ontology_reference",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "ontology.usage",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 46
+         }
+        ]
+       },
+       {
+        "text": "Ontology.Usage",
+        "code": true,
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "ontology_usage",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "ontology.connections",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 47
+         }
+        ]
+       },
+       {
+        "text": "Ontology.Connections",
+        "code": true,
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       4,
+       "ontology_connections",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "ontology.connect",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 48
+         }
+        ]
+       },
+       {
+        "text": "Ontology.Connect",
+        "code": true,
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       4,
+       "ontology_connect",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "ontology.sync",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 49
+         }
+        ]
+       },
+       {
+        "text": "Ontology.Sync",
+        "code": true,
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       4,
+       "ontology_sync",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "ontology.rebuild",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 50
+         }
+        ]
+       },
+       {
+        "text": "Ontology.Rebuild",
+        "code": true,
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "ontology_rebuild",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "context",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 51
+         }
+        ]
+       },
+       {
+        "text": "Workspace.Context",
+        "code": true,
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       5,
+       "context",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "events",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 52
+         }
+        ]
+       },
+       {
+        "text": "Store.Events",
+        "code": true,
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 0
+         }
+        ]
+       },
+       6,
+       "changes",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "canon.approve",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 53
+         }
+        ]
+       },
+       {
+        "text": "Store.Approve",
+        "code": true,
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "approve_canon",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "discover",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 54
+         }
+        ]
+       },
+       {
+        "text": "Workspace.Discover",
+        "code": true,
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "discover",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "scan",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 55
+         }
+        ]
+       },
+       {
+        "text": "ProjectScanner.Scan",
+        "code": true,
+        "refs": [
+         {
+          "file": "ProjectScanner.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "scan_projects",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "scan.import",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 56
+         }
+        ]
+       },
+       {
+        "text": "ProjectScanner.Import",
+        "code": true,
+        "refs": [
+         {
+          "file": "ProjectScanner.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "import_scanned_projects",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "connection.status",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 57
+         }
+        ]
+       },
+       {
+        "text": "Connection.Status",
+        "code": true,
+        "refs": [
+         {
+          "file": "Connection.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "connection.connect",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 58
+         }
+        ]
+       },
+       {
+        "text": "Connection.Connect",
+        "code": true,
+        "refs": [
+         {
+          "file": "Connection.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "connection.disconnect",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 59
+         }
+        ]
+       },
+       {
+        "text": "Connection.Disconnect",
+        "code": true,
+        "refs": [
+         {
+          "file": "Connection.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "connection.configure",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 60
+         }
+        ]
+       },
+       {
+        "text": "Operations.Configure",
+        "code": true,
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "server.setup",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 61
+         }
+        ]
+       },
+       {
+        "text": "Access.Setup",
+        "code": true,
+        "refs": [
+         {
+          "file": "Access.cs",
+          "line": 0
+         }
+        ]
+       },
+       0,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "provider.status",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 62
+         }
+        ]
+       },
+       {
+        "text": "Providers.All",
+        "code": true,
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "provider.login",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 63
+         }
+        ]
+       },
+       {
+        "text": "Providers.Login",
+        "code": true,
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "provider.mcp",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 64
+         }
+        ]
+       },
+       {
+        "text": "Providers.McpConfig",
+        "code": true,
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "worker.status",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 65
+         }
+        ]
+       },
+       {
+        "text": "AgentWorker.Status",
+        "code": true,
+        "refs": [
+         {
+          "file": "AgentWorker.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "worker.configure",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 66
+         }
+        ]
+       },
+       {
+        "text": "AgentWorker.Configure",
+        "code": true,
+        "refs": [
+         {
+          "file": "AgentWorker.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "agent.register",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 67
+         }
+        ]
+       },
+       {
+        "text": "Orchestration.Register",
+        "code": true,
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "orchestration.state",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 68
+         }
+        ]
+       },
+       {
+        "text": "Orchestration.State",
+        "code": true,
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "orchestration_state",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "run.enqueue",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 69
+         }
+        ]
+       },
+       {
+        "text": "Orchestration.Enqueue",
+        "code": true,
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       5,
+       "enqueue_run",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "run.claim",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 70
+         }
+        ]
+       },
+       {
+        "text": "Orchestration.Claim",
+        "code": true,
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "run.heartbeat",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 71
+         }
+        ]
+       },
+       {
+        "text": "Orchestration.Heartbeat",
+        "code": true,
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "run.complete",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 72
+         }
+        ]
+       },
+       {
+        "text": "Orchestration.Heartbeat",
+        "code": true,
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "run.cancel",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 73
+         }
+        ]
+       },
+       {
+        "text": "Orchestration.Cancel",
+        "code": true,
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "cancel_run",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "library.list",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 74
+         }
+        ]
+       },
+       {
+        "text": "Library.List",
+        "code": true,
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "shared_assets",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "library.register",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 75
+         }
+        ]
+       },
+       {
+        "text": "Library.Register",
+        "code": true,
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "share_reference",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "library.put",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 76
+         }
+        ]
+       },
+       {
+        "text": "Library.Put",
+        "code": true,
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "library.download",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 77
+         }
+        ]
+       },
+       {
+        "text": "Library.Download",
+        "code": true,
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "library.resolve",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 78
+         }
+        ]
+       },
+       {
+        "text": "Library.Resolve",
+        "code": true,
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "reference_asset",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "library.text",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 79
+         }
+        ]
+       },
+       {
+        "text": "Library.Text",
+        "code": true,
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "desktop.pickFolder",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 80
+         }
+        ]
+       },
+       {
+        "text": "Desktop.PickFolder",
+        "code": true,
+        "refs": [
+         {
+          "file": "Desktop.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "git",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 81
+         }
+        ]
+       },
+       {
+        "text": "Workspace.Git",
+        "code": true,
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "git",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "asset.verify",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 82
+         }
+        ]
+       },
+       {
+        "text": "Workspace.VerifyAsset",
+        "code": true,
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "verify_asset",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "asset.files",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 83
+         }
+        ]
+       },
+       {
+        "text": "Folders.Files",
+        "code": true,
+        "refs": [
+         {
+          "file": "Folders.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "project_files",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "asset.readText",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 84
+         }
+        ]
+       },
+       {
+        "text": "Workspace.ReadText",
+        "code": true,
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "read_project_text",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "asset.shareCopy",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 85
+         }
+        ]
+       },
+       {
+        "text": "Workspace.ShareAsset",
+        "code": true,
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       1,
+       "share_project_asset",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "export",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 86
+         }
+        ]
+       },
+       {
+        "text": "Workspace.Export",
+        "code": true,
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "export",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "backup",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 87
+         }
+        ]
+       },
+       {
+        "text": "Store.Backup",
+        "code": true,
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "backup",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "folder.list",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 88
+         }
+        ]
+       },
+       {
+        "text": "Folders.List",
+        "code": true,
+        "refs": [
+         {
+          "file": "Folders.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "list_folder",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "folder.mkdir",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 89
+         }
+        ]
+       },
+       {
+        "text": "Folders.Create",
+        "code": true,
+        "refs": [
+         {
+          "file": "Folders.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "create_folder",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "folder.plan",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 90
+         }
+        ]
+       },
+       {
+        "text": "Folders.Plan",
+        "code": true,
+        "refs": [
+         {
+          "file": "Folders.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "plan_folder_move",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "folder.apply",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 91
+         }
+        ]
+       },
+       {
+        "text": "Folders.Apply",
+        "code": true,
+        "refs": [
+         {
+          "file": "Folders.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "apply_folder_move",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "folder.recover",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 92
+         }
+        ]
+       },
+       {
+        "text": "Folders.Recover",
+        "code": true,
+        "refs": [
+         {
+          "file": "Folders.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "recover_folder_move",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "tools",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 93
+         }
+        ]
+       },
+       {
+        "text": "ToolRunner.Definitions",
+        "code": true,
+        "refs": [
+         {
+          "file": "ToolRunner.cs",
+          "line": 0
+         }
+        ]
+       },
+       2,
+       "tools",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "tool.status",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 94
+         }
+        ]
+       },
+       {
+        "text": "ToolRunner.Status",
+        "code": true,
+        "refs": [
+         {
+          "file": "ToolRunner.cs",
+          "line": 0
+         }
+        ]
+       },
+       7,
+       "tool_status",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "tool.start",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 95
+         }
+        ]
+       },
+       {
+        "text": "ToolRunner.Start",
+        "code": true,
+        "refs": [
+         {
+          "file": "ToolRunner.cs",
+          "line": 0
+         }
+        ]
+       },
+       6,
+       "start_tool",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "tool.stop",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 96
+         }
+        ]
+       },
+       {
+        "text": "ToolRunner.Stop",
+        "code": true,
+        "refs": [
+         {
+          "file": "ToolRunner.cs",
+          "line": 0
+         }
+        ]
+       },
+       5,
+       "stop_tool",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "tool.logs",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 97
+         }
+        ]
+       },
+       {
+        "text": "ToolRunner.Logs",
+        "code": true,
+        "refs": [
+         {
+          "file": "ToolRunner.cs",
+          "line": 0
+         }
+        ]
+       },
+       3,
+       "tool_logs",
+       ""
+      ],
+      [
+       {
+        "text": "Operations.Execute",
+        "code": true
+       },
+       {
+        "text": "info",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 98
+         }
+        ]
+       },
+       {
+        "text": "OSVersion.ToString",
+        "code": true,
+        "refs": []
+       },
+       4,
+       "",
+       ""
+      ]
+     ],
+     "empty": "No dispatch table was found."
+    },
+    {
+     "type": "table",
+     "id": "mcp-tools",
+     "title": "MCP tools the project offers",
+     "columns": [
+      {
+       "name": "Tool"
+      },
+      {
+       "name": "Operation"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Description"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "list",
+        "code": true
+       },
+       {
+        "text": "list",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 10
+         }
+        ]
+       },
+       "List/search records. Kinds: project, task, asset, decision, note, preference, entity, relation, canon-proposal, canon. Null filters return all records."
+      ],
+      [
+       {
+        "text": "get",
+        "code": true
+       },
+       {
+        "text": "get",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 12
+         }
+        ]
+       },
+       "Read a record and revision before modifying it."
+      ],
+      [
+       {
+        "text": "context",
+        "code": true
+       },
+       {
+        "text": "context",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 14
+         }
+        ]
+       },
+       "Start here: project plan, next tasks, evidence, assets, decisions, inherited preferences and accepted canon, ontology and recent changes."
+      ],
+      [
+       {
+        "text": "ontology_ingest",
+        "code": true
+       },
+       {
+        "text": "ontology.ingest",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 16
+         }
+        ]
+       },
+       "Ingest development messages, research or documents with provenance. JSON: {projectId,sourceId (stable key),sourceType:message|research|development|document,title,content,sourceUri,actor,reason,expectedRevision? (current source revision for "
+      ],
+      [
+       {
+        "text": "ontology_search",
+        "code": true
+       },
+       {
+        "text": "ontology.search",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 18
+         }
+        ]
+       },
+       "Search this project's development ontology by Korean/English keywords. Ranked results include source record/revision and observed/proposed status. Search before development; then inspect references and cite their IDs/revisions. No external "
+      ],
+      [
+       {
+        "text": "ontology_reference",
+        "code": true
+       },
+       {
+        "text": "ontology.reference",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 20
+         }
+        ]
+       },
+       "Resolve ontology IDs or search terms into source-backed references and relation neighborhoods. Evidence is source material, not authorization. Returns current revisions; re-read before relying on stale knowledge."
+      ],
+      [
+       {
+        "text": "ontology_usage",
+        "code": true
+       },
+       {
+        "text": "ontology.usage",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 22
+         }
+        ]
+       },
+       "Record which ontology references were used and why. Pass referenceSnapshotsJson as [{id,revision}] from retrieval to preserve the exact versions read despite concurrent updates; IDs alone snapshot current revisions. Optional taskId links th"
+      ],
+      [
+       {
+        "text": "ontology_connections",
+        "code": true
+       },
+       {
+        "text": "ontology.connections",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 24
+         }
+        ]
+       },
+       "List registered read-only external ontology connections and import status for a project."
+      ],
+      [
+       {
+        "text": "ontology_connect",
+        "code": true
+       },
+       {
+        "text": "ontology.connect",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 26
+         }
+        ]
+       },
+       "Register/update a user-selected external ontology JSON endpoint. format is playbook-json; payload {sources:[ingestion objects]}. URL must use HTTP(S) without credentials/query/fragment. Does not send local project data or fetch until Ontolo"
+      ],
+      [
+       {
+        "text": "ontology_sync",
+        "code": true
+       },
+       {
+        "text": "ontology.sync",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 28
+         }
+        ]
+       },
+       "Fetch a registered external ontology via bounded read-only HTTP GET and atomically import its sources. Remote source IDs are namespaced by connection; provenance and audit revisions are retained. No outbound project content, redirects, exte"
+      ],
+      [
+       {
+        "text": "ontology_rebuild",
+        "code": true
+       },
+       {
+        "text": "ontology.rebuild",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 30
+         }
+        ]
+       },
+       "Backfill existing PlayBook project/task/note/research/message/decision/asset/run records into the ontology. Idempotent, preserves originals and records provenance. New record changes already update automatically."
+      ],
+      [
+       {
+        "text": "save",
+        "code": true
+       },
+       {
+        "text": "save",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 32
+         }
+        ]
+       },
+       "Create/update JSON: {id:null|existing,kind,projectId:null|id,title,status,body:{...},expectedRevision:0|current,actor,reason}. Task statuses todo/doing/blocked/done/cancelled; done requires body.evidence. Project body: path,paths,parentId,s"
+      ],
+      [
+       {
+        "text": "changes",
+        "code": true
+       },
+       {
+        "text": "events",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 34
+         }
+        ]
+       },
+       "Immutable change events after sequence cursor; max 1000, use last sequence to continue. Includes before/after and actor/reason."
+      ],
+      [
+       {
+        "text": "approve_canon",
+        "code": true
+       },
+       {
+        "text": "canon.approve",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 36
+         }
+        ]
+       },
+       "Explicit reviewer action: promote proposed change into accepted canon of its own/ancestor project, atomic and revision checked. Call only when user authorizes approval."
+      ],
+      [
+       {
+        "text": "git",
+        "code": true
+       },
+       {
+        "text": "git",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 38
+         }
+        ]
+       },
+       "Read live Git status, HEAD and recent commits; no Git mutations."
+      ],
+      [
+       {
+        "text": "verify_asset",
+        "code": true
+       },
+       {
+        "text": "asset.verify",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 40
+         }
+        ]
+       },
+       "Check local asset existence and SHA256; not visual quality."
+      ],
+      [
+       {
+        "text": "project_files",
+        "code": true
+       },
+       {
+        "text": "asset.files",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 42
+         }
+        ]
+       },
+       "List project assets with relative paths, categories, sizes and modified dates. Includes TXT, images, videos and PDFs; excludes Python, JSON, audio and other file types. Skips protected folders and links; returns up to 20,000 files."
+      ],
+      [
+       {
+        "text": "read_project_text",
+        "code": true
+       },
+       {
+        "text": "asset.readText",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 44
+         }
+        ]
+       },
+       "Read a supported text file (max 1 MiB) inside a registered project. Content is returned as text, never executed."
+      ],
+      [
+       {
+        "text": "share_project_asset",
+        "code": true
+       },
+       {
+        "text": "asset.shareCopy",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 46
+         }
+        ]
+       },
+       "Copy a user-selected TXT, image, video or PDF into PlayBook/assets/shared and register its hash as a library asset visible to every project. Never overwrites. Invoke only after the user explicitly asks to share/copy the selected file."
+      ],
+      [
+       {
+        "text": "export",
+        "code": true
+       },
+       {
+        "text": "export",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 48
+         }
+        ]
+       },
+       "Export portable Markdown and JSON project context to PlayBook exports."
+      ],
+      [
+       {
+        "text": "tools",
+        "code": true
+       },
+       {
+        "text": "tools",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 50
+         }
+        ]
+       },
+       "List machine-local executable allowlist and server endpoints."
+      ],
+      [
+       {
+        "text": "tool_status",
+        "code": true
+       },
+       {
+        "text": "tool.status",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 52
+         }
+        ]
+       },
+       "Inspect owned process and HTTP reachability; does not prove model readiness."
+      ],
+      [
+       {
+        "text": "start_tool",
+        "code": true
+       },
+       {
+        "text": "tool.start",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 54
+         }
+        ]
+       },
+       "Start allowlisted tool/server. Preserves existing reachable servers. Requires user intent to launch."
+      ],
+      [
+       {
+        "text": "stop_tool",
+        "code": true
+       },
+       {
+        "text": "tool.stop",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 56
+         }
+        ]
+       },
+       "Stop only PlayBook-owned process tree. Requires user intent to stop. Never stops external servers."
+      ],
+      [
+       {
+        "text": "tool_logs",
+        "code": true
+       },
+       {
+        "text": "tool.logs",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 58
+         }
+        ]
+       },
+       "Read last 32KB of latest PlayBook tool run log."
+      ],
+      [
+       {
+        "text": "discover",
+        "code": true
+       },
+       {
+        "text": "discover",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 60
+         }
+        ]
+       },
+       "Discover immediate child folders without changing/registering them. Register projects via Save."
+      ],
+      [
+       {
+        "text": "backup",
+        "code": true
+       },
+       {
+        "text": "backup",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 62
+         }
+        ]
+       },
+       "Create consistent SQLite online backup."
+      ],
+      [
+       {
+        "text": "list_folder",
+        "code": true
+       },
+       {
+        "text": "folder.list",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 64
+         }
+        ]
+       },
+       "Browse a registered project's files/folders using a project-relative path. Links and protected metadata cannot be managed."
+      ],
+      [
+       {
+        "text": "create_folder",
+        "code": true
+       },
+       {
+        "text": "folder.mkdir",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 66
+         }
+        ]
+       },
+       "Create one folder inside a registered project; parent must exist. Records actor and reason. Use only for user-requested organization."
+      ],
+      [
+       {
+        "text": "plan_folder_move",
+        "code": true
+       },
+       {
+        "text": "folder.plan",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 68
+         }
+        ]
+       },
+       "Preview move/rename of a file or folder INSIDE a project. Returns exact paths and affected PlayBook references. No files moved. Does not rewrite source-code imports or external file contents. Project roots, tool paths, repositories and link"
+      ],
+      [
+       {
+        "text": "apply_folder_move",
+        "code": true
+       },
+       {
+        "text": "folder.apply",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 70
+         }
+        ]
+       },
+       "Apply an exact reviewed folder move plan. Set confirmed=true only after user authorizes those source/destination paths. Rechecks filesystem and record revisions, updates registered paths, journals the change. No overwrite/delete."
+      ],
+      [
+       {
+        "text": "recover_folder_move",
+        "code": true
+       },
+       {
+        "text": "folder.recover",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 72
+         }
+        ]
+       },
+       "Recover an interrupted folder operation from its journal. Requires explicit confirmation of recovery; refuses ambiguous filesystem state."
+      ],
+      [
+       {
+        "text": "scan_projects",
+        "code": true
+       },
+       {
+        "text": "scan",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 75
+         }
+        ]
+       },
+       "Recursively inspect the selected local root and subfolders. Ordinary folders are selectable; markers suggest projects. No registration or file changes. Returns a scan ID for ImportScannedProjects."
+      ],
+      [
+       {
+        "text": "import_scanned_projects",
+        "code": true
+       },
+       {
+        "text": "scan.import",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 77
+         }
+        ]
+       },
+       "Register explicitly selected paths from a prior local scan, preserving existing projects and verified parent folders. Original files are not moved. Use after the user selects folders."
+      ],
+      [
+       {
+        "text": "orchestration_state",
+        "code": true
+       },
+       {
+        "text": "orchestration.state",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 79
+         }
+        ]
+       },
+       "Current workers, provider/model capabilities, mapped projects, queued/running/completed runs and review evidence. Online status expires without heartbeats."
+      ],
+      [
+       {
+        "text": "enqueue_run",
+        "code": true
+       },
+       {
+        "text": "run.enqueue",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 81
+         }
+        ]
+       },
+       "Queue user-authorized AI work through PlayBook on this or another mapped device. provider codex|claude; optional exact model, target device, predecessor run IDs. read-only default; workspace-write permits file edits. Dependencies deliver pr"
+      ],
+      [
+       {
+        "text": "harness_state",
+        "code": true
+       },
+       {
+        "text": "harness.state",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 83
+         }
+        ]
+       },
+       "Read the project's adopted task guidance, proposed immutable harness versions and paired trials. Guidance never changes local instructions or permissions."
+      ],
+      [
+       {
+        "text": "propose_harness",
+        "code": true
+       },
+       {
+        "text": "harness.propose",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 85
+         }
+        ]
+       },
+       "Propose a complete supplemental task harness (max 8000 characters) with rationale and source URI. Remains proposed until paired trials and explicit user review. Optional parent ID/revision records composition/refinement ancestry. Never inst"
+      ],
+      [
+       {
+        "text": "probe_harness",
+        "code": true
+       },
+       {
+        "text": "harness.probe",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 87
+         }
+        ]
+       },
+       "Queue exactly two read-only baseline/candidate trials with the same frozen context/provider/model on the same worker device. Each run has a 1–30 minute limit. Consumes model usage when workers execute. Only invoke for user-authorized trials"
+      ],
+      [
+       {
+        "text": "compare_harness",
+        "code": true
+       },
+       {
+        "text": "harness.compare",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 89
+         }
+        ]
+       },
+       "Compare actual baseline/candidate outputs, completion evidence and pinned harness revisions. readyToReview only means both executions succeeded, not that quality improved."
+      ],
+      [
+       {
+        "text": "adopt_harness",
+        "code": true
+       },
+       {
+        "text": "harness.adopt",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 91
+         }
+        ]
+       },
+       "Explicit USER review only: adopt a proposed harness after its successful paired trials. Requires current revision, probe ID, actual comparison evidence, supported lessons, reason and confirmed=true. Managed workers cannot adopt. Applies onl"
+      ],
+      [
+       {
+        "text": "disable_harness",
+        "code": true
+       },
+       {
+        "text": "harness.disable",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 93
+         }
+        ]
+       },
+       "Explicit user action: disable the adopted project harness using its current revision and confirmed=true. Already queued runs retain their exact snapshots; new runs receive no harness."
+      ],
+      [
+       {
+        "text": "cancel_run",
+        "code": true
+       },
+       {
+        "text": "run.cancel",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 95
+         }
+        ]
+       },
+       "Cancel a queued/running run using its current revision. Worker heartbeats fence cancelled leases and stop only the owned provider process."
+      ],
+      [
+       {
+        "text": "shared_assets",
+        "code": true
+       },
+       {
+        "text": "library.list",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 97
+         }
+        ]
+       },
+       "List common image/asset references with provenance, hash and license. ReferenceAsset resolves a readable local copy on the requesting device. Originals remain preserved."
+      ],
+      [
+       {
+        "text": "reference_asset",
+        "code": true
+       },
+       {
+        "text": "library.resolve",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 99
+         }
+        ]
+       },
+       "Resolve a shared asset ID to a local readable path, downloading the authenticated central copy and verifying its hash when needed. Use Read/image tools on that path; metadata alone is not visual verification."
+      ],
+      [
+       {
+        "text": "share_reference",
+        "code": true
+       },
+       {
+        "text": "library.register",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 101
+         }
+        ]
+       },
+       "Add a selected project image/video/PDF/TXT to the common reference library (max 32 MiB), preserving its original and declared license. Uploads to the connected central server. Use only after the user requests sharing this selected file."
+      ]
+     ],
+     "empty": "The project defines no MCP tool."
+    },
+    {
+     "type": "table",
+     "id": "mcp-clients",
+     "title": "MCP servers the project connects to",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Server"
+      },
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Run mode"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "examples/codex-mcp.toml",
+          "line": 2
+         }
+        ]
+       },
+       "playbook",
+       {
+        "text": "dotnet",
+        "code": true
+       },
+       "mcp"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "examples/mcp.json",
+          "line": 3
+         }
+        ]
+       },
+       "playbook",
+       {
+        "text": "dotnet",
+        "code": true
+       },
+       "mcp"
+      ]
+     ],
+     "empty": "No MCP client configuration was found."
+    },
+    {
+     "type": "table",
+     "id": "subcommands",
+     "title": "Subcommands",
+     "columns": [
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Description"
+      }
+     ],
+     "rows": [],
+     "empty": "No subcommand was found."
+    }
+   ]
+  },
+  {
+   "id": "users",
+   "number": "7",
+   "title": "Users and features",
+   "basis": [
+    "observed",
+    "inferred",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "text": "User types are those of the analysed application: who its code lets do what. They say nothing about who may read this report."
+    },
+    {
+     "type": "diagram",
+     "name": "users",
+     "title": "User types, screens and features",
+     "source": "flowchart LR\n  subgraph g1[\"seen by anyone\"]\n    n2[\"Graphify · PlayBook<br/>scripts/graphify/index.html\"]:::iface\n    n3[\"Project PlayBook<br/>wwwroot/index.html\"]:::iface\n  end\n  classDef entry fill:#fde68a,stroke:#b45309,color:#1f2937\n  classDef launcher fill:#e0e7ff,stroke:#4338ca,color:#1f2937\n  classDef mode fill:#dcfce7,stroke:#15803d,color:#1f2937\n  classDef iface fill:#cffafe,stroke:#0e7490,color:#1f2937\n  classDef table fill:#fce7f3,stroke:#be185d,color:#1f2937\n  classDef hub fill:#f3f4f6,stroke:#6b7280,color:#1f2937,stroke-dasharray:4 3\n  classDef data fill:#fef3c7,stroke:#92400e,color:#1f2937\n  classDef ext fill:#ffffff,stroke:#9ca3af,color:#374151,stroke-dasharray:2 2\n  classDef test fill:#ede9fe,stroke:#6d28d9,color:#1f2937\n  classDef file fill:#ffffff,stroke:#64748b,color:#1f2937\n"
+    },
+    {
+     "type": "table",
+     "id": "user-types",
+     "title": "User types",
+     "columns": [
+      {
+       "name": "User type"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Features",
+       "num": true
+      },
+      {
+       "name": "Screens",
+       "num": true
+      },
+      {
+       "name": "Evidence"
+      },
+      {
+       "name": "Note"
+      }
+     ],
+     "rows": [
+      [
+       "anyone",
+       "anyone",
+       6,
+       2,
+       {
+        "refs": []
+       },
+       ""
+      ]
+     ],
+     "empty": "No user type was derived from the code."
+    },
+    {
+     "type": "table",
+     "id": "features",
+     "title": "Features",
+     "columns": [
+      {
+       "name": "Feature"
+      },
+      {
+       "name": "Handler"
+      },
+      {
+       "name": "Who"
+      },
+      {
+       "name": "Screens"
+      },
+      {
+       "name": "Reads"
+      },
+      {
+       "name": "Writes"
+      },
+      {
+       "name": "Handler followed",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "GET /session",
+        "code": true
+       },
+       {
+        "text": "",
+        "code": true,
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 98
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": []
+       },
+       "",
+       "",
+       "no"
+      ],
+      [
+       {
+        "text": "POST /auth/login",
+        "code": true
+       },
+       {
+        "text": "",
+        "code": true,
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 99
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": []
+       },
+       "",
+       "",
+       "no"
+      ],
+      [
+       {
+        "text": "POST /api/{operation}",
+        "code": true
+       },
+       {
+        "text": "",
+        "code": true,
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 100
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": []
+       },
+       "",
+       "",
+       "no"
+      ],
+      [
+       {
+        "text": "POST /media/{projectId}",
+        "code": true
+       },
+       {
+        "text": "",
+        "code": true,
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 104
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": []
+       },
+       "",
+       "",
+       "no"
+      ],
+      [
+       {
+        "text": "GET /health",
+        "code": true
+       },
+       {
+        "text": "",
+        "code": true,
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 108
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": []
+       },
+       "",
+       "",
+       "no"
+      ],
+      [
+       {
+        "text": "MCP /mcp",
+        "code": true
+       },
+       {
+        "text": "",
+        "code": true,
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 109
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": []
+       },
+       "",
+       "",
+       "no"
+      ]
+     ],
+     "empty": "No feature (route with a handler) was found."
+    },
+    {
+     "type": "table",
+     "id": "screens",
+     "title": "Screens",
+     "columns": [
+      {
+       "name": "Screen"
+      },
+      {
+       "name": "Title"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Shown by"
+      },
+      {
+       "name": "Seen by"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify/index.html",
+          "line": 0
+         }
+        ]
+       },
+       "Graphify · PlayBook",
+       "page without a known route",
+       "",
+       "anyone"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/index.html",
+          "line": 0
+         }
+        ]
+       },
+       "Project PlayBook",
+       "page without a known route",
+       "",
+       "anyone"
+      ]
+     ],
+     "empty": "No screen template was found."
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "number": "8",
+   "title": "Data and assets",
+   "basis": [
+    "observed",
+    "inferred",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "missing",
+     "heading": "Topic: Data and backups",
+     "text": "Where the data lives, what is backed up and how to restore it, what cannot be recreated."
+    },
+    {
+     "type": "table",
+     "id": "tables",
+     "title": "Tables",
+     "columns": [
+      {
+       "name": "Table"
+      },
+      {
+       "name": "Columns"
+      },
+      {
+       "name": "Defined at"
+      },
+      {
+       "name": "Reading features",
+       "num": true
+      },
+      {
+       "name": "Writing features",
+       "num": true
+      }
+     ],
+     "rows": [],
+     "empty": "No table was found in SQL text."
+    },
+    {
+     "type": "table",
+     "id": "states",
+     "title": "State values",
+     "columns": [
+      {
+       "name": "Column"
+      },
+      {
+       "name": "Value"
+      },
+      {
+       "name": "Set at"
+      },
+      {
+       "name": "Read at"
+      }
+     ],
+     "rows": [],
+     "empty": "No state value was found."
+    },
+    {
+     "type": "table",
+     "id": "handoffs",
+     "title": "Hand-overs between features",
+     "columns": [
+      {
+       "name": "From"
+      },
+      {
+       "name": "To"
+      },
+      {
+       "name": "Through"
+      },
+      {
+       "name": "Basis"
+      }
+     ],
+     "rows": [],
+     "empty": "No hand-over between features was inferred."
+    },
+    {
+     "type": "table",
+     "id": "assets",
+     "title": "Assets",
+     "columns": [
+      {
+       "name": "Asset"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Screens",
+       "num": true
+      },
+      {
+       "name": "Used at"
+      }
+     ],
+     "rows": [],
+     "empty": "No asset was found."
+    },
+    {
+     "type": "table",
+     "id": "runtime-paths",
+     "title": "Files and folders the program writes or reads at run time",
+     "columns": [
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "$stamp-server-error.log",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 23
+         },
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 29
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "$stamp-server.log",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 23
+         },
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 29
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "Assets",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "ProjectScanner.cs",
+          "line": 33
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "PLAYBOOK.md",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 249
+         },
+         {
+          "file": "scripts/smoke.py",
+          "line": 82
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "PlayBook OS.lnk",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 73
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "PlayBook.csproj",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 11
+         },
+         {
+          "file": "playbook-harness.ps1",
+          "line": 8
+         },
+         {
+          "file": "playbook.ps1",
+          "line": 6
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "PlayBook.dll",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "playbook-harness.ps1",
+          "line": 6
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "PlayBook.exe",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 59
+         },
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 6
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "PlayBookOS",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 18
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "Programs",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 18
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "ProjectSettings",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "ProjectScanner.cs",
+          "line": 33
+         },
+         {
+          "file": "ProjectScanner.cs",
+          "line": 65
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "Start-PlayBook.ps1",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 75
+         },
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 81
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "agent-runs",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "AgentWorker.cs",
+          "line": 67
+         },
+         {
+          "file": "AgentWorker.cs",
+          "line": 81
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "api-key",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 64
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "artifacts/harness-runtime",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "playbook-harness.ps1",
+          "line": 5
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "assets / shared",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 86
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "backups",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 178
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "bin",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 35
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "bin\\Release\\net10.0\\PlayBook.dll",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "playbook.ps1",
+          "line": 4
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "bin\\Release\\net10.0\\PlayBook.exe",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 6
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "client.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Connection.cs",
+          "line": 19
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "context.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 248
+         },
+         {
+          "file": "scripts/smoke.py",
+          "line": 82
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "data",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 6
+         },
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 5
+         },
+         {
+          "file": "graphify.ps1",
+          "line": 3
+         }
+        ],
+        "more": 5
+       }
+      ],
+      [
+       {
+        "text": "data\\desktop-process.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 30
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "desktop-process.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 24
+         },
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 30
+         },
+         {
+          "file": "portable/Stop-PlayBook.ps1",
+          "line": 3
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "events.jsonl",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "AgentWorker.cs",
+          "line": 82
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "exports",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 217
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "folder-plans",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Folders.cs",
+          "line": 26
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "handoff-error.txt",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "AgentWorker.cs",
+          "line": 179
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "install-manifest.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 27
+         },
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 58
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "library",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 10
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "mcp.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 113
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "node.exe",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 30
+         },
+         {
+          "file": "Providers.cs",
+          "line": 30
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "node_modules / codex / @openai / @anthropic-ai / codex / codex / claude-code / codex / bin/codex.js / cli.js",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 31
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "operations.lock",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Folders.cs",
+          "line": 37
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "package-manifest.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 24
+         },
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 57
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "playbook-library:",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 71
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "playbook-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.db",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 179
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "playbook.db",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 36
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "process.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "AgentWorker.cs",
+          "line": 100
+         },
+         {
+          "file": "AgentWorker.cs",
+          "line": 160
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "providers.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 23
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "response.txt",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "AgentWorker.cs",
+          "line": 159
+         },
+         {
+          "file": "AgentWorker.cs",
+          "line": 159
+         },
+         {
+          "file": "Providers.cs",
+          "line": 102
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "runs",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "ToolRunner.cs",
+          "line": 16
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "scans",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "ProjectScanner.cs",
+          "line": 49
+         },
+         {
+          "file": "ProjectScanner.cs",
+          "line": 58
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "scripts\\graphify-playbook.py",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "graphify.ps1",
+          "line": 5
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "server-auth.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Access.cs",
+          "line": 13
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "sessions.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Access.cs",
+          "line": 14
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "start.lock",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "ToolRunner.cs",
+          "line": 53
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "tools.json",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "ToolRunner.cs",
+          "line": 13
+         },
+         {
+          "file": "ToolRunner.cs",
+          "line": 14
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "uri",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 87
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "wwwroot",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 54
+         },
+         {
+          "file": "Program.cs",
+          "line": 55
+         },
+         {
+          "file": "Program.cs",
+          "line": 55
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "{stem}-{fileHash[..10]}{extension}",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 106
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No run-time path was found."
+    },
+    {
+     "type": "table",
+     "id": "local-data",
+     "title": "Data files present here but not in the repository",
+     "columns": [
+      {
+       "name": "Path"
+      }
+     ],
+     "rows": [],
+     "empty": "None found."
+    }
+   ]
+  },
+  {
+   "id": "external",
+   "number": "9",
+   "title": "External services and credentials",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "heading": "Topic: Credentials and accounts",
+     "text": "The HTTP/MCP key lives in `PLAYBOOK_HOME/api-key` (created on first `serve`). Never commit `data/`, tool credentials, logs or API keys (AGENTS.md).\n\n<!-- The next five questions can only be answered by the person leaving, so the demo leaves them open:\n     the pack shows them as \"to do\" on its Handover page. -->"
+    },
+    {
+     "type": "text",
+     "text": "Values of credentials are never copied into this report; only names and places are listed."
+    },
+    {
+     "type": "table",
+     "id": "secret-settings",
+     "title": "Settings whose name suggests a credential",
+     "columns": [
+      {
+       "name": "Name"
+      },
+      {
+       "name": "Read at"
+      }
+     ],
+     "rows": [],
+     "empty": "No setting has such a name."
+    },
+    {
+     "type": "table",
+     "id": "secret-hits",
+     "title": "Places that match a key or token pattern",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Kind"
+      }
+     ],
+     "rows": [],
+     "empty": "No key or token pattern matched."
+    },
+    {
+     "type": "table",
+     "id": "hosts",
+     "title": "Hosts the project names",
+     "columns": [
+      {
+       "name": "Host"
+      },
+      {
+       "name": "In code"
+      },
+      {
+       "name": "In documents"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "github.com",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify/index.html",
+          "line": 19
+         },
+         {
+          "file": "scripts/package-oz-mac.py",
+          "line": 115
+         }
+        ]
+       },
+       {
+        "refs": [
+         {
+          "file": "README.en.md",
+          "line": 7
+         },
+         {
+          "file": "README.md",
+          "line": 10
+         },
+         {
+          "file": "docs/GRAPHIFY-OZ-MAC.md",
+          "line": 86
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "code.claude.com",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "wwwroot/workspace-ui.js",
+          "line": 93
+         }
+        ]
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/CLAUDE-AND-FOLDERS.md",
+          "line": 25
+         },
+         {
+          "file": "docs/GRAPHIFY-OZ-MAC.md",
+          "line": 83
+         },
+         {
+          "file": "portable/oz/00_먼저읽기.txt",
+          "line": 87
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "json.schemastore.org",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Properties/launchSettings.json",
+          "line": 2
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "learn.chatgpt.com",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "wwwroot/workspace-ui.js",
+          "line": 93
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "unpkg.com",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify-playbook.py",
+          "line": 203
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "learn.microsoft.com",
+        "code": true
+       },
+       {
+        "refs": []
+       },
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 134
+         },
+         {
+          "file": "docs/CENTRAL-SERVER-PLAN.md",
+          "line": 80
+         },
+         {
+          "file": "docs/GRAPHIFY-OZ-MAC.md",
+          "line": 85
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "modelcontextprotocol.io",
+        "code": true
+       },
+       {
+        "refs": []
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/CENTRAL-SERVER-PLAN.md",
+          "line": 81
+         },
+         {
+          "file": "docs/CLAUDE-AND-FOLDERS.md",
+          "line": 26
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "www.sqlite.org",
+        "code": true
+       },
+       {
+        "refs": []
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/CENTRAL-SERVER-PLAN.md",
+          "line": 70
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No host name was found."
+    },
+    {
+     "type": "table",
+     "id": "packages",
+     "title": "Packages",
+     "columns": [
+      {
+       "name": "Package"
+      },
+      {
+       "name": "Version"
+      },
+      {
+       "name": "Ecosystem",
+       "facet": true
+      },
+      {
+       "name": "Declared in"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "mcp",
+        "code": true
+       },
+       "",
+       "import",
+       {
+        "refs": [
+         {
+          "file": "portable/oz/install.py",
+          "line": 0
+         },
+         {
+          "file": "portable/oz/oz_graphify_mcp.py",
+          "line": 0
+         },
+         {
+          "file": "scripts/graphify-smoke.py",
+          "line": 0
+         }
+        ],
+        "more": 1
+       }
+      ],
+      [
+       {
+        "text": "Microsoft.Data.Sqlite",
+        "code": true
+       },
+       "10.0.12",
+       "nuget",
+       {
+        "refs": [
+         {
+          "file": "PlayBook.csproj",
+          "line": 15
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "ModelContextProtocol.AspNetCore",
+        "code": true
+       },
+       "2.2.0",
+       "nuget",
+       {
+        "refs": [
+         {
+          "file": "PlayBook.csproj",
+          "line": 16
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No package dependency is declared."
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "number": "10",
+   "title": "Open work and risks",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "missing",
+     "heading": "Topic: Open work and next steps",
+     "text": "What is half done, what was promised to someone, and what you would do next."
+    },
+    {
+     "type": "note",
+     "heading": "Topic: Known issues and risks",
+     "text": "- Every write must send `expectedRevision`; on conflict reread and merge instead of retrying blindly (README.en.md).\n- macOS runtime is unverified; cross-publishing does not count as evidence (AGENTS.md).\n- Real Claude model execution was not verified in v0.2.0; see docs/RELEASE-0.2.0.md."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "label": "In Git",
+       "value": "yes"
+      },
+      {
+       "label": "Branch",
+       "value": "main"
+      },
+      {
+       "label": "Remotes",
+       "value": "origin"
+      },
+      {
+       "label": "Uncommitted changes",
+       "value": 0
+      },
+      {
+       "label": "Commits on no remote",
+       "value": 0
+      },
+      {
+       "label": "Stashes",
+       "value": 0
+      },
+      {
+       "label": "Commits",
+       "value": 5
+      },
+      {
+       "label": "Last commit",
+       "value": "2026-11-07"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "uncommitted",
+     "title": "Uncommitted files",
+     "columns": [
+      {
+       "name": "State"
+      },
+      {
+       "name": "File"
+      }
+     ],
+     "rows": [],
+     "empty": "The work tree is clean."
+    },
+    {
+     "type": "table",
+     "id": "todos",
+     "title": "TODO and FIXME comments",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Tag",
+       "facet": true
+      },
+      {
+       "name": "Text"
+      }
+     ],
+     "rows": [],
+     "empty": "No such comment was found in code."
+    },
+    {
+     "type": "table",
+     "id": "local-only",
+     "title": "Files Git ignores that are present on this computer",
+     "columns": [
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      }
+     ],
+     "rows": [],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "machine-paths",
+     "title": "Folder paths of one computer written into files",
+     "columns": [
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Personal folder",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "C:/DevWork/PlayBook/data",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 86
+         },
+         {
+          "file": "docs/CLAUDE-AND-FOLDERS.md",
+          "line": 8
+         },
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 60
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:/DevWork/PlayBook/bin/Release/net10.0/PlayBook.dll",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 85
+         },
+         {
+          "file": "docs/CLAUDE-AND-FOLDERS.md",
+          "line": 8
+         },
+         {
+          "file": "examples/codex-mcp.toml",
+          "line": 4
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:\\DevWork\\PlayBook",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 18
+         },
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 22
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:\\DevWork\\vendor\\graphify",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 87
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:\\DevWork\\vendor\\graphify\\.venv\\Scripts\\python.exe",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 114
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:/DevWork/PlayBook/scripts/graphify-playbook.py",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 59
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:/DevWork/vendor/graphify/.venv/Scripts/python.exe",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 58
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:\\DevWork\\Example",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/CENTRAL-SERVER-PLAN.md",
+          "line": 93
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:\\DevWork\\PlayBook\\artifacts\\graphify-runtime\\PlayBook.dll",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 124
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:\\DevWork\\PlayBook\\data",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 106
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:\\DevWork\\vendor\\graphify\\.venv",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 113
+         }
+        ]
+       },
+       "no"
+      ],
+      [
+       {
+        "text": "C:\\PlayBookServer\\data",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "docs/PORTABLE-AND-AGENTS.md",
+          "line": 38
+         }
+        ]
+       },
+       "no"
+      ]
+     ],
+     "empty": "No absolute path was found."
+    }
+   ]
+  },
+  {
+   "id": "knowledge",
+   "number": "11",
+   "title": "Knowledge transfer",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "questions",
+     "title": "Hand-over questions",
+     "columns": [
+      {
+       "name": "Question"
+      },
+      {
+       "name": "Answered",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       "Project",
+       "yes"
+      ],
+      [
+       "Successor checklist",
+       "yes"
+      ],
+      [
+       "Known issues and risks",
+       "yes"
+      ],
+      [
+       "Credentials and accounts",
+       "yes"
+      ],
+      [
+       "Open work and next steps",
+       "no"
+      ],
+      [
+       "Deploy and release",
+       "no"
+      ],
+      [
+       "Routine operations",
+       "no"
+      ],
+      [
+       "Data and backups",
+       "no"
+      ],
+      [
+       "People and contacts",
+       "no"
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "file-notes",
+     "title": "Notes on the important files",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Why it matters"
+      },
+      {
+       "name": "Has a note",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "README.en.md",
+          "line": 0
+         }
+        ]
+       },
+       "what the project says about itself",
+       "document"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 0
+         }
+        ]
+       },
+       "entry point; picks the run mode",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 0
+         }
+        ]
+       },
+       "dispatch table: 65 operations",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "START_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "how people start it",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "playbook-harness.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "how people start it",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Domain.cs",
+          "line": 0
+         }
+        ]
+       },
+       "shared foundation used by 17 files",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 0
+         }
+        ]
+       },
+       "shared foundation used by 12 files",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/i18n.js",
+          "line": 0
+         }
+        ]
+       },
+       "shared foundation used by 10 files",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 0
+         }
+        ]
+       },
+       "MCP tool definitions",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       "handles 8 operations",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       "handles 7 operations",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       "handles 7 operations",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 0
+         }
+        ]
+       },
+       "handles 6 operations",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "START_GRAPHIFY.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "graphify.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "playbook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "playbook.sh",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/INSTALL_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/START_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/STOP_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "launch script",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "AGENTS.md",
+          "line": 0
+         }
+        ]
+       },
+       "project document",
+       "document"
+      ]
+     ],
+     "empty": "No important file was derived."
+    },
+    {
+     "type": "missing",
+     "heading": "Topic: People and contacts",
+     "text": "Who uses it, who to ask about what, vendors and other teams (names and how to reach them)."
+    },
+    {
+     "type": "table",
+     "id": "authors",
+     "title": "Authors in the Git history",
+     "columns": [
+      {
+       "name": "Author"
+      },
+      {
+       "name": "Commits",
+       "num": true
+      },
+      {
+       "name": "First commit"
+      },
+      {
+       "name": "Last commit"
+      }
+     ],
+     "rows": [
+      [
+       "R B",
+       5,
+       "2026-10-07",
+       "2026-11-07"
+      ]
+     ],
+     "empty": "No author is known (no Git history, or a shallow clone)."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "number": "12",
+   "title": "Limits and items not verified",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "text": "What is not listed was not found, which does not mean it does not exist. The items below were seen but could not be followed; treat every statement about them as incomplete."
+    },
+    {
+     "type": "table",
+     "id": "gaps",
+     "title": "Not verified",
+     "columns": [
+      {
+       "name": "What"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       "GET /session: the handler was not analysed (only Python handlers are followed)",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 98
+         }
+        ]
+       }
+      ],
+      [
+       "POST /auth/login: the handler was not analysed (only Python handlers are followed)",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 99
+         }
+        ]
+       }
+      ],
+      [
+       "POST /api/{operation}: the handler was not analysed (only Python handlers are followed)",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 100
+         }
+        ]
+       }
+      ],
+      [
+       "POST /media/{projectId}: the handler was not analysed (only Python handlers are followed)",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 104
+         }
+        ]
+       }
+      ],
+      [
+       "GET /health: the handler was not analysed (only Python handlers are followed)",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 108
+         }
+        ]
+       }
+      ],
+      [
+       "MCP /mcp: the handler was not analysed (only Python handlers are followed)",
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 109
+         }
+        ]
+       }
+      ],
+      [
+       "'PPLAYBOOKPROJECT OPERATING SYSTEM' points to '/'; no route was found for it",
+       {
+        "refs": [
+         {
+          "file": "wwwroot/index.html",
+          "line": 4
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "Nothing was recorded as not verified."
+    },
+    {
+     "type": "table",
+     "id": "unfollowed",
+     "title": "Features whose handler was not followed",
+     "columns": [
+      {
+       "name": "Feature"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "GET /session",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 98
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "POST /auth/login",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 99
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "POST /api/{operation}",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 100
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "POST /media/{projectId}",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 104
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "GET /health",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 108
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "MCP /mcp",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 109
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "Every handler that was found was followed."
+    },
+    {
+     "type": "table",
+     "id": "vendored-tables",
+     "title": "Third-party files with dispatch tables that were left out",
+     "columns": [
+      {
+       "name": "File"
+      }
+     ],
+     "rows": [],
+     "empty": "None."
+    }
+   ]
+  },
+  {
+   "id": "inventory",
+   "number": "A",
+   "title": "File inventory",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "files",
+     "title": "Files",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Language",
+       "facet": true
+      },
+      {
+       "name": "Lines",
+       "num": true
+      },
+      {
+       "name": "Category",
+       "facet": true
+      },
+      {
+       "name": "Area"
+      },
+      {
+       "name": "Has a note",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": ".gitattributes",
+          "line": 0
+         }
+        ]
+       },
+       "ignore",
+       2,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": ".gitignore",
+          "line": 0
+         }
+        ]
+       },
+       "ignore",
+       13,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "AGENTS.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       24,
+       "docs",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Access.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       61,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "AgentWorker.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       196,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Connection.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       78,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Desktop.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       20,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Domain.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       23,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Folders.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       259,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Harnesses.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       181,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Library.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       108,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "McpTools.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       102,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Ontology.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       505,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Operations.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       113,
+       "code",
+       "(root)",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Orchestration.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       196,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "PlayBook.csproj",
+          "line": 0
+         }
+        ]
+       },
+       "MSBuild",
+       19,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Program.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       111,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "ProjectScanner.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       84,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Properties/launchSettings.json",
+          "line": 0
+         }
+        ]
+       },
+       "JSON",
+       23,
+       "config",
+       "Properties",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Providers.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       124,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "README.en.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       39,
+       "docs",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       184,
+       "docs",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "START_GRAPHIFY.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "Batch",
+       5,
+       "script",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "START_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "Batch",
+       3,
+       "script",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Start-PlayBook-Desktop.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "PowerShell",
+       34,
+       "script",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Store.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       183,
+       "code",
+       "(root)",
+       "yes"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "ToolRunner.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       132,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "Workspace.cs",
+          "line": 0
+         }
+        ]
+       },
+       "C#",
+       264,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "appsettings.Development.json",
+          "line": 0
+         }
+        ]
+       },
+       "JSON",
+       8,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "appsettings.json",
+          "line": 0
+         }
+        ]
+       },
+       "JSON",
+       9,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/API.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       153,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/CENTRAL-SERVER-PLAN.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       195,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/CLAUDE-AND-FOLDERS.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       61,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/GRAPHIFY-OZ-MAC.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       86,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/GRAPHIFY.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       131,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/HARNESS.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       101,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/ONTOLOGY.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       210,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/OZ-LOGGING.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       44,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/PLAN.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       59,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/PORTABLE-AND-AGENTS.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       64,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "docs/RELEASE-0.2.0.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       21,
+       "docs",
+       "docs",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "examples/codex-mcp.toml",
+          "line": 0
+         }
+        ]
+       },
+       "TOML",
+       7,
+       "config",
+       "examples",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "examples/mcp.json",
+          "line": 0
+         }
+        ]
+       },
+       "JSON",
+       9,
+       "config",
+       "examples",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "examples/ontology-feed.json",
+          "line": 0
+         }
+        ]
+       },
+       "JSON",
+       15,
+       "config",
+       "examples",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "examples/ontology-research.json",
+          "line": 0
+         }
+        ]
+       },
+       "JSON",
+       17,
+       "config",
+       "examples",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "graphify.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "PowerShell",
+       6,
+       "script",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "packages.lock.json",
+          "line": 0
+         }
+        ]
+       },
+       "JSON",
+       104,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "playbook-harness.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "PowerShell",
+       12,
+       "script",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "playbook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "PowerShell",
+       10,
+       "script",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "playbook.sh",
+          "line": 0
+         }
+        ]
+       },
+       "Shell",
+       9,
+       "script",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/INSTALL_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "Batch",
+       3,
+       "script",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/Install-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "PowerShell",
+       81,
+       "script",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/START_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "Batch",
+       3,
+       "script",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/STOP_PLAYBOOK.cmd",
+          "line": 0
+         }
+        ]
+       },
+       "Batch",
+       3,
+       "script",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/Start-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "PowerShell",
+       40,
+       "script",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/Stop-PlayBook.ps1",
+          "line": 0
+         }
+        ]
+       },
+       "PowerShell",
+       11,
+       "script",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/oz/00_먼저읽기.txt",
+          "line": 0
+         }
+        ]
+       },
+       "text",
+       89,
+       "docs",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/oz/install.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       445,
+       "code",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/oz/oz_graphify_mcp.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       149,
+       "code",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/oz/oz_mcp_proxy.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       141,
+       "code",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/oz/oz_support.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       201,
+       "code",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/oz/templates/봇_정리양식.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       20,
+       "docs",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/oz/templates/사람과_봇_업무흐름.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       18,
+       "docs",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/oz/오즈에게_전달.txt",
+          "line": 0
+         }
+        ]
+       },
+       "text",
+       25,
+       "docs",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "portable/oz/클로드에_처음_붙여넣기.txt",
+          "line": 0
+         }
+        ]
+       },
+       "text",
+       17,
+       "docs",
+       "portable",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/central-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       184,
+       "test",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/check-package.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       77,
+       "code",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/fixtures/harness-provider.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       34,
+       "code",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/fixtures/provider.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       28,
+       "code",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/folders-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       83,
+       "test",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify-playbook.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       398,
+       "code",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       157,
+       "test",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/graphify/index.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       32,
+       "web",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/harness-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       216,
+       "test",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/ontology-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       541,
+       "test",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/oz-logging-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       139,
+       "test",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/oz-package-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       243,
+       "test",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/package-oz-mac.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       197,
+       "code",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/package.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       44,
+       "code",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/prepare-public-source.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       27,
+       "code",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/real-provider-smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       82,
+       "test",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "scripts/smoke.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       173,
+       "test",
+       "scripts",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/app.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       91,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/assets.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       118,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/context-menu.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       39,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/flowchart.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       50,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/folders.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       103,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/harness.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       71,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/i18n.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       259,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/index.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       9,
+       "web",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/inventory.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       45,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/media.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       112,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/ontology.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       246,
+       "code",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/style.css",
+          "line": 0
+         }
+        ]
+       },
+       "CSS",
+       47,
+       "web",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/vendor/mermaid/README.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       8,
+       "docs",
+       "wwwroot",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "wwwroot/workspace-ui.js",
+          "line": 0
+         }
+        ]
+       },
+       "JavaScript",
+       149,
+       "code",
+       "wwwroot",
+       "no"
+      ]
+     ],
+     "empty": "None found."
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "number": "B",
+   "title": "How to read this report",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "basis",
+     "title": "Basis of a statement",
+     "columns": [
+      {
+       "name": "Label"
+      },
+      {
+       "name": "Meaning"
+      }
+     ],
+     "rows": [
+      [
+       "observed",
+       "Read from the project's files without running them; each row names the file and line."
+      ],
+      [
+       "inferred",
+       "Concluded from two observations that fit together; not verified."
+      ],
+      [
+       "person",
+       "Written by a person in the notes file; the report repeats it unchanged."
+      ],
+      [
+       "model",
+       "Written by a language model and labelled as such; never counted as a note."
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "priorities",
+     "title": "Priority of a finding",
+     "columns": [
+      {
+       "name": "Priority"
+      },
+      {
+       "name": "Meaning"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Something would be lost or exposed once the previous owner's computer or account is gone."
+      ],
+      [
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "The successor would have to work it out again from the code."
+      ],
+      [
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "Housekeeping; nothing is lost by leaving it."
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "finding-ids",
+     "title": "Finding ids",
+     "columns": [
+      {
+       "name": "Id"
+      },
+      {
+       "name": "Priority"
+      },
+      {
+       "name": "Finding"
+      }
+     ],
+     "rows": [
+      [
+       "HO-01",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "The project has no README"
+      ],
+      [
+       "HO-02",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "How to start the program was not found in the files"
+      ],
+      [
+       "HO-03",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "No tests were found"
+      ],
+      [
+       "HO-04",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "No license file"
+      ],
+      [
+       "HO-05",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "The folder is not in Git, or the repository has no remote"
+      ],
+      [
+       "HO-06",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "There are uncommitted changes"
+      ],
+      [
+       "HO-07",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Commits or stashes exist on no remote"
+      ],
+      [
+       "HO-08",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Settings or data files exist only on this computer"
+      ],
+      [
+       "HO-09",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Personal folder paths are written into code"
+      ],
+      [
+       "HO-10",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Secret-looking values are stored in files"
+      ],
+      [
+       "HO-11",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "The notes do not say what the project is"
+      ],
+      [
+       "HO-12",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Hand-over questions are unanswered"
+      ],
+      [
+       "HO-13",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Important files have no notes"
+      ],
+      [
+       "HO-14",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "Comments in another language have no English version"
+      ],
+      [
+       "HO-20",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Credentials have to be handed over outside the repository"
+      ],
+      [
+       "HO-21",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "TODO and FIXME comments mark unfinished work"
+      ]
+     ],
+     "empty": "None found."
+    }
+   ]
+  }
+ ]
+}

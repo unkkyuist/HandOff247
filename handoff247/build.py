@@ -6,14 +6,41 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from . import __version__, ontology, translate, wiki
+from . import __version__, ontology, report, translate, wiki
 from .mermaid import all_diagrams
 from .model import Project
 from .notes import TRANSLATIONS, Notes
 from .render_html import render as render_html
 from .render_md import Pages, make_linker
 
-PAGE_FILES = ("README.md", "HANDOVER.md", "USERS.md", "RUNNING.md", "CONNECTIONS.md", "CODEMAP.md", "FILES.md")
+PAGE_FILES = ("README.md", "REPORT.md", "HANDOVER.md", "USERS.md", "RUNNING.md", "CONNECTIONS.md", "CODEMAP.md", "FILES.md")
+REPORT_FILES = {"md": "REPORT.md", "html": "report.html", "json": "report.json"}
+
+
+def render_report(data: dict, linker, formats=("md", "html", "json")) -> dict[str, str]:
+    """The standard report in the asked forms: file name -> text."""
+    make = {"md": lambda: report.to_markdown(data, linker), "html": lambda: report.to_html(data, linker),
+            "json": lambda: report.to_json(data)}
+    return {REPORT_FILES[f]: make[f]() for f in REPORT_FILES if f in formats}
+
+
+def write_report(project: Project, out_dir: Path, notes: Notes, links: str = "auto", link_base: str = "",
+                 date: str | None = None, notes_label: str = "HANDOFF.notes.md",
+                 formats=("md", "html", "json")) -> dict:
+    """Write only the standard report. Returns the report model and the paths written."""
+    date = date or datetime.date.today().isoformat()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    translate.apply(project, notes.translations())
+    diagrams = all_diagrams(project)
+    linker = make_linker(links, project, out_dir, link_base)
+    pages = Pages(project, diagrams, notes, linker, notes_label, date)
+    project.links["readiness"] = pages.ready()
+    data = report.build(project, notes, pages, diagrams, date, notes_label)
+    written = []
+    for name, text in render_report(data, linker, formats).items():
+        (out_dir / name).write_text(text, encoding="utf-8", newline="\n")
+        written.append(out_dir / name)
+    return {"report": data, "written": written}
 
 
 def to_json(project: Project, notes: Notes, date: str) -> dict:
@@ -44,10 +71,12 @@ def write_pack(project: Project, out_dir: Path, notes: Notes, links: str = "auto
     onto = ontology.build(project, notes)
     wiki.assign_pages(onto)
     pages.entity_pages = {e["id"]: e["page"] for e in onto["entities"] if e.get("page")}
-    content = {"README.md": pages.readme(), "HANDOVER.md": pages.handover(), "USERS.md": pages.users(),
-               "RUNNING.md": pages.running(), "CONNECTIONS.md": pages.connections(), "CODEMAP.md": pages.codemap(),
-               "FILES.md": pages.file_cards()}
-    for name, text in content.items():
+    rep = report.build(project, notes, pages, diagrams, date, notes_label)
+    rep_files = render_report(rep, linker)
+    content = {"README.md": pages.readme(), "REPORT.md": rep_files["REPORT.md"], "HANDOVER.md": pages.handover(),
+               "USERS.md": pages.users(), "RUNNING.md": pages.running(), "CONNECTIONS.md": pages.connections(),
+               "CODEMAP.md": pages.codemap(), "FILES.md": pages.file_cards()}
+    for name, text in {**content, **rep_files}.items():
         (out_dir / name).write_text(text, encoding="utf-8", newline="\n")
     ddir = out_dir / "diagrams"
     ddir.mkdir(exist_ok=True)
@@ -70,7 +99,7 @@ def write_pack(project: Project, out_dir: Path, notes: Notes, links: str = "auto
             "gaps": pages.undocumented(), "entities": len(onto["entities"]), "relations": len(onto["relations"]),
             "wiki_pages": sum(1 for k in wiki_pages if k.startswith("wiki/")),
             "user_types": len(project.links["journeys"]["user_types"]), "screens": len(project.links["journeys"]["screens"]),
-            "features": len(project.links["journeys"]["features"]), **tr}
+            "features": len(project.links["journeys"]["features"]), "report": rep, **tr}
 
 
 def write_wiki(out_dir: Path, pages: dict[str, str]) -> None:

@@ -8,7 +8,8 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-from .model import Edge, Fact, FileInfo, Project
+from .leaving import SECRET_WORDS
+from .model import Edge, FileInfo, Project
 
 PATH_TOKEN = re.compile(r"[A-Za-z0-9_.~%$:{}()\\/@+-]*[A-Za-z0-9_-]\.[A-Za-z0-9]{1,10}(?![\w])")
 PORT_LITERAL = re.compile(r"\b(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]|\*|\+):(\d{2,5})\b")
@@ -28,6 +29,15 @@ SYSTEM_ENV = {"PATH", "HOME", "USERPROFILE", "USERNAME", "USER", "LOCALAPPDATA",
               "PROGRAMFILES(X86)", "PROGRAMDATA", "TEMP", "TMP", "TMPDIR", "SYSTEMROOT", "WINDIR", "COMSPEC",
               "PATHEXT", "SHELL", "LANG", "PWD", "OS", "COMPUTERNAME", "HOSTNAME", "XDG_CONFIG_HOME",
               "XDG_DATA_HOME", "XDG_CACHE_HOME", "PSMODULEPATH", "PROCESSOR_ARCHITECTURE"}
+
+
+NOT_COPIED = "[value not copied]"
+
+
+def secret_name(name: str) -> bool:
+    """Whether the name of an environment variable suggests that its value is a secret
+    (the same test as leaving.secret_env, which lists these names for the handover page)."""
+    return bool(set(re.split(r"[_\W]+", name.upper())) & SECRET_WORDS)
 
 
 def area_of(path: str) -> str:
@@ -197,13 +207,19 @@ def link(project: Project) -> None:
     entries = [fc for fc in facts if fc.kind == "entry"]
     modes = [fc for fc in facts if fc.kind == "mode"]
     tables_by_id: dict[str, dict] = {}
+    # third-party code is not the project's operations: its dispatch tables are counted, not linked
+    vendored = {f.path for f in project.files if "vendored" in f.tags}
+    vendored_tables: Counter = Counter()
     for fc in facts:
         if fc.kind == "dispatch_table":
+            if fc.file in vendored:
+                vendored_tables[fc.file] += 1
+                continue
             tables_by_id[fc.data["table"]] = {"id": fc.data["table"], "file": fc.file, "line": fc.line,
                                               "cls": fc.data["cls"], "method": fc.data["method"],
                                               "selector": fc.data["selector"], "ops": {}}
     for fc in facts:
-        if fc.kind == "dispatch" and fc.data["table"] in tables_by_id:
+        if fc.kind == "dispatch" and fc.file not in vendored and fc.data["table"] in tables_by_id:
             t = tables_by_id[fc.data["table"]]
             htype = fc.data["handler_type"]
             hfile = types.get(htype, [""])[0] if htype else ""
@@ -357,7 +373,7 @@ def link(project: Project) -> None:
                     mode = next((t for t in toks if t in mode_names), "")
                     return {"channel": "process", "detail": l.data["text"], "mode": mode, "wrapper": f"{path}:{a}"}
             body = text_range(path, a, b)
-            for tid, t in tables_by_id.items():
+            for t in tables_by_id.values():
                 if t["method"] and re.search(r"\.\s*" + re.escape(t["method"]) + r"\s*\(", body):
                     return {"channel": "in-process", "detail": f'{t["cls"]}.{t["method"]}', "wrapper": f"{path}:{a}"}
             # a wrapper that calls another local wrapper (cli() -> command() -> subprocess.run)
@@ -505,6 +521,13 @@ def link(project: Project) -> None:
             env[fc.data["name"]]["writes"].append({"file": fc.file, "line": fc.line, "value": fc.data.get("value", "")})
     for name, uses in env.items():
         uses["system"] = name.upper() in SYSTEM_ENV
+        # A literal default or assigned value of a variable whose name suggests a secret is itself a
+        # secret: the model keeps where it is read and set, never the value, so no page or JSON has it.
+        if secret_name(name) and not uses["system"]:
+            for r in uses["reads"]:
+                r["default"] = NOT_COPIED if r["default"] else ""
+            for w in uses["writes"]:
+                w["value"] = NOT_COPIED if w["value"] else ""
     ports = []
     seen_ports = set()
 
@@ -591,6 +614,8 @@ def link(project: Project) -> None:
         "entries": [{"file": e.file, "line": e.line, **e.data} for e in entries],
         "modes": mode_info,
         "tables": tables,
+        # dispatch tables seen in vendored files and left out of "tables" (shown, not analysed)
+        "vendored_tables": [{"file": p, "tables": n} for p, n in sorted(vendored_tables.items())],
         "routes": routes,
         "static": [{"file": s.file, "line": s.line, **s.data} for s in static],
         "mcp_tools": mcp_tools,

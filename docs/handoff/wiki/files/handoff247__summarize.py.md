@@ -7,7 +7,7 @@ source: "handoff247/summarize.py"
 
 # `handoff247/summarize.py`
 
-> The optional `--summarize` step. It shells out to `codex exec` (read-only sandbox, empty temporary folder, `--ephemeral`, an output schema) with batches of files and their analysis facts, and keeps the answers in `<note…
+> The optional `--summarize` step. It shells out to `codex exec` (read-only sandbox, empty temporary folder, `--ephemeral`, an output schema) with batches of files and their analysis facts, and keeps the answers in `&lt;note…
 
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
@@ -35,7 +35,7 @@ source: "handoff247/summarize.py"
 
 **is imported by** ←
 
-- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/cli.py:9](../../../../handoff247/cli.py#L9)
+- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/cli.py:10](../../../../handoff247/cli.py#L10)
 - [`handoff247/mcp.py`](handoff247__mcp.py.md) · [handoff247/mcp.py:27](../../../../handoff247/mcp.py#L27)
 - [`handoff247/workspace.py`](handoff247__workspace.py.md) · [handoff247/workspace.py:17](../../../../handoff247/workspace.py#L17)
 

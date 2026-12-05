@@ -66,6 +66,192 @@ def _render_cmd(node: ast.AST) -> str:
     return "{" + (_dotted(node) or "…") + "}"
 
 
+def _kw(call: ast.Call, name: str) -> ast.AST | None:
+    return next((k.value for k in call.keywords if k.arg == name), None)
+
+
+def _binding_counts(tree: ast.Module, names: set[str]) -> dict[str, int]:
+    """How many times each name is bound anywhere in the file, in any scope: assignment targets of
+    every kind, parameters, imports, ``def`` / ``class`` names, and assignments to ``<name>.url_prefix``
+    or ``<name>.prefix``. A name that is bound more than once may not be the object it looks like."""
+    counts = dict.fromkeys(names, 0)
+
+    def hit(name: str) -> None:
+        if name in counts:
+            counts[name] += 1
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            if isinstance(node.ctx, (ast.Store, ast.Del)):
+                hit(node.id)
+        elif isinstance(node, ast.arg):
+            hit(node.arg)
+        elif isinstance(node, ast.alias):
+            hit((node.asname or node.name).split(".")[0])
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            hit(node.name)
+        elif isinstance(node, ast.ExceptHandler):
+            hit(node.name or "")
+        elif isinstance(node, ast.Attribute):
+            if (isinstance(node.ctx, (ast.Store, ast.Del)) and isinstance(node.value, ast.Name)
+                    and node.attr in ("url_prefix", "prefix")):
+                hit(node.value.id)
+    return counts
+
+
+def _registered_object(call: ast.Call) -> ast.AST | None:
+    """The blueprint / router argument of a ``register_blueprint`` / ``include_router`` call, given
+    by position or by keyword (``blueprint=`` / ``router=``)."""
+    if call.args:
+        return call.args[0]
+    return _kw(call, "blueprint" if call.func.attr == "register_blueprint" else "router")
+
+
+def _blueprint_prefixes(tree: ast.Module) -> dict[str, dict]:
+    """Names bound at module level to a Flask ``Blueprint`` / FastAPI ``APIRouter`` in this file
+    (by a plain or an annotated assignment). For each name:
+
+        router     True for an ``APIRouter``
+        state      "applied": the URL prefix is certain and is in ``prefix`` (it may be empty);
+                   "unregistered": no registration of the name was found in this file;
+                   "uncertain": it is registered in this file, but the prefix cannot be relied on
+        prefix     the certain prefix (state "applied" only)
+        declared   the literal constructor prefix that was not applied (other states; "" when none
+                   or when the name is bound more than once)
+        name       the blueprint's own name, the literal first argument of ``Blueprint(...)``, which
+                   is what ``url_for("<name>.<handler>")`` uses ("" when not a literal or rebound)
+
+    A prefix is certain only when the name is bound exactly once in the whole file, is not put into a
+    collection or given a second name, its constructor prefix is absent or a string literal, and every
+    registration of it in this file (``register_blueprint`` / ``include_router``, the object given by
+    position or by keyword) gives the same literal value. With a computed prefix, two different
+    values or a parent blueprint the route keeps the path as declared."""
+    own: dict[str, str | None] = {}  # name -> literal constructor prefix ("" when none), None when computed
+    routers: set[str] = set()
+    flask_names: dict[str, str] = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+        elif isinstance(node, ast.AnnAssign):
+            target = node.target
+        else:
+            continue
+        if not (isinstance(target, ast.Name) and isinstance(node.value, ast.Call)):
+            continue
+        ctor = _name(node.value.func)
+        if ctor not in ("Blueprint", "APIRouter"):
+            continue
+        name = target.id
+        if name in own:
+            continue
+        value = _kw(node.value, "url_prefix" if ctor == "Blueprint" else "prefix")
+        own[name] = "" if value is None else _lit(value)
+        if ctor == "APIRouter":
+            routers.add(name)
+        else:
+            first = node.value.args[0] if node.value.args else _kw(node.value, "name")
+            flask_names[name] = (_lit(first) if first is not None else None) or ""
+    counts = _binding_counts(tree, set(own))
+    single = {name for name in own if counts[name] == 1}
+    unresolved: set[str] = set()
+    registered: dict[str, set[str]] = {}
+    seen_registration: set[str] = set()
+    for node in ast.walk(tree):
+        # a name that is put into a collection, given a second name or looped over can be registered
+        # through that other name, which is not followed
+        if isinstance(node, (ast.List, ast.Tuple, ast.Set)):
+            held = node.elts
+        elif isinstance(node, ast.Dict):
+            held = node.values
+        elif isinstance(node, (ast.Assign, ast.AnnAssign, ast.NamedExpr)):
+            held = [node.value]
+        elif isinstance(node, (ast.For, ast.AsyncFor, ast.comprehension)):
+            held = [node.iter]
+        else:
+            held = []
+        for h in held:
+            if isinstance(h, ast.Name) and h.id in own:
+                unresolved.add(h.id)
+                seen_registration.add(h.id)
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                and node.func.attr in ("register_blueprint", "include_router")):
+            continue
+        obj = _registered_object(node)
+        if not (isinstance(obj, ast.Name) and obj.id in own):
+            continue
+        name = obj.id
+        seen_registration.add(name)
+        flask = node.func.attr == "register_blueprint"
+        value = _kw(node, "url_prefix" if flask else "prefix")
+        if (flask == (name in routers) or own[name] is None or _dotted(node.func.value) in own
+                or any(k.arg is None for k in node.keywords) or (value is not None and _lit(value) is None)):
+            unresolved.add(name)  # wrong kind of registration, nested blueprint, **options or computed prefix
+        elif value is None:
+            registered.setdefault(name, set()).add(own[name])
+        elif flask:
+            registered.setdefault(name, set()).add(_lit(value))  # Flask: the registration prefix replaces
+        else:
+            registered.setdefault(name, set()).add(_lit(value) + own[name])  # FastAPI: plain concatenation
+    out: dict[str, dict] = {}
+    for name, prefix in own.items():
+        info = {"router": name in routers, "state": "uncertain" if name in seen_registration else "unregistered",
+                "prefix": "", "declared": "", "name": flask_names.get(name, "") if name in single else ""}
+        seen = registered.get(name, set())
+        if name in single and prefix is not None and name not in unresolved and len(seen) == 1:
+            info["state"], info["prefix"] = "applied", next(iter(seen))
+        elif name in single and prefix:
+            info["declared"] = prefix
+        out[name] = info
+    return out
+
+
+def _prefixed(prefix: str, path: str, plain: bool = False) -> str:
+    """The route path under a prefix. ``plain`` is FastAPI (prefix and path are concatenated as they
+    are); otherwise Flask, where an empty rule is the prefix itself and one slash joins the two."""
+    if not prefix:
+        return path
+    if plain:
+        return prefix + path
+    if not path:
+        return prefix
+    return prefix.rstrip("/") + "/" + path.lstrip("/")
+
+
+def _url_rule_views(call: ast.Call, funcs: dict, classes: dict) -> list[tuple[str, str, int]]:
+    """(verb, handler name, handler line) for one ``add_url_rule`` call; empty when the view is not a
+    function or a ``Class.as_view(...)`` defined exactly once at module level in the same file."""
+    view = _kw(call, "view_func") or (call.args[2] if len(call.args) > 2 else None)
+    methods = _kw(call, "methods")
+    verbs = None
+    if methods is not None:
+        if not isinstance(methods, (ast.List, ast.Tuple)) or not all(_lit(e) for e in methods.elts):
+            return []
+        verbs = [_lit(e).upper() for e in methods.elts]
+    if isinstance(view, ast.Name) and len(funcs.get(view.id, [])) == 1:
+        return [(",".join(verbs) if verbs else "GET", view.id, funcs[view.id][0].lineno)]
+    if (isinstance(view, ast.Call) and isinstance(view.func, ast.Attribute) and view.func.attr == "as_view"
+            and isinstance(view.func.value, ast.Name) and len(classes.get(view.func.value.id, [])) == 1):
+        body = classes[view.func.value.id][0].body
+        if verbs is None:
+            # Flask routes only the verbs of a class-level ``methods`` when add_url_rule names none
+            own = [s.value for s in body
+                   if (isinstance(s, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "methods" for t in s.targets))
+                   or (isinstance(s, ast.AnnAssign) and s.value is not None
+                       and isinstance(s.target, ast.Name) and s.target.id == "methods")]
+            if own:
+                if (len(own) != 1 or not isinstance(own[0], (ast.List, ast.Tuple))
+                        or not all(_lit(e) for e in own[0].elts)):
+                    return []
+                verbs = [_lit(e).upper() for e in own[0].elts]
+        out = []
+        for sub in body:
+            if (isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef)) and sub.name in ("get", "post", "put", "delete", "patch")
+                    and (verbs is None or sub.name.upper() in verbs)):
+                out.append((sub.name.upper(), sub.name, sub.lineno))
+        return out
+    return []
+
+
 def analyze(f: FileInfo, facts: list[Fact]) -> None:
     try:
         tree = ast.parse(f.text, filename=f.path)
@@ -134,6 +320,48 @@ def analyze(f: FileInfo, facts: list[Fact]) -> None:
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and node.module in ("subprocess", "os", "asyncio"):
             from_subprocess.update(a.asname or a.name for a in node.names)
+    blueprints = _blueprint_prefixes(tree)
+    imported_roots: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            imported_roots.update((a.asname or a.name).split(".")[0] for a in node.names)
+    top_funcs: dict[str, list[ast.AST]] = {}
+    top_classes: dict[str, list[ast.ClassDef]] = {}
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            top_funcs.setdefault(node.name, []).append(node)
+        elif isinstance(node, ast.ClassDef):
+            top_classes.setdefault(node.name, []).append(node)
+
+    def route_data(owner: str, verb: str, path: str, handler: str) -> dict:
+        """Route fact data. Besides verb, path and handler:
+
+        blueprint        the name the route is declared on, when this file binds it to a Blueprint / APIRouter
+        blueprint_name   that blueprint's own name (``Blueprint("<name>", ...)``), when it is a literal
+        router           True when it is an APIRouter
+        prefix_state     "applied" (the path includes the certain prefix), "unregistered" or "uncertain"
+                         (the path is as declared; see ``_blueprint_prefixes``)
+        declared_prefix  the constructor prefix that was not applied
+        imported_owner   the name the route is declared on, when it is imported into this file; what it
+                         is (application, blueprint, router) is then not known here
+        """
+        bp = blueprints.get(owner)
+        data = {"verb": verb, "path": path, "handler": handler, "calls": []}
+        if bp is not None:
+            data["path"] = _prefixed(bp["prefix"], path, plain=bp["router"])
+            data["blueprint"] = owner
+            data["prefix_state"] = bp["state"]
+            if bp["name"]:
+                data["blueprint_name"] = bp["name"]
+            if bp["router"]:
+                data["router"] = True
+            if bp["declared"]:
+                # not applied: the registration that decides the real prefix is not certain from this file
+                data["declared_prefix"] = bp["declared"]
+        elif owner and owner.split(".")[0] in imported_roots:
+            data["imported_owner"] = owner
+        return data
+
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             for deco in node.decorator_list:
@@ -146,8 +374,7 @@ def analyze(f: FileInfo, facts: list[Fact]) -> None:
                     for kw in deco.keywords:
                         if kw.arg == "methods" and isinstance(kw.value, (ast.List, ast.Tuple)):
                             verb = ",".join(_lit(e) or "?" for e in kw.value.elts)
-                    facts.append(Fact("route", f.path, node.lineno, {"verb": verb, "path": _lit(deco.args[0]),
-                                                                    "handler": node.name, "calls": []}))
+                    facts.append(Fact("route", f.path, node.lineno, route_data(owner, verb, _lit(deco.args[0]), node.name)))
                 if dname == "tool" and owner:
                     name = node.name
                     if isinstance(deco, ast.Call):
@@ -162,6 +389,10 @@ def analyze(f: FileInfo, facts: list[Fact]) -> None:
             continue
         fname = _name(node.func)
         dotted = _dotted(node.func)
+        if fname == "add_url_rule" and isinstance(node.func, ast.Attribute) and node.args and _lit(node.args[0]) is not None:
+            owner = _dotted(node.func.value)
+            for verb, handler, line in _url_rule_views(node, top_funcs, top_classes):
+                facts.append(Fact("route", f.path, line, route_data(owner, verb, _lit(node.args[0]), handler)))
         if node.args and _lit(node.args[0]) is not None and re.fullmatch(r"[A-Za-z][\w.:/-]{0,79}", _lit(node.args[0])):
             facts.append(Fact("call", f.path, node.lineno, {"func": fname, "value": _lit(node.args[0])}))
         if fname in SUBPROCESS_FUNCS and (dotted.startswith(("subprocess.", "os.", "asyncio.")) or dotted in from_subprocess):

@@ -54,7 +54,7 @@ In the order of the handler. A step that starts with *when* only runs under that
 
 1. editor: link whose text is set at run time on templates/review.html — [templates/review.html:7](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/review.html#L7)
 2. the route lets through role editor (@require_role('editor')) — [app.py:94](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L94)
-3. GET /review/<int:article_id> runs `review_detail` — [app.py:95](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L95)
+3. GET /review/&lt;int:article_id> runs `review_detail` — [app.py:95](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L95)
 4. *when* `user_id`: reads users — [db.py:25](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/db.py#L25) *(through `require_role → current_user → db.get_user`)*
 5. *when* `user is None`: redirects to GET,POST /login — [auth.py:21](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/auth.py#L21) *(through `require_role`)*
 6. shows templates/review_detail.html — [app.py:96](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L96)
@@ -96,4 +96,4 @@ Settings, states and outside dependencies this feature depends on.
 
 - nothing specific to this feature
 
-*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points listed under `check`.*
+*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check.*

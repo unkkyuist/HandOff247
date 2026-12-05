@@ -39,6 +39,7 @@ source: "handoff247/analyzers/__init__.py"
 **is imported by** ←
 
 - [`handoff247/pipeline.py`](handoff247__pipeline.py.md) · [handoff247/pipeline.py:6](../../../../handoff247/pipeline.py#L6)
+- [`tests/test_analyzers.py`](tests__test_analyzers.py.md) · [tests/test_analyzers.py:12](../../../../tests/test_analyzers.py#L12)
 
 ## Comment in the file
 

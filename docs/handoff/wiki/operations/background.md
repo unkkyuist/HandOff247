@@ -8,8 +8,8 @@ source: "handoff247/journeys.py"
 # `background`
 
 - **Class:** Operation — One named operation of a dispatch table.
-- **Source:** [handoff247/journeys.py:161](../../../../handoff247/journeys.py#L161)
+- **Source:** [handoff247/journeys.py:260](../../../../handoff247/journeys.py#L260)
 
 **is an operation of** ←
 
-- [`handoff247/journeys.py:139`](../operations.md) · [handoff247/journeys.py:161](../../../../handoff247/journeys.py#L161)
+- [`handoff247/journeys.py:238`](../operations.md) · [handoff247/journeys.py:260](../../../../handoff247/journeys.py#L260)

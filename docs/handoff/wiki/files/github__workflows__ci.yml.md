@@ -12,12 +12,12 @@ source: ".github/workflows/ci.yml"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** YAML
 - **Kind of file:** config
-- **Lines:** 33
+- **Lines:** 35
 - **Source:** [.github/workflows/ci.yml](../../../../.github/workflows/ci.yml)
 
 **runs** →
 
-- [`README.md`](README.md.md) · [.github/workflows/ci.yml:33](../../../../.github/workflows/ci.yml#L33)
+- [`README.md`](README.md.md) · [.github/workflows/ci.yml:35](../../../../.github/workflows/ci.yml#L35)
 
 **starts** →
 

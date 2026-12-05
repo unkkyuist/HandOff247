@@ -20,9 +20,9 @@ source: "app.py"
 
 **appears on** ←
 
-- [`templates/article.html`](../screens/templates__article.html.md) (<img>) · [templates/article.html:9](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/article.html#L9)
-- [`templates/home.html`](../screens/templates__home.html.md) (<img>) · [templates/home.html:8](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/home.html#L8)
-- [`templates/review_detail.html`](../screens/templates__review_detail.html.md) (<img>) · [templates/review_detail.html:6](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/review_detail.html#L6)
+- [`templates/article.html`](../screens/templates__article.html.md) (&lt;img>) · [templates/article.html:9](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/article.html#L9)
+- [`templates/home.html`](../screens/templates__home.html.md) (&lt;img>) · [templates/home.html:8](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/home.html#L8)
+- [`templates/review_detail.html`](../screens/templates__review_detail.html.md) (&lt;img>) · [templates/review_detail.html:6](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/review_detail.html#L6)
 
 **is provided by** ←
 
@@ -64,9 +64,9 @@ source: "app.py"
 
 **Referenced at**
 
-- [templates/article.html:9](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/article.html#L9) — <img>, shown when `article.cover`
-- [templates/home.html:8](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/home.html#L8) — <img>, shown when `a.cover`
-- [templates/review_detail.html:6](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/review_detail.html#L6) — <img>, shown when `article.cover`
+- [templates/article.html:9](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/article.html#L9) — &lt;img>, shown when `article.cover`
+- [templates/home.html:8](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/home.html#L8) — &lt;img>, shown when `a.cover`
+- [templates/review_detail.html:6](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/review_detail.html#L6) — &lt;img>, shown when `article.cover`
 
 **If it is replaced or deleted**
 

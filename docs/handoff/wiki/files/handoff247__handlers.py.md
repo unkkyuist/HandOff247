@@ -12,7 +12,7 @@ source: "handoff247/handlers.py"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
 - **Kind of file:** code
-- **Lines:** 710
+- **Lines:** 1139
 - **Source:** [handoff247/handlers.py](../../../../handoff247/handlers.py)
 
 **Notes from the previous owner**
@@ -21,15 +21,16 @@ source: "handoff247/handlers.py"
 
 **defines** →
 
-- `PyIndex` · [handoff247/handlers.py:258](../../../../handoff247/handlers.py#L258)
+- `PyIndex` · [handoff247/handlers.py:582](../../../../handoff247/handlers.py#L582)
 
 **imports** →
 
-- [`handoff247/model.py`](handoff247__model.py.md) · [handoff247/handlers.py:25](../../../../handoff247/handlers.py#L25)
+- [`handoff247/leaving.py`](handoff247__leaving.py.md) · [handoff247/handlers.py:139](../../../../handoff247/handlers.py#L139)
+- [`handoff247/model.py`](handoff247__model.py.md) · [handoff247/handlers.py:26](../../../../handoff247/handlers.py#L26)
 
 **refers to** →
 
-- [`handoff247/__init__.py`](handoff247____init__.py.md) · [handoff247/handlers.py:316](../../../../handoff247/handlers.py#L316)
+- [`handoff247/__init__.py`](handoff247____init__.py.md) · [handoff247/handlers.py:640](../../../../handoff247/handlers.py#L640)
 
 **is part of** ←
 
@@ -37,8 +38,15 @@ source: "handoff247/handlers.py"
 
 **is imported by** ←
 
-- [`handoff247/journeys.py`](handoff247__journeys.py.md) · [handoff247/journeys.py:25](../../../../handoff247/journeys.py#L25)
+- [`handoff247/journeys.py`](handoff247__journeys.py.md) · [handoff247/journeys.py:26](../../../../handoff247/journeys.py#L26)
+- [`handoff247/screens.py`](handoff247__screens.py.md) · [handoff247/screens.py:20](../../../../handoff247/screens.py#L20)
+- [`tests/test_handlers.py`](tests__test_handlers.py.md) · [tests/test_handlers.py:17](../../../../tests/test_handlers.py#L17)
 - [`tests/test_handoff.py`](tests__test_handoff.py.md) · [tests/test_handoff.py:852](../../../../tests/test_handoff.py#L852)
+- [`tests/test_review_handlers.py`](tests__test_review_handlers.py.md) · [tests/test_review_handlers.py:19](../../../../tests/test_review_handlers.py#L19)
+
+**is referred to by** ←
+
+- [`tests/test_handlers.py`](tests__test_handlers.py.md) · [tests/test_handlers.py:1](../../../../tests/test_handlers.py#L1)
 
 ## Comment in the file
 
@@ -46,12 +54,12 @@ What a route does, read from its handler. *(module docstring)*
 
 ## Defined here
 
-- `parse_sql` — function, [line 83](../../../../handoff247/handlers.py#L83) — Tables a statement reads or writes, and the column values it sets or filters on.
-- `PyIndex` — class, [line 258](../../../../handoff247/handlers.py#L258) — Functions, imports and module-level settings of every Python file of the project.
-- `PyIndex.module_file` — method, [line 309](../../../../handoff247/handlers.py#L309)
-- `PyIndex.resolve_call` — method, [line 336](../../../../handoff247/handlers.py#L336) — (file, function name) when the call certainly targets a function of this project.
-- `PyIndex.resolve_const` — method, [line 350](../../../../handoff247/handlers.py#L350) — (file, NAME) of a module-level variable that an expression names.
-- `PyIndex.handler` — method, [line 364](../../../../handoff247/handlers.py#L364)
-- `PyIndex.access` — method, [line 377](../../../../handoff247/handlers.py#L377) — Who may call a route, as far as its decorators say.
-- `PyIndex.effects` — method, [line 410](../../../../handoff247/handlers.py#L410)
-- `access_other` — function, [line 679](../../../../handoff247/handlers.py#L679) — Role checks written directly on a route in JavaScript/TypeScript or C#.
+- `parse_sql` — function, [line 204](../../../../handoff247/handlers.py#L204) — Tables a statement reads or writes, and the column values it sets or filters on.
+- `PyIndex` — class, [line 582](../../../../handoff247/handlers.py#L582) — Functions, imports and module-level settings of every Python file of the project.
+- `PyIndex.module_file` — method, [line 633](../../../../handoff247/handlers.py#L633)
+- `PyIndex.resolve_call` — method, [line 660](../../../../handoff247/handlers.py#L660) — (file, function name) when the call certainly targets a function of this project.
+- `PyIndex.resolve_const` — method, [line 674](../../../../handoff247/handlers.py#L674) — (file, NAME) of a module-level variable that an expression names.
+- `PyIndex.handler` — method, [line 688](../../../../handoff247/handlers.py#L688)
+- `PyIndex.access` — method, [line 701](../../../../handoff247/handlers.py#L701) — Who may call a route, as far as its decorators say.
+- `PyIndex.effects` — method, [line 823](../../../../handoff247/handlers.py#L823)
+- `access_other` — function, [line 1108](../../../../handoff247/handlers.py#L1108) — Role checks written directly on a route in JavaScript/TypeScript or C#.

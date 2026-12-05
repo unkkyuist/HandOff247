@@ -1,6 +1,6 @@
 ---
 generator: HandOff247
-id: "op:html"
+id: "op:handoff247/analyzers/__init__.py:7:html"
 type: Operation
 source: "handoff247/analyzers/__init__.py"
 ---

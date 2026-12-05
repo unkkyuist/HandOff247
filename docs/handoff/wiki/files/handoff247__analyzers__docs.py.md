@@ -12,7 +12,7 @@ source: "handoff247/analyzers/docs.py"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
 - **Kind of file:** code
-- **Lines:** 211
+- **Lines:** 213
 - **Source:** [handoff247/analyzers/docs.py](../../../../handoff247/analyzers/docs.py)
 
 **Notes from the previous owner**
@@ -50,10 +50,10 @@ Markdown/text documents and configuration files (MSBuild, package.json, pyprojec
 ## Defined here
 
 - `analyze_markdown` — function, [line 17](../../../../handoff247/analyzers/docs.py#L17)
-- `analyze_text` — function, [line 69](../../../../handoff247/analyzers/docs.py#L69)
-- `analyze_json` — function, [line 94](../../../../handoff247/analyzers/docs.py#L94)
-- `analyze_toml` — function, [line 131](../../../../handoff247/analyzers/docs.py#L131)
-- `analyze_requirements` — function, [line 155](../../../../handoff247/analyzers/docs.py#L155)
-- `analyze_msbuild` — function, [line 164](../../../../handoff247/analyzers/docs.py#L164)
-- `analyze_dockerfile` — function, [line 187](../../../../handoff247/analyzers/docs.py#L187)
-- `analyze_yaml` — function, [line 202](../../../../handoff247/analyzers/docs.py#L202)
+- `analyze_text` — function, [line 71](../../../../handoff247/analyzers/docs.py#L71)
+- `analyze_json` — function, [line 96](../../../../handoff247/analyzers/docs.py#L96)
+- `analyze_toml` — function, [line 133](../../../../handoff247/analyzers/docs.py#L133)
+- `analyze_requirements` — function, [line 157](../../../../handoff247/analyzers/docs.py#L157)
+- `analyze_msbuild` — function, [line 166](../../../../handoff247/analyzers/docs.py#L166)
+- `analyze_dockerfile` — function, [line 189](../../../../handoff247/analyzers/docs.py#L189)
+- `analyze_yaml` — function, [line 204](../../../../handoff247/analyzers/docs.py#L204)

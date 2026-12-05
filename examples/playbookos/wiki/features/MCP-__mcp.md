@@ -42,4 +42,4 @@ In the order of the handler. A step that starts with *when* only runs under that
 - no access check was found on the route; a check made in middleware or a base class would not be seen
 - no link, button or script call that starts this feature was found on a screen
 
-*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points listed under `check`.*
+*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check.*

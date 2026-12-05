@@ -116,6 +116,28 @@ def parse(text: str, path: Path | None = None) -> Notes:
     return notes
 
 
+BOM = "﻿"
+
+
+def read_exact(path: Path) -> tuple[str, str]:
+    """The notes file as it is on disk: (byte order mark or '', text). Nothing is translated,
+    so every line keeps the ending it has ("\\r\\n", "\\n") and a write of the same text gives
+    the same bytes."""
+    text = path.read_bytes().decode("utf-8")
+    return (BOM, text[1:]) if text.startswith(BOM) else ("", text)
+
+
+def write_exact(path: Path, mark: str, text: str) -> None:
+    path.write_bytes((mark + text).encode("utf-8"))
+
+
+def line_ending(text: str) -> str:
+    """The ending most lines of ``text`` have, for the lines HandOff247 adds. A file with as
+    many of one as of the other counts as CRLF, an empty one as LF."""
+    crlf = text.count("\r\n")
+    return "\r\n" if crlf and crlf >= text.count("\n") - crlf else "\n"
+
+
 def load(path: Path | None) -> Notes:
     if path and path.is_file():
         return parse(path.read_text(encoding="utf-8-sig"), path)
@@ -165,42 +187,55 @@ def render_new(project: Project) -> str:
     return "\n".join(lines)
 
 
-def _add_translation_rows(text: str, notes: Notes, project: Project) -> tuple[str, int]:
-    """Insert rows for new foreign text after the last row of an existing Translations table."""
+def _add_translation_rows(text: str, notes: Notes, project: Project, newline: str = "\n") -> tuple[str, int]:
+    """Insert rows for new foreign text after the last row of an existing Translations table.
+    ``text`` is the file as it is on disk; its lines keep the endings they have, and only
+    the inserted rows get ``newline``."""
     have = {translate.norm(o) for o, _ in notes.translation_rows()}
     new = [x for x in translate.texts(project) if x not in have]
     if not new:
         return text, 0
-    lines = text.split("\n")
-    start = next(i for i, l in enumerate(lines) if (m := HEADING.match(l)) and m.group(1).strip() == TRANSLATIONS)
-    end = next((i for i in range(start + 1, len(lines)) if HEADING.match(lines[i])), len(lines))
+    lines = text.split("\n")                     # a line of a CRLF file keeps its "\r" here
+    heads = [m.group(1).strip() if (m := HEADING.match(l.rstrip("\r"))) else None for l in lines]
+    start = next((i for i, h in enumerate(heads) if h == TRANSLATIONS), None)
+    if start is None:                            # the heading is not on a line of its own here: add nothing
+        return text, 0
+    end = next((i for i in range(start + 1, len(lines)) if heads[i] is not None), len(lines))
     rows = [i for i in range(start + 1, end) if lines[i].strip().startswith("|")]
     if rows:
         at, insert = rows[-1] + 1, [_row(x) for x in new]
     else:
         at = start + 1
         insert = ["| Original | English |", "|---|---|", *[_row(x) for x in new]]
-    return "\n".join(lines[:at] + insert + lines[at:]), len(new)
+    head = "\n".join(lines[:at])
+    if at < len(lines):
+        return head + "\n" + "".join(row + newline for row in insert) + "\n".join(lines[at:]), len(new)
+    return head + "".join(newline + row for row in insert), len(new)      # the file ends without a newline
 
 
 def update(path: Path, project: Project) -> tuple[int, int, int]:
     """Create the notes file or append headings (and translation rows) that are missing.
     Returns (headings added, translation rows added, headings already there)."""
     if not path.exists():
-        path.write_text(render_new(project), encoding="utf-8")
+        path.write_text(render_new(project), encoding="utf-8", newline="\n")
         return len(skeleton(project)), len(translate.texts(project)), 0
-    text = path.read_text(encoding="utf-8-sig")
-    notes = parse(text, path)
+    # Keep the bytes the file already has: this is the user's own file, and a platform
+    # default would turn every line into a change in version control. The text is read and
+    # written without newline translation, so a file with mixed endings keeps each line as
+    # it is and a byte order mark stays; only what is added here uses the ending most lines have.
+    mark, text = read_exact(path)
+    newline = line_ending(text)
+    notes = parse(text.replace("\r\n", "\n").replace("\r", "\n"), path)        # lookups only
     added = 0
     if TRANSLATIONS in notes.body:
-        text, added = _add_translation_rows(text, notes, project)
+        text, added = _add_translation_rows(text, notes, project, newline)
     missing = [(k, b) for k, b in skeleton(project) if k not in notes.body]
     if missing:
         add = ["", "<!-- added by HandOff247 for new items -->"]
         for key, body in missing:
             add += [f"## {key}", body, ""]
-        sep = "" if text.endswith("\n") else "\n"
-        text = text + sep + "\n".join(add)
+        sep = "" if text.endswith("\n") or not text else newline
+        text = text + sep + "\n".join(add).replace("\n", newline)
     if added or missing:
-        path.write_text(text, encoding="utf-8")
+        write_exact(path, mark, text)
     return len(missing), added, len(notes.order)

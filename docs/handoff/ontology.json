@@ -1,7 +1,7 @@
 {
  "generator": "HandOff247",
  "kind": "ontology",
- "version": "0.6.0",
+ "version": "1.0.0",
  "project": "HandOff247",
  "schema": {
   "classes": [
@@ -339,7 +339,7 @@
     "id": "openTo",
     "label": "is open to",
     "inverse": "may use",
-    "description": "Role check on the route, or none found (anyone)."
+    "description": "Role check on the route, or none found (anyone); marked inferred when the handler stops on a condition whose user type was not derived."
    },
    {
     "id": "sees",
@@ -460,15 +460,15 @@
  "counts": {
   "Project": 1,
   "Area": 3,
-  "File": 41,
-  "Type": 24,
-  "Subcommand": 6,
-  "Table": 4,
-  "Operation": 39,
+  "File": 64,
+  "Type": 98,
+  "Subcommand": 7,
+  "Table": 5,
+  "Operation": 42,
   "Port": 1,
-  "Host": 4,
+  "Host": 10,
   "Command": 2,
-  "Person": 1
+  "Person": 2
  },
  "entities": [
   {
@@ -494,7 +494,7 @@
    "name": "handoff247",
    "summary": "The package. Data flows inventory → analyzers → connect → (mermaid, render_md, render_html) → build. pipeline.py wires the first three; cli.py and build.py the rest.",
    "attrs": {
-    "files": 32
+    "files": 33
    },
    "page": "wiki/areas/handoff247.md"
   },
@@ -502,9 +502,9 @@
    "id": "area:tests",
    "type": "Area",
    "name": "tests",
-   "summary": "`test_handoff.py` plus two fixtures. `fixtures/newsroom` is a small Flask application with three user types (author, editor, anyone) used by `UserContextTests`: one user type's action, the code, the data and upload it c…",
+   "summary": "`test_handoff.py`, one regression test file per module (`test_handlers.py`, `test_screens.py`, `test_analyzers.py`, `test_journeys.py`, `test_explore.py`, `test_cli.py`, `test_mcp.py`, `test_viewer.py`, `test_users_page…",
    "attrs": {
-    "files": 1
+    "files": 21
    },
    "page": "wiki/areas/tests.md"
   },
@@ -517,7 +517,7 @@
    "attrs": {
     "language": "yaml",
     "category": "config",
-    "lines": 33
+    "lines": 35
    },
    "page": "wiki/files/github__workflows__ci.yml.md"
   },
@@ -558,6 +558,32 @@
    "page": "wiki/files/action.yml.md"
   },
   {
+   "id": "file:AiInstruction.md",
+   "type": "File",
+   "name": "AiInstruction.md",
+   "summary": "Build a reusable, local knowledge retrieval workflow from the Knowledge Base JSON and supporting files in a user-selected project folder.",
+   "file": "AiInstruction.md",
+   "attrs": {
+    "language": "markdown",
+    "category": "docs",
+    "lines": 435
+   },
+   "page": "wiki/files/AiInstruction.md.md"
+  },
+  {
+   "id": "file:CHANGELOG.md",
+   "type": "File",
+   "name": "CHANGELOG.md",
+   "summary": "What changed per version, and from 1.0 the place where a breaking change has to be announced.",
+   "file": "CHANGELOG.md",
+   "attrs": {
+    "language": "markdown",
+    "category": "docs",
+    "lines": 44
+   },
+   "page": "wiki/files/CHANGELOG.md.md"
+  },
+  {
    "id": "file:HANDOFF.notes.md",
    "type": "File",
    "name": "HANDOFF.notes.md",
@@ -566,7 +592,7 @@
    "attrs": {
     "language": "markdown",
     "category": "docs",
-    "lines": 155
+    "lines": 228
    },
    "page": "wiki/files/HANDOFF.notes.md.md"
   },
@@ -631,7 +657,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 211
+    "lines": 213
    },
    "page": "wiki/files/handoff247__analyzers__docs.py.md"
   },
@@ -644,7 +670,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 282
+    "lines": 513
    },
    "page": "wiki/files/handoff247__analyzers__python.py.md"
   },
@@ -678,12 +704,12 @@
    "id": "file:handoff247/build.py",
    "type": "File",
    "name": "handoff247/build.py",
-   "summary": "Writes the pack: seven Markdown pages, `diagrams/*.mmd`, `handoff.json` (its first key `\"generator\": \"HandOff247\"` is how later runs recognise and skip an old pack), `ontology.json`, the wiki and `index.html`. `write_wi…",
+   "summary": "Writes the pack: eight Markdown pages (the standard report among them, plus `report.html` and `report.json`), `diagrams/*.mmd`, `handoff.json` (its first key `\"generator\": \"HandOff247\"` is how later runs recognise and s…",
    "file": "handoff247/build.py",
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 95
+    "lines": 124
    },
    "page": "wiki/files/handoff247__build.py.md"
   },
@@ -691,12 +717,12 @@
    "id": "file:handoff247/cli.py",
    "type": "File",
    "name": "handoff247/cli.py",
-   "summary": "Six commands: `go`, `build`, `notes`, `check`, `mcp`, `trace`. `trace` answers a question from the user's side (a request in words, a user type, a feature, an asset, a code file) without writing a pack. A first argument…",
+   "summary": "Seven commands: `go`, `build`, `report`, `notes`, `check`, `mcp`, `trace`. `report` writes only the standard report (`--format`, `--stdout`, `--fail-on` for CI). `trace` answers a question from the user's side (a reques…",
    "file": "handoff247/cli.py",
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 276
+    "lines": 396
    },
    "page": "wiki/files/handoff247__cli.py.md"
   },
@@ -709,7 +735,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 677
+    "lines": 702
    },
    "page": "wiki/files/handoff247__connect.py.md"
   },
@@ -722,7 +748,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 718
+    "lines": 909
    },
    "page": "wiki/files/handoff247__explore.py.md"
   },
@@ -735,7 +761,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 710
+    "lines": 1139
    },
    "page": "wiki/files/handoff247__handlers.py.md"
   },
@@ -748,7 +774,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 254
+    "lines": 297
    },
    "page": "wiki/files/handoff247__inventory.py.md"
   },
@@ -761,7 +787,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 671
+    "lines": 815
    },
    "page": "wiki/files/handoff247__journeys.py.md"
   },
@@ -774,7 +800,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 289
+    "lines": 292
    },
    "page": "wiki/files/handoff247__labels.py.md"
   },
@@ -787,7 +813,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 383
+    "lines": 394
    },
    "page": "wiki/files/handoff247__leaving.py.md"
   },
@@ -813,7 +839,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 496
+    "lines": 672
    },
    "page": "wiki/files/handoff247__mcp.py.md"
   },
@@ -826,7 +852,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 538
+    "lines": 548
    },
    "page": "wiki/files/handoff247__mermaid.py.md"
   },
@@ -852,7 +878,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 206
+    "lines": 241
    },
    "page": "wiki/files/handoff247__notes.py.md"
   },
@@ -865,7 +891,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 437
+    "lines": 488
    },
    "page": "wiki/files/handoff247__ontology.py.md"
   },
@@ -891,7 +917,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 597
+    "lines": 616
    },
    "page": "wiki/files/handoff247__render_html.py.md"
   },
@@ -904,7 +930,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 663
+    "lines": 674
    },
    "page": "wiki/files/handoff247__render_md.py.md"
   },
@@ -917,9 +943,22 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 469
+    "lines": 643
    },
    "page": "wiki/files/handoff247__render_users.py.md"
+  },
+  {
+   "id": "file:handoff247/report.py",
+   "type": "File",
+   "name": "handoff247/report.py",
+   "summary": "The standard hand-over report. `build` makes one model (`report.json`, schema `handoff247.report/1`): fourteen sections that are always present, each a list of blocks; `to_markdown` and `to_html` render that model and r…",
+   "file": "handoff247/report.py",
+   "attrs": {
+    "language": "python",
+    "category": "code",
+    "lines": 1045
+   },
+   "page": "wiki/files/handoff247__report.py.md"
   },
   {
    "id": "file:handoff247/screens.py",
@@ -930,7 +969,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 439
+    "lines": 484
    },
    "page": "wiki/files/handoff247__screens.py.md"
   },
@@ -969,7 +1008,7 @@
    "attrs": {
     "language": "python",
     "category": "code",
-    "lines": 456
+    "lines": 462
    },
    "page": "wiki/files/handoff247__wiki.py.md"
   },
@@ -1002,12 +1041,12 @@
    "id": "file:pyproject.toml",
    "type": "File",
    "name": "pyproject.toml",
-   "summary": "Turn a project folder into a handoff pack: diagrams, structure, how the tools connect, who uses the application and what they see, an ontology graph, a wiki and an MCP server for AI assistants.",
+   "summary": "Turn a project folder into a handoff pack: a standard hand-over report (Markdown, interactive HTML, JSON), diagrams, structure, how the tools connect, who uses the application and what they see, an ontology graph, a wik…",
    "file": "pyproject.toml",
    "attrs": {
     "language": "toml",
     "category": "config",
-    "lines": 27
+    "lines": 32
    },
    "page": "wiki/files/pyproject.toml.md"
   },
@@ -1020,9 +1059,74 @@
    "attrs": {
     "language": "markdown",
     "category": "docs",
-    "lines": 650
+    "lines": 784
    },
    "page": "wiki/files/README.md.md"
+  },
+  {
+   "id": "file:tests/test_analyzers.py",
+   "type": "File",
+   "name": "tests/test_analyzers.py",
+   "summary": "Regression tests for `analyzers/`, `inventory.py` and `connect.py`: when a Blueprint or APIRouter prefix is applied and when the path stays as declared, `add_url_rule` and `MethodView` routes, Markdown summary extractio…",
+   "file": "tests/test_analyzers.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 458
+   },
+   "page": "wiki/files/tests__test_analyzers.py.md"
+  },
+  {
+   "id": "file:tests/test_cli.py",
+   "type": "File",
+   "name": "tests/test_cli.py",
+   "summary": "Regression tests for `cli.py`: `--out` equal to the project folder, `--date` format, `trace` arguments, an unknown command.",
+   "file": "tests/test_cli.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 179
+   },
+   "page": "wiki/files/tests__test_cli.py.md"
+  },
+  {
+   "id": "file:tests/test_diagram.py",
+   "type": "File",
+   "name": "tests/test_diagram.py",
+   "summary": "Regression tests for the users diagram in `mermaid.py`: pages whose user type was not derived get a group of their own.",
+   "file": "tests/test_diagram.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 137
+   },
+   "page": "wiki/files/tests__test_diagram.py.md"
+  },
+  {
+   "id": "file:tests/test_explore.py",
+   "type": "File",
+   "name": "tests/test_explore.py",
+   "summary": "Regression tests for `explore.py` on the newsroom fixture and on a project of static pages.",
+   "file": "tests/test_explore.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 479
+   },
+   "page": "wiki/files/tests__test_explore.py.md"
+  },
+  {
+   "id": "file:tests/test_handlers.py",
+   "type": "File",
+   "name": "tests/test_handlers.py",
+   "summary": "Regression tests for `handlers.py` on small synthetic handlers: secret-looking literals that must not reach the pack (SQL, conditions, raised errors, call texts), which checks inside a handler name a user type and which…",
+   "file": "tests/test_handlers.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 458
+   },
+   "page": "wiki/files/tests__test_handlers.py.md"
   },
   {
    "id": "file:tests/test_handoff.py",
@@ -1038,6 +1142,224 @@
    "page": "wiki/files/tests__test_handoff.py.md"
   },
   {
+   "id": "file:tests/test_journeys.py",
+   "type": "File",
+   "name": "tests/test_journeys.py",
+   "summary": "Regression tests for `journeys.py`: template names that differ only in letter case, checks inside a handler, SQL built at run time, pages reached only through a handler whose check was not read, routes on a blueprint re…",
+   "file": "tests/test_journeys.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 349
+   },
+   "page": "wiki/files/tests__test_journeys.py.md"
+  },
+  {
+   "id": "file:tests/test_leaving.py",
+   "type": "File",
+   "name": "tests/test_leaving.py",
+   "summary": "Regression tests for `leaving.py`: line endings of the notes file, host names that occur only in data files.",
+   "file": "tests/test_leaving.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 134
+   },
+   "page": "wiki/files/tests__test_leaving.py.md"
+  },
+  {
+   "id": "file:tests/test_mcp.py",
+   "type": "File",
+   "name": "tests/test_mcp.py",
+   "summary": "Regression tests for `mcp.py`: `handoff_write_note`, the reading tools, start-up.",
+   "file": "tests/test_mcp.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 257
+   },
+   "page": "wiki/files/tests__test_mcp.py.md"
+  },
+  {
+   "id": "file:tests/test_notes.py",
+   "type": "File",
+   "name": "tests/test_notes.py",
+   "summary": "Regression tests for `notes.py`: every existing byte of an LF, CRLF or mixed notes file is kept when headings are added.",
+   "file": "tests/test_notes.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 143
+   },
+   "page": "wiki/files/tests__test_notes.py.md"
+  },
+  {
+   "id": "file:tests/test_ontology.py",
+   "type": "File",
+   "name": "tests/test_ontology.py",
+   "summary": "Regression tests for `ontology.py`: every relation ends at an existing entity when a feature's user type was not derived, and that relation carries its qualifier.",
+   "file": "tests/test_ontology.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 246
+   },
+   "page": "wiki/files/tests__test_ontology.py.md"
+  },
+  {
+   "id": "file:tests/test_pages.py",
+   "type": "File",
+   "name": "tests/test_pages.py",
+   "summary": "Regression tests for the rendered pages: dead code in the renderers, vendored files kept out of the reading order, the line that says their dispatch tables were not analysed.",
+   "file": "tests/test_pages.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 135
+   },
+   "page": "wiki/files/tests__test_pages.py.md"
+  },
+  {
+   "id": "file:tests/test_report.py",
+   "type": "File",
+   "name": "tests/test_report.py",
+   "summary": "The form of the standard report: every section for any project (also an empty one), one cell per column, the same tables in all three forms, well-formed HTML whose links resolve, project text that cannot become markup o…",
+   "file": "tests/test_report.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 340
+   },
+   "page": "wiki/files/tests__test_report.py.md"
+  },
+  {
+   "id": "file:tests/test_review_handlers.py",
+   "type": "File",
+   "name": "tests/test_review_handlers.py",
+   "summary": "Regression tests from the review before 1.0, handlers and templates: which role checks name a user type and which refusals are recorded as inline checks; secret-looking values in SQL, messages, redirects, outside calls…",
+   "file": "tests/test_review_handlers.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 484
+   },
+   "page": "wiki/files/tests__test_review_handlers.py.md"
+  },
+  {
+   "id": "file:tests/test_review_notes.py",
+   "type": "File",
+   "name": "tests/test_review_notes.py",
+   "summary": "Regression tests from the review before 1.0: which notes `handoff_write_note` refuses as stating a secret and which ordinary notes it accepts (both lists are in the file), bytes and BOM of the notes file left as they we…",
+   "file": "tests/test_review_notes.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 304
+   },
+   "page": "wiki/files/tests__test_review_notes.py.md"
+  },
+  {
+   "id": "file:tests/test_review_pages.py",
+   "type": "File",
+   "name": "tests/test_review_pages.py",
+   "summary": "Regression tests from the review before 1.0, pages: USERS.md for a project with routes but no screens, a gap shown on the feature it concerns (matched by file and line), and text read from the project escaped once.",
+   "file": "tests/test_review_pages.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 288
+   },
+   "page": "wiki/files/tests__test_review_pages.py.md"
+  },
+  {
+   "id": "file:tests/test_review_routes.py",
+   "type": "File",
+   "name": "tests/test_review_routes.py",
+   "summary": "Regression tests from the review before 1.0, routes: the same path on two blueprints stays two features with qualified ids and `url_for('blueprint.handler')` reaches the right one; keyword, computed, mixed and aliased r…",
+   "file": "tests/test_review_routes.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 401
+   },
+   "page": "wiki/files/tests__test_review_routes.py.md"
+  },
+  {
+   "id": "file:tests/test_screens.py",
+   "type": "File",
+   "name": "tests/test_screens.py",
+   "summary": "Regression tests for `screens.py`: tokenising time on malformed templates, HTML entities in labels.",
+   "file": "tests/test_screens.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 75
+   },
+   "page": "wiki/files/tests__test_screens.py.md"
+  },
+  {
+   "id": "file:tests/test_users_page.py",
+   "type": "File",
+   "name": "tests/test_users_page.py",
+   "summary": "Regression tests for `render_users.py`: code spans and a route path that contains a backtick.",
+   "file": "tests/test_users_page.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 383
+   },
+   "page": "wiki/files/tests__test_users_page.py.md"
+  },
+  {
+   "id": "file:tests/test_viewer.py",
+   "type": "File",
+   "name": "tests/test_viewer.py",
+   "summary": "Regression tests for the data block embedded in `index.html`.",
+   "file": "tests/test_viewer.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 177
+   },
+   "page": "wiki/files/tests__test_viewer.py.md"
+  },
+  {
+   "id": "file:tests/test_wiki.py",
+   "type": "File",
+   "name": "tests/test_wiki.py",
+   "summary": "Regression tests for `wiki.py`: code spans around text that contains backticks, the wording of an `openTo` relation, and a built wiki whose pages carry no raw markup from templates and no dead links.",
+   "file": "tests/test_wiki.py",
+   "attrs": {
+    "language": "python",
+    "category": "test",
+    "lines": 170
+   },
+   "page": "wiki/files/tests__test_wiki.py.md"
+  },
+  {
+   "id": "type:tests/test_review_handlers.py#AccessTests",
+   "type": "Type",
+   "name": "AccessTests",
+   "summary": "Findings 6 to 8: which user type an inline check names, and which refusals are seen at all.",
+   "file": "tests/test_review_handlers.py",
+   "line": 263,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_handlers.py.md"
+  },
+  {
+   "id": "type:tests/test_analyzers.py#AddUrlRule",
+   "type": "Type",
+   "name": "AddUrlRule",
+   "file": "tests/test_analyzers.py",
+   "line": 91,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_analyzers.py.md"
+  },
+  {
    "id": "type:tests/test_handoff.py#AnalysisTests",
    "type": "Type",
    "name": "AnalysisTests",
@@ -1047,6 +1369,132 @@
     "kind": "class"
    },
    "page": "wiki/files/tests__test_handoff.py.md"
+  },
+  {
+   "id": "type:tests/test_review_routes.py#AnnotatedAndImportedTests",
+   "type": "Type",
+   "name": "AnnotatedAndImportedTests",
+   "file": "tests/test_review_routes.py",
+   "line": 375,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_routes.py.md"
+  },
+  {
+   "id": "type:tests/test_analyzers.py#ApiRouterJoin",
+   "type": "Type",
+   "name": "ApiRouterJoin",
+   "file": "tests/test_analyzers.py",
+   "line": 288,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_analyzers.py.md"
+  },
+  {
+   "id": "type:tests/test_users_page.py#BacktickRouteTest",
+   "type": "Type",
+   "name": "BacktickRouteTest",
+   "summary": "USERS.md names a route with a backtick in its path as the code wrote it.",
+   "file": "tests/test_users_page.py",
+   "line": 47,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_users_page.py.md"
+  },
+  {
+   "id": "type:tests/test_analyzers.py#BannerVendored",
+   "type": "Type",
+   "name": "BannerVendored",
+   "summary": "A bundled third-party library outside vendor/ is tagged, listed and kept out of the operations.",
+   "file": "tests/test_analyzers.py",
+   "line": 349,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_analyzers.py.md"
+  },
+  {
+   "id": "type:tests/test_analyzers.py#BlueprintPrefix",
+   "type": "Type",
+   "name": "BlueprintPrefix",
+   "file": "tests/test_analyzers.py",
+   "line": 28,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_analyzers.py.md"
+  },
+  {
+   "id": "type:tests/test_wiki.py#BuiltWiki",
+   "type": "Type",
+   "name": "BuiltWiki",
+   "summary": "The wiki of a real pack: literal markup from the screens is escaped, every relative link leads to a file, and a handler that stops with abort(401/403) is a sentence, not a user type.",
+   "file": "tests/test_wiki.py",
+   "line": 100,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_wiki.py.md"
+  },
+  {
+   "id": "type:tests/test_explore.py#CaveatWordingTests",
+   "type": "Type",
+   "name": "CaveatWordingTests",
+   "summary": "The closing sentence is printed under a Markdown heading and carried in JSON: it names neither.",
+   "file": "tests/test_explore.py",
+   "line": 468,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_explore.py.md"
+  },
+  {
+   "id": "type:tests/test_cli.py#CliCase",
+   "type": "Type",
+   "name": "CliCase",
+   "file": "tests/test_cli.py",
+   "line": 34,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_cli.py.md"
+  },
+  {
+   "id": "type:tests/test_wiki.py#CodeSpan",
+   "type": "Type",
+   "name": "CodeSpan",
+   "file": "tests/test_wiki.py",
+   "line": 14,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_wiki.py.md"
+  },
+  {
+   "id": "type:tests/test_users_page.py#CodeSpanTest",
+   "type": "Type",
+   "name": "CodeSpanTest",
+   "summary": "A code span shows the text exactly as it was read from the code.",
+   "file": "tests/test_users_page.py",
+   "line": 21,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_users_page.py.md"
+  },
+  {
+   "id": "type:tests/test_report.py#CommandTest",
+   "type": "Type",
+   "name": "CommandTest",
+   "file": "tests/test_report.py",
+   "line": 248,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_report.py.md"
   },
   {
    "id": "type:handoff247/lexer.py#Comment",
@@ -1065,11 +1513,57 @@
    "name": "Ctx",
    "summary": "Where a page lives: how to link a source line and how to link another page from here.",
    "file": "handoff247/render_users.py",
-   "line": 40,
+   "line": 166,
    "attrs": {
     "kind": "class"
    },
    "page": "wiki/files/handoff247__render_users.py.md"
+  },
+  {
+   "id": "type:tests/test_leaving.py#DataFileHostTests",
+   "type": "Type",
+   "name": "DataFileHostTests",
+   "summary": "Host names that occur only in data files are counted, not listed as external hosts.",
+   "file": "tests/test_leaving.py",
+   "line": 66,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_leaving.py.md"
+  },
+  {
+   "id": "type:tests/test_cli.py#DateTest",
+   "type": "Type",
+   "name": "DateTest",
+   "file": "tests/test_cli.py",
+   "line": 75,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_cli.py.md"
+  },
+  {
+   "id": "type:tests/test_pages.py#DeadCodeTests",
+   "type": "Type",
+   "name": "DeadCodeTests",
+   "file": "tests/test_pages.py",
+   "line": 58,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_pages.py.md"
+  },
+  {
+   "id": "type:tests/test_users_page.py#DynamicVerbTest",
+   "type": "Type",
+   "name": "DynamicVerbTest",
+   "summary": "A statement built at run time is listed with its verb and nothing else.",
+   "file": "tests/test_users_page.py",
+   "line": 115,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_users_page.py.md"
   },
   {
    "id": "type:handoff247/model.py#Edge",
@@ -1094,11 +1588,70 @@
    "page": "wiki/files/handoff247__summarize.py.md"
   },
   {
+   "id": "type:tests/test_screens.py#Entities",
+   "type": "Type",
+   "name": "Entities",
+   "summary": "A term is the wording the application's user reads, so markup entities are decoded.",
+   "file": "tests/test_screens.py",
+   "line": 48,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_screens.py.md"
+  },
+  {
+   "id": "type:tests/test_review_pages.py#EntityTextTest",
+   "type": "Type",
+   "name": "EntityTextTest",
+   "summary": "A title and a message that hold entity-like text read as those characters on every page.",
+   "file": "tests/test_review_pages.py",
+   "line": 243,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_pages.py.md"
+  },
+  {
+   "id": "type:tests/test_users_page.py#EscapedMarkupTest",
+   "type": "Type",
+   "name": "EscapedMarkupTest",
+   "summary": "Text the application shows as literal characters is not markup in the Markdown pages.",
+   "file": "tests/test_users_page.py",
+   "line": 187,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_users_page.py.md"
+  },
+  {
+   "id": "type:tests/test_review_pages.py#EscapeHelpersTest",
+   "type": "Type",
+   "name": "EscapeHelpersTest",
+   "summary": "Project text is escaped once, where it enters a line.",
+   "file": "tests/test_review_pages.py",
+   "line": 224,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_pages.py.md"
+  },
+  {
+   "id": "type:tests/test_users_page.py#EscapeHelpersTest",
+   "type": "Type",
+   "name": "EscapeHelpersTest",
+   "file": "tests/test_users_page.py",
+   "line": 234,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_users_page.py.md"
+  },
+  {
    "id": "type:handoff247/explore.py#Explorer",
    "type": "Type",
    "name": "Explorer",
    "file": "handoff247/explore.py",
-   "line": 72,
+   "line": 73,
    "attrs": {
     "kind": "class"
    },
@@ -1117,11 +1670,23 @@
    "page": "wiki/files/handoff247__model.py.md"
   },
   {
+   "id": "type:tests/test_review_pages.py#FeatureGapTest",
+   "type": "Type",
+   "name": "FeatureGapTest",
+   "summary": "The feature card, the wiki page and ``trace --feature`` say that the URL may start with a prefix.",
+   "file": "tests/test_review_pages.py",
+   "line": 143,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_pages.py.md"
+  },
+  {
    "id": "type:handoff247/connect.py#FileIndex",
    "type": "Type",
    "name": "FileIndex",
    "file": "handoff247/connect.py",
-   "line": 37,
+   "line": 47,
    "attrs": {
     "kind": "class"
    },
@@ -1139,15 +1704,143 @@
    "page": "wiki/files/handoff247__model.py.md"
   },
   {
+   "id": "type:tests/test_report.py#FindingsTest",
+   "type": "Type",
+   "name": "FindingsTest",
+   "file": "tests/test_report.py",
+   "line": 122,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_report.py.md"
+  },
+  {
    "id": "type:handoff247/mermaid.py#Flow",
    "type": "Type",
    "name": "Flow",
    "file": "handoff247/mermaid.py",
-   "line": 34,
+   "line": 37,
    "attrs": {
     "kind": "class"
    },
    "page": "wiki/files/handoff247__mermaid.py.md"
+  },
+  {
+   "id": "type:tests/test_report.py#FormTest",
+   "type": "Type",
+   "name": "FormTest",
+   "file": "tests/test_report.py",
+   "line": 84,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_report.py.md"
+  },
+  {
+   "id": "type:tests/test_review_pages.py#GapMatchTest",
+   "type": "Type",
+   "name": "GapMatchTest",
+   "summary": "A gap is tied to a feature by the place of its route, never by a text that another feature shares.",
+   "file": "tests/test_review_pages.py",
+   "line": 188,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_pages.py.md"
+  },
+  {
+   "id": "type:tests/test_handlers.py#HandlerTests",
+   "type": "Type",
+   "name": "HandlerTests",
+   "file": "tests/test_handlers.py",
+   "line": 127,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_handlers.py.md"
+  },
+  {
+   "id": "type:tests/test_journeys.py#InlineCheckAndRunTimeSqlTests",
+   "type": "Type",
+   "name": "InlineCheckAndRunTimeSqlTests",
+   "file": "tests/test_journeys.py",
+   "line": 105,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_journeys.py.md"
+  },
+  {
+   "id": "type:tests/test_ontology.py#InlineCheckBesideOpenRouteTests",
+   "type": "Type",
+   "name": "InlineCheckBesideOpenRouteTests",
+   "summary": "A screen an unchecked route also shows is seen by anyone without a qualifier.",
+   "file": "tests/test_ontology.py",
+   "line": 203,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_ontology.py.md"
+  },
+  {
+   "id": "type:tests/test_ontology.py#InlineCheckOnlyTests",
+   "type": "Type",
+   "name": "InlineCheckOnlyTests",
+   "summary": "The only route without a derived user type is one that stops on a condition.",
+   "file": "tests/test_ontology.py",
+   "line": 139,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_ontology.py.md"
+  },
+  {
+   "id": "type:tests/test_explore.py#InlineCheckPipelineTests",
+   "type": "Type",
+   "name": "InlineCheckPipelineTests",
+   "summary": "The same wording rule, with nothing set by hand: the model comes out of the real pipeline.",
+   "file": "tests/test_explore.py",
+   "line": 222,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_explore.py.md"
+  },
+  {
+   "id": "type:tests/test_users_page.py#InlineCheckWordingTest",
+   "type": "Type",
+   "name": "InlineCheckWordingTest",
+   "summary": "A handler that stops with abort(401/403) is never worded as having no access check.",
+   "file": "tests/test_users_page.py",
+   "line": 82,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_users_page.py.md"
+  },
+  {
+   "id": "type:tests/test_explore.py#InlineCheckWordingTests",
+   "type": "Type",
+   "name": "InlineCheckWordingTests",
+   "summary": "A handler that stops with abort(401/403) on a condition is not worded as open to anyone.",
+   "file": "tests/test_explore.py",
+   "line": 87,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_explore.py.md"
+  },
+  {
+   "id": "type:tests/test_review_handlers.py#LeakTests",
+   "type": "Type",
+   "name": "LeakTests",
+   "summary": "Findings 9 to 13: values that must not be copied, checked on the model and on every file of a built pack.",
+   "file": "tests/test_review_handlers.py",
+   "line": 356,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_handlers.py.md"
   },
   {
    "id": "type:handoff247/lexer.py#Lexed",
@@ -1177,7 +1870,7 @@
    "name": "Linker",
    "summary": "Turns file:line into a link.",
    "file": "handoff247/render_md.py",
-   "line": 19,
+   "line": 18,
    "attrs": {
     "kind": "class"
    },
@@ -1189,11 +1882,56 @@
    "name": "Locales",
    "summary": "Translation resources: flat ``key -> text`` per language, with the line of each key.",
    "file": "handoff247/screens.py",
-   "line": 87,
+   "line": 124,
    "attrs": {
     "kind": "class"
    },
    "page": "wiki/files/handoff247__screens.py.md"
+  },
+  {
+   "id": "type:tests/test_analyzers.py#MarkdownSummary",
+   "type": "Type",
+   "name": "MarkdownSummary",
+   "file": "tests/test_analyzers.py",
+   "line": 317,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_analyzers.py.md"
+  },
+  {
+   "id": "type:tests/test_report.py#McpTest",
+   "type": "Type",
+   "name": "McpTest",
+   "file": "tests/test_report.py",
+   "line": 306,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_report.py.md"
+  },
+  {
+   "id": "type:tests/test_explore.py#NewsroomExploreTests",
+   "type": "Type",
+   "name": "NewsroomExploreTests",
+   "file": "tests/test_explore.py",
+   "line": 21,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_explore.py.md"
+  },
+  {
+   "id": "type:tests/test_users_page.py#NotDerivedUserTypeTest",
+   "type": "Type",
+   "name": "NotDerivedUserTypeTest",
+   "summary": "What Explorer.who() says about a handler that stops with abort(401/403) is a sentence, not a user type: plain text, no page, no entry among the user types, said once.",
+   "file": "tests/test_users_page.py",
+   "line": 252,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_users_page.py.md"
   },
   {
    "id": "type:handoff247/notes.py#Notes",
@@ -1205,6 +1943,63 @@
     "kind": "class"
    },
    "page": "wiki/files/handoff247__notes.py.md"
+  },
+  {
+   "id": "type:tests/test_leaving.py#NotesLineEndingTests",
+   "type": "Type",
+   "name": "NotesLineEndingTests",
+   "summary": "The notes file is the one file written into the analysed project: keep its line endings.",
+   "file": "tests/test_leaving.py",
+   "line": 21,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_leaving.py.md"
+  },
+  {
+   "id": "type:tests/test_notes.py#NotesLineEndingTests",
+   "type": "Type",
+   "name": "NotesLineEndingTests",
+   "file": "tests/test_notes.py",
+   "line": 30,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_notes.py.md"
+  },
+  {
+   "id": "type:tests/test_review_pages.py#NothingFoundTest",
+   "type": "Type",
+   "name": "NothingFoundTest",
+   "summary": "The sentence about nothing being found is kept for a project that really has nothing.",
+   "file": "tests/test_review_pages.py",
+   "line": 131,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_pages.py.md"
+  },
+  {
+   "id": "type:tests/test_wiki.py#OpenTo",
+   "type": "Type",
+   "name": "OpenTo",
+   "file": "tests/test_wiki.py",
+   "line": 28,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_wiki.py.md"
+  },
+  {
+   "id": "type:tests/test_cli.py#OutIsProjectTest",
+   "type": "Type",
+   "name": "OutIsProjectTest",
+   "file": "tests/test_cli.py",
+   "line": 46,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_cli.py.md"
   },
   {
    "id": "type:tests/test_handoff.py#PackTests",
@@ -1222,11 +2017,23 @@
    "type": "Type",
    "name": "Pages",
    "file": "handoff247/render_md.py",
-   "line": 67,
+   "line": 66,
    "attrs": {
     "kind": "class"
    },
    "page": "wiki/files/handoff247__render_md.py.md"
+  },
+  {
+   "id": "type:tests/test_analyzers.py#PrefixNeedsVisibleRegistration",
+   "type": "Type",
+   "name": "PrefixNeedsVisibleRegistration",
+   "summary": "A prefix is stated only when the blueprint or router AND its registration are in the same file.",
+   "file": "tests/test_analyzers.py",
+   "line": 173,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_analyzers.py.md"
   },
   {
    "id": "type:handoff247/model.py#Project",
@@ -1240,27 +2047,210 @@
    "page": "wiki/files/handoff247__model.py.md"
   },
   {
+   "id": "type:tests/test_review_routes.py#ProjectCase",
+   "type": "Type",
+   "name": "ProjectCase",
+   "file": "tests/test_review_routes.py",
+   "line": 32,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_routes.py.md"
+  },
+  {
    "id": "type:handoff247/handlers.py#PyIndex",
    "type": "Type",
    "name": "PyIndex",
    "summary": "Functions, imports and module-level settings of every Python file of the project.",
    "file": "handoff247/handlers.py",
-   "line": 258,
+   "line": 582,
    "attrs": {
     "kind": "class"
    },
    "page": "wiki/files/handoff247__handlers.py.md"
   },
   {
+   "id": "type:tests/test_mcp.py#ReadToolsTest",
+   "type": "Type",
+   "name": "ReadToolsTest",
+   "file": "tests/test_mcp.py",
+   "line": 129,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_mcp.py.md"
+  },
+  {
+   "id": "type:tests/test_analyzers.py#ReboundBlueprintName",
+   "type": "Type",
+   "name": "ReboundBlueprintName",
+   "summary": "A name that is bound more than once in the file is not resolved to a prefix.",
+   "file": "tests/test_analyzers.py",
+   "line": 234,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_analyzers.py.md"
+  },
+  {
+   "id": "type:tests/test_review_routes.py#RegistrationFormsTests",
+   "type": "Type",
+   "name": "RegistrationFormsTests",
+   "file": "tests/test_review_routes.py",
+   "line": 300,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_routes.py.md"
+  },
+  {
+   "id": "type:tests/test_report.py#RenderTest",
+   "type": "Type",
+   "name": "RenderTest",
+   "file": "tests/test_report.py",
+   "line": 161,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_report.py.md"
+  },
+  {
+   "id": "type:tests/test_handlers.py#ReviewedSeamTests",
+   "type": "Type",
+   "name": "ReviewedSeamTests",
+   "summary": "Problems reviewers reproduced in the first two rounds of fixes; every one goes through a real pack build.",
+   "file": "tests/test_handlers.py",
+   "line": 354,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_handlers.py.md"
+  },
+  {
+   "id": "type:tests/test_review_pages.py#RoutesWithoutScreensTest",
+   "type": "Type",
+   "name": "RoutesWithoutScreensTest",
+   "summary": "A project with analysed routes and no template still gets its features and gaps in USERS.md.",
+   "file": "tests/test_review_pages.py",
+   "line": 92,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_pages.py.md"
+  },
+  {
+   "id": "type:tests/test_review_routes.py#SamePathOnTwoBlueprintsOfOneFileTests",
+   "type": "Type",
+   "name": "SamePathOnTwoBlueprintsOfOneFileTests",
+   "file": "tests/test_review_routes.py",
+   "line": 204,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_routes.py.md"
+  },
+  {
+   "id": "type:tests/test_review_routes.py#SamePathOnTwoBlueprintsTests",
+   "type": "Type",
+   "name": "SamePathOnTwoBlueprintsTests",
+   "file": "tests/test_review_routes.py",
+   "line": 117,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_routes.py.md"
+  },
+  {
+   "id": "type:tests/test_journeys.py#ScreenAccessNotDerivedTests",
+   "type": "Type",
+   "name": "ScreenAccessNotDerivedTests",
+   "file": "tests/test_journeys.py",
+   "line": 196,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_journeys.py.md"
+  },
+  {
+   "id": "type:tests/test_explore.py#ScreenAccessNoteTests",
+   "type": "Type",
+   "name": "ScreenAccessNoteTests",
+   "summary": "A screen that no route shows without such a condition is not presented as seen by anyone.",
+   "file": "tests/test_explore.py",
+   "line": 369,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_explore.py.md"
+  },
+  {
+   "id": "type:tests/test_users_page.py#ScreenNotDerivedTest",
+   "type": "Type",
+   "name": "ScreenNotDerivedTest",
+   "summary": "A screen that only a handler with an abort(401/403) condition shows is not said to be seen by anyone.",
+   "file": "tests/test_users_page.py",
+   "line": 321,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_users_page.py.md"
+  },
+  {
+   "id": "type:tests/test_review_notes.py#SecretEnvDefaultTest",
+   "type": "Type",
+   "name": "SecretEnvDefaultTest",
+   "summary": "The literal default (or set value) of an environment variable whose name suggests a secret.",
+   "file": "tests/test_review_notes.py",
+   "line": 247,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_notes.py.md"
+  },
+  {
    "id": "type:handoff247/mcp.py#Server",
    "type": "Type",
    "name": "Server",
    "file": "handoff247/mcp.py",
-   "line": 165,
+   "line": 283,
    "attrs": {
     "kind": "class"
    },
    "page": "wiki/files/handoff247__mcp.py.md"
+  },
+  {
+   "id": "type:tests/test_mcp.py#StartTest",
+   "type": "Type",
+   "name": "StartTest",
+   "file": "tests/test_mcp.py",
+   "line": 224,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_mcp.py.md"
+  },
+  {
+   "id": "type:tests/test_review_notes.py#StatedSecretTest",
+   "type": "Type",
+   "name": "StatedSecretTest",
+   "file": "tests/test_review_notes.py",
+   "line": 103,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_notes.py.md"
+  },
+  {
+   "id": "type:tests/test_explore.py#StaticPagesExploreTests",
+   "type": "Type",
+   "name": "StaticPagesExploreTests",
+   "summary": "Three static pages with the same button and no route at all.",
+   "file": "tests/test_explore.py",
+   "line": 145,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_explore.py.md"
   },
   {
    "id": "type:handoff247/model.py#Symbol",
@@ -1274,15 +2264,95 @@
    "page": "wiki/files/handoff247__model.py.md"
   },
   {
+   "id": "type:tests/test_report.py#Tags",
+   "type": "Type",
+   "name": "Tags",
+   "summary": "Collects what a browser would see: ids, link targets, text; fails on a tag that never closes.",
+   "file": "tests/test_report.py",
+   "line": 41,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_report.py.md"
+  },
+  {
+   "id": "type:tests/test_journeys.py#TemplateLetterCaseTests",
+   "type": "Type",
+   "name": "TemplateLetterCaseTests",
+   "file": "tests/test_journeys.py",
+   "line": 36,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_journeys.py.md"
+  },
+  {
+   "id": "type:tests/test_screens.py#TokenTime",
+   "type": "Type",
+   "name": "TokenTime",
+   "summary": "A minified or malformed template must not stall the build.",
+   "file": "tests/test_screens.py",
+   "line": 24,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_screens.py.md"
+  },
+  {
    "id": "type:handoff247/mcp.py#ToolError",
    "type": "Type",
    "name": "ToolError",
    "file": "handoff247/mcp.py",
-   "line": 161,
+   "line": 234,
    "attrs": {
     "kind": "class"
    },
    "page": "wiki/files/handoff247__mcp.py.md"
+  },
+  {
+   "id": "type:tests/test_cli.py#TraceArgumentsTest",
+   "type": "Type",
+   "name": "TraceArgumentsTest",
+   "file": "tests/test_cli.py",
+   "line": 98,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_cli.py.md"
+  },
+  {
+   "id": "type:tests/test_journeys.py#UndeterminedUrlPrefixTests",
+   "type": "Type",
+   "name": "UndeterminedUrlPrefixTests",
+   "file": "tests/test_journeys.py",
+   "line": 297,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_journeys.py.md"
+  },
+  {
+   "id": "type:tests/test_cli.py#UnknownCommandTest",
+   "type": "Type",
+   "name": "UnknownCommandTest",
+   "file": "tests/test_cli.py",
+   "line": 154,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_cli.py.md"
+  },
+  {
+   "id": "type:tests/test_review_notes.py#UpdateBytesTest",
+   "type": "Type",
+   "name": "UpdateBytesTest",
+   "summary": "``handoff247 notes`` on a notes file a person wrote.",
+   "file": "tests/test_review_notes.py",
+   "line": 206,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_notes.py.md"
   },
   {
    "id": "type:tests/test_handoff.py#UserContextTests",
@@ -1297,15 +2367,96 @@
    "page": "wiki/files/tests__test_handoff.py.md"
   },
   {
+   "id": "type:tests/test_diagram.py#UsersMapAccessNotDerivedTest",
+   "type": "Type",
+   "name": "UsersMapAccessNotDerivedTest",
+   "summary": "A screen whose only unguarded route stops on a condition is not drawn as seen by anyone.",
+   "file": "tests/test_diagram.py",
+   "line": 72,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_diagram.py.md"
+  },
+  {
+   "id": "type:tests/test_diagram.py#UsersMapNewsroomTest",
+   "type": "Type",
+   "name": "UsersMapNewsroomTest",
+   "summary": "No feature of the newsroom fixture has such a condition, so its diagram has no such subgraph.",
+   "file": "tests/test_diagram.py",
+   "line": 127,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_diagram.py.md"
+  },
+  {
+   "id": "type:tests/test_pages.py#VendoredLibraryTests",
+   "type": "Type",
+   "name": "VendoredLibraryTests",
+   "summary": "A banner-carrying library under static/ is third-party code: not a file to read first, and the dispatch tables left out of the operations are said to be left out.",
+   "file": "tests/test_pages.py",
+   "line": 83,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_pages.py.md"
+  },
+  {
+   "id": "type:tests/test_viewer.py#ViewerDataBlockTests",
+   "type": "Type",
+   "name": "ViewerDataBlockTests",
+   "file": "tests/test_viewer.py",
+   "line": 25,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_viewer.py.md"
+  },
+  {
+   "id": "type:tests/test_viewer.py#ViewerInlineCheckTests",
+   "type": "Type",
+   "name": "ViewerInlineCheckTests",
+   "summary": "A handler that stops with abort(403) on a condition no user type was derived from: the viewer's own \"anyone\" chip (Search tab, words on the screens) must carry the qualification.",
+   "file": "tests/test_viewer.py",
+   "line": 88,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_viewer.py.md"
+  },
+  {
    "id": "type:handoff247/wiki.py#Wiki",
    "type": "Type",
    "name": "Wiki",
    "file": "handoff247/wiki.py",
-   "line": 95,
+   "line": 101,
    "attrs": {
     "kind": "class"
    },
    "page": "wiki/files/handoff247__wiki.py.md"
+  },
+  {
+   "id": "type:tests/test_review_notes.py#WriteNoteBytesTest",
+   "type": "Type",
+   "name": "WriteNoteBytesTest",
+   "file": "tests/test_review_notes.py",
+   "line": 128,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_review_notes.py.md"
+  },
+  {
+   "id": "type:tests/test_mcp.py#WriteNoteTest",
+   "type": "Type",
+   "name": "WriteNoteTest",
+   "file": "tests/test_mcp.py",
+   "line": 57,
+   "attrs": {
+    "kind": "class"
+   },
+   "page": "wiki/files/tests__test_mcp.py.md"
   },
   {
    "id": "subcmd:build",
@@ -1313,7 +2464,7 @@
    "name": "build",
    "summary": "analyze the project and write the handoff pack",
    "file": "handoff247/cli.py",
-   "line": 172,
+   "line": 267,
    "page": "wiki/subcommands.md"
   },
   {
@@ -1322,7 +2473,7 @@
    "name": "check",
    "summary": "report what is still undocumented; non-zero exit below --min",
    "file": "handoff247/cli.py",
-   "line": 182,
+   "line": 292,
    "page": "wiki/subcommands.md"
   },
   {
@@ -1331,7 +2482,7 @@
    "name": "go",
    "summary": "one step: create or extend the notes file, build the pack, list what is left; a folder of projects gets one pack per project plus an index",
    "file": "handoff247/cli.py",
-   "line": 162,
+   "line": 257,
    "page": "wiki/subcommands.md"
   },
   {
@@ -1340,7 +2491,7 @@
    "name": "mcp",
    "summary": "run an MCP server (stdio) so an AI agent can read the ontology and source and write notes; add it to Codex or Claude Code as a command",
    "file": "handoff247/cli.py",
-   "line": 185,
+   "line": 295,
    "page": "wiki/subcommands.md"
   },
   {
@@ -1349,7 +2500,16 @@
    "name": "notes",
    "summary": "create the notes file or add headings for new files/modes/folders",
    "file": "handoff247/cli.py",
-   "line": 180,
+   "line": 290,
+   "page": "wiki/subcommands.md"
+  },
+  {
+   "id": "subcmd:report",
+   "type": "Subcommand",
+   "name": "report",
+   "summary": "write the standard hand-over report: the same numbered sections for every project, as Markdown, as an interactive HTML page and as JSON",
+   "file": "handoff247/cli.py",
+   "line": 275,
    "page": "wiki/subcommands.md"
   },
   {
@@ -1358,7 +2518,7 @@
    "name": "trace",
    "summary": "answer a question about the application from a user's side: start from a user's words, a user type, a feature, an asset or a code file (no pack is written)",
    "file": "handoff247/cli.py",
-   "line": 188,
+   "line": 298,
    "page": "wiki/subcommands.md"
   },
   {
@@ -1371,30 +2531,39 @@
    "page": "wiki/operations.md"
   },
   {
-   "id": "table:handoff247/journeys.py:139",
+   "id": "table:handoff247/build.py:22",
    "type": "Table",
-   "name": "handoff247/journeys.py:139",
+   "name": "handoff247/build.py:22",
+   "summary": "3 operation(s), picked by `dict`",
+   "file": "handoff247/build.py",
+   "line": 22,
+   "page": "wiki/operations.md"
+  },
+  {
+   "id": "table:handoff247/journeys.py:238",
+   "type": "Table",
+   "name": "handoff247/journeys.py:238",
    "summary": "13 operation(s), picked by `k`",
    "file": "handoff247/journeys.py",
-   "line": 139,
+   "line": 238,
    "page": "wiki/operations.md"
   },
   {
-   "id": "table:handoff247/leaving.py:257",
+   "id": "table:handoff247/leaving.py:268",
    "type": "Table",
-   "name": "handoff247/leaving.py:257",
+   "name": "handoff247/leaving.py:268",
    "summary": "3 operation(s), picked by `name`",
    "file": "handoff247/leaving.py",
-   "line": 257,
+   "line": 268,
    "page": "wiki/operations.md"
   },
   {
-   "id": "table:handoff247/mcp.py:421",
+   "id": "table:handoff247/mcp.py:587",
    "type": "Table",
-   "name": "handoff247/mcp.py:421",
+   "name": "handoff247/mcp.py:587",
    "summary": "6 operation(s), picked by `method`",
    "file": "handoff247/mcp.py",
-   "line": 421,
+   "line": 587,
    "page": "wiki/operations.md"
   },
   {
@@ -1402,7 +2571,7 @@
    "type": "Operation",
    "name": ".python-version",
    "file": "handoff247/leaving.py",
-   "line": 257,
+   "line": 268,
    "page": "wiki/operations/python-version.md"
   },
   {
@@ -1410,7 +2579,7 @@
    "type": "Operation",
    "name": ".tool-versions",
    "file": "handoff247/leaving.py",
-   "line": 259,
+   "line": 270,
    "page": "wiki/operations/tool-versions.md"
   },
   {
@@ -1418,7 +2587,7 @@
    "type": "Operation",
    "name": "background",
    "file": "handoff247/journeys.py",
-   "line": 161,
+   "line": 260,
    "page": "wiki/operations/background.md"
   },
   {
@@ -1439,7 +2608,7 @@
    "type": "Operation",
    "name": "branch",
    "file": "handoff247/journeys.py",
-   "line": 163,
+   "line": 262,
    "page": "wiki/operations/branch.md"
   },
   {
@@ -1447,7 +2616,7 @@
    "type": "Operation",
    "name": "call",
    "file": "handoff247/journeys.py",
-   "line": 167,
+   "line": 266,
    "page": "wiki/operations/call.md"
   },
   {
@@ -1494,7 +2663,7 @@
    "type": "Operation",
    "name": "external",
    "file": "handoff247/journeys.py",
-   "line": 159,
+   "line": 258,
    "page": "wiki/operations/external.md"
   },
   {
@@ -1502,7 +2671,7 @@
    "type": "Operation",
    "name": "field",
    "file": "handoff247/journeys.py",
-   "line": 145,
+   "line": 244,
    "page": "wiki/operations/field.md"
   },
   {
@@ -1510,7 +2679,7 @@
    "type": "Operation",
    "name": "file",
    "file": "handoff247/journeys.py",
-   "line": 152,
+   "line": 251,
    "page": "wiki/operations/file.md"
   },
   {
@@ -1518,11 +2687,11 @@
    "type": "Operation",
    "name": "go.mod",
    "file": "handoff247/leaving.py",
-   "line": 264,
+   "line": 275,
    "page": "wiki/operations/go.mod.md"
   },
   {
-   "id": "op:html",
+   "id": "op:handoff247/analyzers/__init__.py:7:html",
    "type": "Operation",
    "name": "html",
    "summary": "handled by `web.analyze_html`",
@@ -1535,11 +2704,24 @@
    "page": "wiki/operations/html.md"
   },
   {
+   "id": "op:handoff247/build.py:22:html",
+   "type": "Operation",
+   "name": "html",
+   "summary": "handled by `lambda`",
+   "file": "handoff247/build.py",
+   "line": 22,
+   "attrs": {
+    "handler": "lambda",
+    "expression": "lambda"
+   },
+   "page": "wiki/operations/html-2.md"
+  },
+  {
    "id": "op:initialize",
    "type": "Operation",
    "name": "initialize",
    "file": "handoff247/mcp.py",
-   "line": 421,
+   "line": 587,
    "page": "wiki/operations/initialize.md"
   },
   {
@@ -1556,7 +2738,7 @@
    "page": "wiki/operations/javascript.md"
   },
   {
-   "id": "op:json",
+   "id": "op:handoff247/analyzers/__init__.py:7:json",
    "type": "Operation",
    "name": "json",
    "summary": "handled by `docs.analyze_json`",
@@ -1567,6 +2749,19 @@
     "expression": "docs.analyze_json"
    },
    "page": "wiki/operations/json.md"
+  },
+  {
+   "id": "op:handoff247/build.py:22:json",
+   "type": "Operation",
+   "name": "json",
+   "summary": "handled by `lambda`",
+   "file": "handoff247/build.py",
+   "line": 23,
+   "attrs": {
+    "handler": "lambda",
+    "expression": "lambda"
+   },
+   "page": "wiki/operations/json-2.md"
   },
   {
    "id": "op:markdown",
@@ -1582,11 +2777,24 @@
    "page": "wiki/operations/markdown.md"
   },
   {
+   "id": "op:md",
+   "type": "Operation",
+   "name": "md",
+   "summary": "handled by `lambda`",
+   "file": "handoff247/build.py",
+   "line": 22,
+   "attrs": {
+    "handler": "lambda",
+    "expression": "lambda"
+   },
+   "page": "wiki/operations/md.md"
+  },
+  {
    "id": "op:message",
    "type": "Operation",
    "name": "message",
    "file": "handoff247/journeys.py",
-   "line": 165,
+   "line": 264,
    "page": "wiki/operations/message.md"
   },
   {
@@ -1607,7 +2815,7 @@
    "type": "Operation",
    "name": "ping",
    "file": "handoff247/mcp.py",
-   "line": 427,
+   "line": 593,
    "page": "wiki/operations/ping.md"
   },
   {
@@ -1641,7 +2849,7 @@
    "type": "Operation",
    "name": "redirect",
    "file": "handoff247/journeys.py",
-   "line": 143,
+   "line": 242,
    "page": "wiki/operations/redirect.md"
   },
   {
@@ -1649,7 +2857,7 @@
    "type": "Operation",
    "name": "render",
    "file": "handoff247/journeys.py",
-   "line": 139,
+   "line": 238,
    "page": "wiki/operations/render.md"
   },
   {
@@ -1657,7 +2865,7 @@
    "type": "Operation",
    "name": "render_dynamic",
    "file": "handoff247/journeys.py",
-   "line": 141,
+   "line": 240,
    "page": "wiki/operations/render_dynamic.md"
   },
   {
@@ -1678,7 +2886,7 @@
    "type": "Operation",
    "name": "resources/list",
    "file": "handoff247/mcp.py",
-   "line": 443,
+   "line": 616,
    "page": "wiki/operations/resources__list.md"
   },
   {
@@ -1686,7 +2894,7 @@
    "type": "Operation",
    "name": "resources/read",
    "file": "handoff247/mcp.py",
-   "line": 448,
+   "line": 621,
    "page": "wiki/operations/resources__read.md"
   },
   {
@@ -1694,7 +2902,7 @@
    "type": "Operation",
    "name": "setting",
    "file": "handoff247/journeys.py",
-   "line": 155,
+   "line": 254,
    "page": "wiki/operations/setting.md"
   },
   {
@@ -1715,7 +2923,7 @@
    "type": "Operation",
    "name": "sql",
    "file": "handoff247/journeys.py",
-   "line": 147,
+   "line": 246,
    "page": "wiki/operations/sql.md"
   },
   {
@@ -1723,7 +2931,7 @@
    "type": "Operation",
    "name": "sql_dynamic",
    "file": "handoff247/journeys.py",
-   "line": 150,
+   "line": 249,
    "page": "wiki/operations/sql_dynamic.md"
   },
   {
@@ -1757,7 +2965,7 @@
    "type": "Operation",
    "name": "tools/call",
    "file": "handoff247/mcp.py",
-   "line": 431,
+   "line": 597,
    "page": "wiki/operations/tools__call.md"
   },
   {
@@ -1765,7 +2973,7 @@
    "type": "Operation",
    "name": "tools/list",
    "file": "handoff247/mcp.py",
-   "line": 429,
+   "line": 595,
    "page": "wiki/operations/tools__list.md"
   },
   {
@@ -1809,10 +3017,38 @@
    "page": "wiki/hosts.md"
   },
   {
+   "id": "host:api.widget-maker.org",
+   "type": "Host",
+   "name": "api.widget-maker.org",
+   "summary": "in 2 URL(s)",
+   "page": "wiki/hosts.md"
+  },
+  {
+   "id": "host:cdn.alpha-feed.net",
+   "type": "Host",
+   "name": "cdn.alpha-feed.net",
+   "summary": "in 2 URL(s)",
+   "page": "wiki/hosts.md"
+  },
+  {
    "id": "host:cdn.jsdelivr.net",
    "type": "Host",
    "name": "cdn.jsdelivr.net",
-   "summary": "in 3 URL(s)",
+   "summary": "in 4 URL(s)",
+   "page": "wiki/hosts.md"
+  },
+  {
+   "id": "host:docs.widget-maker.org",
+   "type": "Host",
+   "name": "docs.widget-maker.org",
+   "summary": "in 2 URL(s)",
+   "page": "wiki/hosts.md"
+  },
+  {
+   "id": "host:gamma-feed.io",
+   "type": "Host",
+   "name": "gamma-feed.io",
+   "summary": "in 1 URL(s)",
    "page": "wiki/hosts.md"
   },
   {
@@ -1823,9 +3059,23 @@
    "page": "wiki/hosts.md"
   },
   {
+   "id": "host:hooks.slack.com",
+   "type": "Host",
+   "name": "hooks.slack.com",
+   "summary": "in 1 URL(s)",
+   "page": "wiki/hosts.md"
+  },
+  {
    "id": "host:llmstxt.org",
    "type": "Host",
    "name": "llmstxt.org",
+   "summary": "in 1 URL(s)",
+   "page": "wiki/hosts.md"
+  },
+  {
+   "id": "host:news.beta-feed.net",
+   "type": "Host",
+   "name": "news.beta-feed.net",
    "summary": "in 1 URL(s)",
    "page": "wiki/hosts.md"
   },
@@ -1840,14 +3090,21 @@
    "id": "cmd:python",
    "type": "Command",
    "name": "python",
-   "summary": "started in 3 place(s)",
+   "summary": "started in 4 place(s)",
    "page": "wiki/commands.md"
   },
   {
    "id": "person:R B",
    "type": "Person",
    "name": "R B",
-   "summary": "10 commit(s), 2026-11-09 to 2026-11-14",
+   "summary": "11 commit(s), 2026-11-09 to 2026-11-14",
+   "page": "wiki/people.md"
+  },
+  {
+   "id": "person:언뀨이스트",
+   "type": "Person",
+   "name": "언뀨이스트",
+   "summary": "1 commit(s), 2026-11-19 to 2026-11-19",
    "page": "wiki/people.md"
   }
  ],
@@ -1995,6 +3252,11 @@
   {
    "s": "area:handoff247",
    "p": "contains",
+   "o": "file:handoff247/report.py"
+  },
+  {
+   "s": "area:handoff247",
+   "p": "contains",
    "o": "file:handoff247/screens.py"
   },
   {
@@ -2020,14 +3282,114 @@
   {
    "s": "area:tests",
    "p": "contains",
+   "o": "file:tests/test_analyzers.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_cli.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_diagram.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_explore.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_handlers.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
    "o": "file:tests/test_handoff.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_journeys.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_leaving.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_mcp.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_notes.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_ontology.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_pages.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_report.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_review_handlers.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_review_notes.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_review_pages.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_review_routes.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_screens.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_users_page.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_viewer.py"
+  },
+  {
+   "s": "area:tests",
+   "p": "contains",
+   "o": "file:tests/test_wiki.py"
   },
   {
    "s": "file:.github/workflows/ci.yml",
    "p": "runs",
    "o": "file:README.md",
    "file": ".github/workflows/ci.yml",
-   "line": 33
+   "line": 35
   },
   {
    "s": "file:.github/workflows/ci.yml",
@@ -2039,23 +3401,30 @@
   {
    "s": "file:README.md",
    "p": "documents",
+   "o": "file:CHANGELOG.md",
+   "file": "README.md",
+   "line": 763
+  },
+  {
+   "s": "file:README.md",
+   "p": "documents",
    "o": "file:LICENSE",
    "file": "README.md",
-   "line": 650
+   "line": 784
   },
   {
    "s": "file:README.md",
    "p": "mentions",
    "o": "host:github.com",
    "file": "README.md",
-   "line": 45
+   "line": 49
   },
   {
    "s": "file:README.md",
    "p": "mentions",
    "o": "host:llmstxt.org",
    "file": "README.md",
-   "line": 134
+   "line": 140
   },
   {
    "s": "file:handoff247/__main__.py",
@@ -2185,6 +3554,13 @@
   },
   {
    "s": "file:handoff247/build.py",
+   "p": "defines",
+   "o": "table:handoff247/build.py:22",
+   "file": "handoff247/build.py",
+   "line": 22
+  },
+  {
+   "s": "file:handoff247/build.py",
    "p": "imports",
    "o": "file:handoff247/__init__.py",
    "file": "handoff247/build.py",
@@ -2235,6 +3611,13 @@
   {
    "s": "file:handoff247/build.py",
    "p": "imports",
+   "o": "file:handoff247/report.py",
+   "file": "handoff247/build.py",
+   "line": 9
+  },
+  {
+   "s": "file:handoff247/build.py",
+   "p": "imports",
    "o": "file:handoff247/translate.py",
    "file": "handoff247/build.py",
    "line": 9
@@ -2251,7 +3634,7 @@
    "p": "refers",
    "o": "file:HANDOFF.notes.md",
    "file": "handoff247/build.py",
-   "line": 34
+   "line": 28
   },
   {
    "s": "file:handoff247/build.py",
@@ -2265,147 +3648,175 @@
    "p": "defines",
    "o": "subcmd:build",
    "file": "handoff247/cli.py",
-   "line": 172
+   "line": 267
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "defines",
    "o": "subcmd:check",
    "file": "handoff247/cli.py",
-   "line": 182
+   "line": 292
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "defines",
    "o": "subcmd:go",
    "file": "handoff247/cli.py",
-   "line": 162
+   "line": 257
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "defines",
    "o": "subcmd:mcp",
    "file": "handoff247/cli.py",
-   "line": 185
+   "line": 295
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "defines",
    "o": "subcmd:notes",
    "file": "handoff247/cli.py",
-   "line": 180
+   "line": 290
+  },
+  {
+   "s": "file:handoff247/cli.py",
+   "p": "defines",
+   "o": "subcmd:report",
+   "file": "handoff247/cli.py",
+   "line": 275
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "defines",
    "o": "subcmd:trace",
    "file": "handoff247/cli.py",
-   "line": 188
+   "line": 298
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/__init__.py",
    "file": "handoff247/cli.py",
-   "line": 9
+   "line": 10
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/build.py",
    "file": "handoff247/cli.py",
-   "line": 10
+   "line": 11
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/explore.py",
    "file": "handoff247/cli.py",
-   "line": 113
+   "line": 192
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/leaving.py",
    "file": "handoff247/cli.py",
-   "line": 9
+   "line": 10
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/mcp.py",
    "file": "handoff247/cli.py",
-   "line": 207
+   "line": 325
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/notes.py",
    "file": "handoff247/cli.py",
-   "line": 11
+   "line": 12
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/pipeline.py",
    "file": "handoff247/cli.py",
-   "line": 12
+   "line": 13
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/render_md.py",
    "file": "handoff247/cli.py",
-   "line": 262
+   "line": 382
+  },
+  {
+   "s": "file:handoff247/cli.py",
+   "p": "imports",
+   "o": "file:handoff247/report.py",
+   "file": "handoff247/cli.py",
+   "line": 45
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/summarize.py",
    "file": "handoff247/cli.py",
-   "line": 9
+   "line": 10
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/translate.py",
    "file": "handoff247/cli.py",
-   "line": 9
+   "line": 10
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "imports",
    "o": "file:handoff247/workspace.py",
    "file": "handoff247/cli.py",
-   "line": 9
+   "line": 10
   },
   {
    "s": "file:handoff247/cli.py",
    "p": "mentions",
    "o": "host:github.com",
    "file": "handoff247/cli.py",
-   "line": 177
+   "line": 272
+  },
+  {
+   "s": "file:handoff247/cli.py",
+   "p": "refers",
+   "o": "file:README.md",
+   "file": "handoff247/cli.py",
+   "line": 112
   },
   {
    "s": "file:handoff247/connect.py",
    "p": "defines",
    "o": "type:handoff247/connect.py#FileIndex",
    "file": "handoff247/connect.py",
-   "line": 37
+   "line": 47
+  },
+  {
+   "s": "file:handoff247/connect.py",
+   "p": "imports",
+   "o": "file:handoff247/leaving.py",
+   "file": "handoff247/connect.py",
+   "line": 11
   },
   {
    "s": "file:handoff247/connect.py",
    "p": "imports",
    "o": "file:handoff247/model.py",
    "file": "handoff247/connect.py",
-   "line": 11
+   "line": 12
   },
   {
    "s": "file:handoff247/explore.py",
    "p": "defines",
    "o": "type:handoff247/explore.py#Explorer",
    "file": "handoff247/explore.py",
-   "line": 72
+   "line": 73
   },
   {
    "s": "file:handoff247/explore.py",
@@ -2419,28 +3830,35 @@
    "p": "refers",
    "o": "file:README.md",
    "file": "handoff247/explore.py",
-   "line": 605
+   "line": 773
   },
   {
    "s": "file:handoff247/handlers.py",
    "p": "defines",
    "o": "type:handoff247/handlers.py#PyIndex",
    "file": "handoff247/handlers.py",
-   "line": 258
+   "line": 582
+  },
+  {
+   "s": "file:handoff247/handlers.py",
+   "p": "imports",
+   "o": "file:handoff247/leaving.py",
+   "file": "handoff247/handlers.py",
+   "line": 139
   },
   {
    "s": "file:handoff247/handlers.py",
    "p": "imports",
    "o": "file:handoff247/model.py",
    "file": "handoff247/handlers.py",
-   "line": 25
+   "line": 26
   },
   {
    "s": "file:handoff247/handlers.py",
    "p": "refers",
    "o": "file:handoff247/__init__.py",
    "file": "handoff247/handlers.py",
-   "line": 316
+   "line": 640
   },
   {
    "s": "file:handoff247/inventory.py",
@@ -2459,44 +3877,44 @@
   {
    "s": "file:handoff247/journeys.py",
    "p": "defines",
-   "o": "table:handoff247/journeys.py:139",
+   "o": "table:handoff247/journeys.py:238",
    "file": "handoff247/journeys.py",
-   "line": 139
+   "line": 238
   },
   {
    "s": "file:handoff247/journeys.py",
    "p": "imports",
    "o": "file:handoff247/__init__.py",
    "file": "handoff247/journeys.py",
-   "line": 24
+   "line": 25
   },
   {
    "s": "file:handoff247/journeys.py",
    "p": "imports",
    "o": "file:handoff247/handlers.py",
    "file": "handoff247/journeys.py",
-   "line": 25
+   "line": 26
   },
   {
    "s": "file:handoff247/journeys.py",
    "p": "imports",
    "o": "file:handoff247/model.py",
    "file": "handoff247/journeys.py",
-   "line": 26
+   "line": 27
   },
   {
    "s": "file:handoff247/journeys.py",
    "p": "imports",
    "o": "file:handoff247/screens.py",
    "file": "handoff247/journeys.py",
-   "line": 24
+   "line": 25
   },
   {
    "s": "file:handoff247/leaving.py",
    "p": "defines",
-   "o": "table:handoff247/leaving.py:257",
+   "o": "table:handoff247/leaving.py:268",
    "file": "handoff247/leaving.py",
-   "line": 257
+   "line": 268
   },
   {
    "s": "file:handoff247/leaving.py",
@@ -2524,21 +3942,21 @@
    "p": "refers",
    "o": "file:README.md",
    "file": "handoff247/leaving.py",
-   "line": 66
+   "line": 68
   },
   {
    "s": "file:handoff247/leaving.py",
    "p": "refers",
    "o": "file:pyproject.toml",
    "file": "handoff247/leaving.py",
-   "line": 239
+   "line": 250
   },
   {
    "s": "file:handoff247/leaving.py",
    "p": "starts",
    "o": "cmd:git",
    "file": "handoff247/leaving.py",
-   "line": 73
+   "line": 75
   },
   {
    "s": "file:handoff247/lexer.py",
@@ -2557,23 +3975,23 @@
   {
    "s": "file:handoff247/mcp.py",
    "p": "defines",
-   "o": "table:handoff247/mcp.py:421",
+   "o": "table:handoff247/mcp.py:587",
    "file": "handoff247/mcp.py",
-   "line": 421
+   "line": 587
   },
   {
    "s": "file:handoff247/mcp.py",
    "p": "defines",
    "o": "type:handoff247/mcp.py#Server",
    "file": "handoff247/mcp.py",
-   "line": 165
+   "line": 283
   },
   {
    "s": "file:handoff247/mcp.py",
    "p": "defines",
    "o": "type:handoff247/mcp.py#ToolError",
    "file": "handoff247/mcp.py",
-   "line": 161
+   "line": 234
   },
   {
    "s": "file:handoff247/mcp.py",
@@ -2587,7 +4005,7 @@
    "p": "imports",
    "o": "file:handoff247/cli.py",
    "file": "handoff247/mcp.py",
-   "line": 290
+   "line": 439
   },
   {
    "s": "file:handoff247/mcp.py",
@@ -2608,7 +4026,7 @@
    "p": "imports",
    "o": "file:handoff247/mermaid.py",
    "file": "handoff247/mcp.py",
-   "line": 207
+   "line": 327
   },
   {
    "s": "file:handoff247/mcp.py",
@@ -2636,7 +4054,14 @@
    "p": "imports",
    "o": "file:handoff247/render_md.py",
    "file": "handoff247/mcp.py",
-   "line": 302
+   "line": 451
+  },
+  {
+   "s": "file:handoff247/mcp.py",
+   "p": "imports",
+   "o": "file:handoff247/report.py",
+   "file": "handoff247/mcp.py",
+   "line": 27
   },
   {
    "s": "file:handoff247/mcp.py",
@@ -2664,14 +4089,14 @@
    "p": "refers",
    "o": "file:README.md",
    "file": "handoff247/mcp.py",
-   "line": 214
+   "line": 335
   },
   {
    "s": "file:handoff247/mermaid.py",
    "p": "defines",
    "o": "type:handoff247/mermaid.py#Flow",
    "file": "handoff247/mermaid.py",
-   "line": 34
+   "line": 37
   },
   {
    "s": "file:handoff247/mermaid.py",
@@ -2685,7 +4110,14 @@
    "p": "imports",
    "o": "file:handoff247/explore.py",
    "file": "handoff247/mermaid.py",
-   "line": 472
+   "line": 473
+  },
+  {
+   "s": "file:handoff247/mermaid.py",
+   "p": "imports",
+   "o": "file:handoff247/journeys.py",
+   "file": "handoff247/mermaid.py",
+   "line": 474
   },
   {
    "s": "file:handoff247/mermaid.py",
@@ -2804,7 +4236,14 @@
    "p": "imports",
    "o": "file:handoff247/explore.py",
    "file": "handoff247/ontology.py",
-   "line": 156
+   "line": 172
+  },
+  {
+   "s": "file:handoff247/ontology.py",
+   "p": "imports",
+   "o": "file:handoff247/journeys.py",
+   "file": "handoff247/ontology.py",
+   "line": 173
   },
   {
    "s": "file:handoff247/ontology.py",
@@ -2818,7 +4257,7 @@
    "p": "refers",
    "o": "file:README.md",
    "file": "handoff247/ontology.py",
-   "line": 280
+   "line": 330
   },
   {
    "s": "file:handoff247/pipeline.py",
@@ -2888,77 +4327,77 @@
    "p": "defines",
    "o": "type:handoff247/render_md.py#Linker",
    "file": "handoff247/render_md.py",
-   "line": 19
+   "line": 18
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "defines",
    "o": "type:handoff247/render_md.py#Pages",
    "file": "handoff247/render_md.py",
-   "line": 67
+   "line": 66
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "imports",
    "o": "file:handoff247/__init__.py",
    "file": "handoff247/render_md.py",
-   "line": 7
+   "line": 6
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "imports",
    "o": "file:handoff247/connect.py",
    "file": "handoff247/render_md.py",
-   "line": 8
+   "line": 7
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "imports",
    "o": "file:handoff247/labels.py",
    "file": "handoff247/render_md.py",
-   "line": 9
+   "line": 8
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "imports",
    "o": "file:handoff247/leaving.py",
    "file": "handoff247/render_md.py",
-   "line": 7
+   "line": 6
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "imports",
    "o": "file:handoff247/mermaid.py",
    "file": "handoff247/render_md.py",
-   "line": 10
+   "line": 9
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "imports",
    "o": "file:handoff247/model.py",
    "file": "handoff247/render_md.py",
-   "line": 11
+   "line": 10
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "imports",
    "o": "file:handoff247/notes.py",
    "file": "handoff247/render_md.py",
-   "line": 12
+   "line": 11
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "imports",
    "o": "file:handoff247/render_users.py",
    "file": "handoff247/render_md.py",
-   "line": 249
+   "line": 255
   },
   {
    "s": "file:handoff247/render_md.py",
    "p": "mentions",
    "o": "host:github.com",
    "file": "handoff247/render_md.py",
-   "line": 647
+   "line": 658
   },
   {
    "s": "file:handoff247/render_md.py",
@@ -2972,49 +4411,119 @@
    "p": "defines",
    "o": "type:handoff247/render_users.py#Ctx",
    "file": "handoff247/render_users.py",
-   "line": 40
+   "line": 166
   },
   {
    "s": "file:handoff247/render_users.py",
    "p": "imports",
    "o": "file:handoff247/explore.py",
    "file": "handoff247/render_users.py",
-   "line": 11
+   "line": 13
   },
   {
    "s": "file:handoff247/render_users.py",
    "p": "imports",
    "o": "file:handoff247/journeys.py",
    "file": "handoff247/render_users.py",
-   "line": 12
+   "line": 14
   },
   {
    "s": "file:handoff247/render_users.py",
    "p": "imports",
    "o": "file:handoff247/labels.py",
    "file": "handoff247/render_users.py",
-   "line": 13
+   "line": 15
   },
   {
    "s": "file:handoff247/render_users.py",
    "p": "imports",
    "o": "file:handoff247/render_md.py",
    "file": "handoff247/render_users.py",
-   "line": 384
+   "line": 553
+  },
+  {
+   "s": "file:handoff247/report.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "handoff247/report.py",
+   "line": 19
+  },
+  {
+   "s": "file:handoff247/report.py",
+   "p": "imports",
+   "o": "file:handoff247/connect.py",
+   "file": "handoff247/report.py",
+   "line": 20
+  },
+  {
+   "s": "file:handoff247/report.py",
+   "p": "imports",
+   "o": "file:handoff247/explore.py",
+   "file": "handoff247/report.py",
+   "line": 21
+  },
+  {
+   "s": "file:handoff247/report.py",
+   "p": "imports",
+   "o": "file:handoff247/labels.py",
+   "file": "handoff247/report.py",
+   "line": 22
+  },
+  {
+   "s": "file:handoff247/report.py",
+   "p": "imports",
+   "o": "file:handoff247/leaving.py",
+   "file": "handoff247/report.py",
+   "line": 19
+  },
+  {
+   "s": "file:handoff247/report.py",
+   "p": "imports",
+   "o": "file:handoff247/notes.py",
+   "file": "handoff247/report.py",
+   "line": 23
+  },
+  {
+   "s": "file:handoff247/report.py",
+   "p": "mentions",
+   "o": "host:cdn.jsdelivr.net",
+   "file": "handoff247/report.py",
+   "line": 26
+  },
+  {
+   "s": "file:handoff247/report.py",
+   "p": "refers",
+   "o": "file:HANDOFF.notes.md",
+   "file": "handoff247/report.py",
+   "line": 161
+  },
+  {
+   "s": "file:handoff247/report.py",
+   "p": "refers",
+   "o": "file:README.md",
+   "file": "handoff247/report.py",
+   "line": 204
   },
   {
    "s": "file:handoff247/screens.py",
    "p": "defines",
    "o": "type:handoff247/screens.py#Locales",
    "file": "handoff247/screens.py",
-   "line": 87
+   "line": 124
+  },
+  {
+   "s": "file:handoff247/screens.py",
+   "p": "imports",
+   "o": "file:handoff247/handlers.py",
+   "file": "handoff247/screens.py",
+   "line": 20
   },
   {
    "s": "file:handoff247/screens.py",
    "p": "imports",
    "o": "file:handoff247/model.py",
    "file": "handoff247/screens.py",
-   "line": 19
+   "line": 21
   },
   {
    "s": "file:handoff247/summarize.py",
@@ -3056,7 +4565,7 @@
    "p": "defines",
    "o": "type:handoff247/wiki.py#Wiki",
    "file": "handoff247/wiki.py",
-   "line": 95
+   "line": 101
   },
   {
    "s": "file:handoff247/wiki.py",
@@ -3105,7 +4614,7 @@
    "p": "refers",
    "o": "file:README.md",
    "file": "handoff247/wiki.py",
-   "line": 266
+   "line": 272
   },
   {
    "s": "file:handoff247/workspace.py",
@@ -3196,7 +4705,273 @@
    "p": "mentions",
    "o": "host:github.com",
    "file": "pyproject.toml",
+   "line": 26
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "defines",
+   "o": "type:tests/test_analyzers.py#AddUrlRule",
+   "file": "tests/test_analyzers.py",
+   "line": 91
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "defines",
+   "o": "type:tests/test_analyzers.py#ApiRouterJoin",
+   "file": "tests/test_analyzers.py",
+   "line": 288
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "defines",
+   "o": "type:tests/test_analyzers.py#BannerVendored",
+   "file": "tests/test_analyzers.py",
+   "line": 349
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "defines",
+   "o": "type:tests/test_analyzers.py#BlueprintPrefix",
+   "file": "tests/test_analyzers.py",
+   "line": 28
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "defines",
+   "o": "type:tests/test_analyzers.py#MarkdownSummary",
+   "file": "tests/test_analyzers.py",
+   "line": 317
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "defines",
+   "o": "type:tests/test_analyzers.py#PrefixNeedsVisibleRegistration",
+   "file": "tests/test_analyzers.py",
+   "line": 173
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "defines",
+   "o": "type:tests/test_analyzers.py#ReboundBlueprintName",
+   "file": "tests/test_analyzers.py",
+   "line": 234
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "imports",
+   "o": "file:handoff247/analyzers/__init__.py",
+   "file": "tests/test_analyzers.py",
+   "line": 12
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "imports",
+   "o": "file:handoff247/model.py",
+   "file": "tests/test_analyzers.py",
+   "line": 14
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_analyzers.py",
+   "line": 178
+  },
+  {
+   "s": "file:tests/test_analyzers.py",
+   "p": "refers",
+   "o": "file:README.md",
+   "file": "tests/test_analyzers.py",
+   "line": 319
+  },
+  {
+   "s": "file:tests/test_cli.py",
+   "p": "defines",
+   "o": "type:tests/test_cli.py#CliCase",
+   "file": "tests/test_cli.py",
+   "line": 34
+  },
+  {
+   "s": "file:tests/test_cli.py",
+   "p": "defines",
+   "o": "type:tests/test_cli.py#DateTest",
+   "file": "tests/test_cli.py",
+   "line": 75
+  },
+  {
+   "s": "file:tests/test_cli.py",
+   "p": "defines",
+   "o": "type:tests/test_cli.py#OutIsProjectTest",
+   "file": "tests/test_cli.py",
+   "line": 46
+  },
+  {
+   "s": "file:tests/test_cli.py",
+   "p": "defines",
+   "o": "type:tests/test_cli.py#TraceArgumentsTest",
+   "file": "tests/test_cli.py",
+   "line": 98
+  },
+  {
+   "s": "file:tests/test_cli.py",
+   "p": "defines",
+   "o": "type:tests/test_cli.py#UnknownCommandTest",
+   "file": "tests/test_cli.py",
+   "line": 154
+  },
+  {
+   "s": "file:tests/test_cli.py",
+   "p": "imports",
+   "o": "file:handoff247/cli.py",
+   "file": "tests/test_cli.py",
+   "line": 17
+  },
+  {
+   "s": "file:tests/test_cli.py",
+   "p": "refers",
+   "o": "file:HANDOFF.notes.md",
+   "file": "tests/test_cli.py",
+   "line": 49
+  },
+  {
+   "s": "file:tests/test_cli.py",
+   "p": "refers",
+   "o": "file:README.md",
+   "file": "tests/test_cli.py",
+   "line": 42
+  },
+  {
+   "s": "file:tests/test_diagram.py",
+   "p": "defines",
+   "o": "type:tests/test_diagram.py#UsersMapAccessNotDerivedTest",
+   "file": "tests/test_diagram.py",
+   "line": 72
+  },
+  {
+   "s": "file:tests/test_diagram.py",
+   "p": "defines",
+   "o": "type:tests/test_diagram.py#UsersMapNewsroomTest",
+   "file": "tests/test_diagram.py",
+   "line": 127
+  },
+  {
+   "s": "file:tests/test_diagram.py",
+   "p": "imports",
+   "o": "file:handoff247/mermaid.py",
+   "file": "tests/test_diagram.py",
+   "line": 14
+  },
+  {
+   "s": "file:tests/test_diagram.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_diagram.py",
+   "line": 15
+  },
+  {
+   "s": "file:tests/test_explore.py",
+   "p": "defines",
+   "o": "type:tests/test_explore.py#CaveatWordingTests",
+   "file": "tests/test_explore.py",
+   "line": 468
+  },
+  {
+   "s": "file:tests/test_explore.py",
+   "p": "defines",
+   "o": "type:tests/test_explore.py#InlineCheckPipelineTests",
+   "file": "tests/test_explore.py",
+   "line": 222
+  },
+  {
+   "s": "file:tests/test_explore.py",
+   "p": "defines",
+   "o": "type:tests/test_explore.py#InlineCheckWordingTests",
+   "file": "tests/test_explore.py",
+   "line": 87
+  },
+  {
+   "s": "file:tests/test_explore.py",
+   "p": "defines",
+   "o": "type:tests/test_explore.py#NewsroomExploreTests",
+   "file": "tests/test_explore.py",
    "line": 21
+  },
+  {
+   "s": "file:tests/test_explore.py",
+   "p": "defines",
+   "o": "type:tests/test_explore.py#ScreenAccessNoteTests",
+   "file": "tests/test_explore.py",
+   "line": 369
+  },
+  {
+   "s": "file:tests/test_explore.py",
+   "p": "defines",
+   "o": "type:tests/test_explore.py#StaticPagesExploreTests",
+   "file": "tests/test_explore.py",
+   "line": 145
+  },
+  {
+   "s": "file:tests/test_explore.py",
+   "p": "imports",
+   "o": "file:handoff247/cli.py",
+   "file": "tests/test_explore.py",
+   "line": 253
+  },
+  {
+   "s": "file:tests/test_explore.py",
+   "p": "imports",
+   "o": "file:handoff247/explore.py",
+   "file": "tests/test_explore.py",
+   "line": 14
+  },
+  {
+   "s": "file:tests/test_explore.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_explore.py",
+   "line": 15
+  },
+  {
+   "s": "file:tests/test_handlers.py",
+   "p": "defines",
+   "o": "type:tests/test_handlers.py#HandlerTests",
+   "file": "tests/test_handlers.py",
+   "line": 127
+  },
+  {
+   "s": "file:tests/test_handlers.py",
+   "p": "defines",
+   "o": "type:tests/test_handlers.py#ReviewedSeamTests",
+   "file": "tests/test_handlers.py",
+   "line": 354
+  },
+  {
+   "s": "file:tests/test_handlers.py",
+   "p": "imports",
+   "o": "file:handoff247/cli.py",
+   "file": "tests/test_handlers.py",
+   "line": 16
+  },
+  {
+   "s": "file:tests/test_handlers.py",
+   "p": "imports",
+   "o": "file:handoff247/handlers.py",
+   "file": "tests/test_handlers.py",
+   "line": 17
+  },
+  {
+   "s": "file:tests/test_handlers.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_handlers.py",
+   "line": 18
+  },
+  {
+   "s": "file:tests/test_handlers.py",
+   "p": "refers",
+   "o": "file:handoff247/handlers.py",
+   "file": "tests/test_handlers.py",
+   "line": 1
   },
   {
    "s": "file:tests/test_handoff.py",
@@ -3340,6 +5115,825 @@
    "line": 290
   },
   {
+   "s": "file:tests/test_journeys.py",
+   "p": "defines",
+   "o": "type:tests/test_journeys.py#InlineCheckAndRunTimeSqlTests",
+   "file": "tests/test_journeys.py",
+   "line": 105
+  },
+  {
+   "s": "file:tests/test_journeys.py",
+   "p": "defines",
+   "o": "type:tests/test_journeys.py#ScreenAccessNotDerivedTests",
+   "file": "tests/test_journeys.py",
+   "line": 196
+  },
+  {
+   "s": "file:tests/test_journeys.py",
+   "p": "defines",
+   "o": "type:tests/test_journeys.py#TemplateLetterCaseTests",
+   "file": "tests/test_journeys.py",
+   "line": 36
+  },
+  {
+   "s": "file:tests/test_journeys.py",
+   "p": "defines",
+   "o": "type:tests/test_journeys.py#UndeterminedUrlPrefixTests",
+   "file": "tests/test_journeys.py",
+   "line": 297
+  },
+  {
+   "s": "file:tests/test_journeys.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_journeys.py",
+   "line": 13
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "defines",
+   "o": "type:tests/test_leaving.py#DataFileHostTests",
+   "file": "tests/test_leaving.py",
+   "line": 66
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "defines",
+   "o": "type:tests/test_leaving.py#NotesLineEndingTests",
+   "file": "tests/test_leaving.py",
+   "line": 21
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_leaving.py",
+   "line": 14
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_leaving.py",
+   "line": 15
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "imports",
+   "o": "file:handoff247/render_md.py",
+   "file": "tests/test_leaving.py",
+   "line": 92
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "mentions",
+   "o": "host:api.widget-maker.org",
+   "file": "tests/test_leaving.py",
+   "line": 80
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "mentions",
+   "o": "host:cdn.alpha-feed.net",
+   "file": "tests/test_leaving.py",
+   "line": 84
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "mentions",
+   "o": "host:docs.widget-maker.org",
+   "file": "tests/test_leaving.py",
+   "line": 79
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "mentions",
+   "o": "host:gamma-feed.io",
+   "file": "tests/test_leaving.py",
+   "line": 88
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "mentions",
+   "o": "host:news.beta-feed.net",
+   "file": "tests/test_leaving.py",
+   "line": 85
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "refers",
+   "o": "file:HANDOFF.notes.md",
+   "file": "tests/test_leaving.py",
+   "line": 30
+  },
+  {
+   "s": "file:tests/test_leaving.py",
+   "p": "refers",
+   "o": "file:README.md",
+   "file": "tests/test_leaving.py",
+   "line": 79
+  },
+  {
+   "s": "file:tests/test_mcp.py",
+   "p": "defines",
+   "o": "type:tests/test_mcp.py#ReadToolsTest",
+   "file": "tests/test_mcp.py",
+   "line": 129
+  },
+  {
+   "s": "file:tests/test_mcp.py",
+   "p": "defines",
+   "o": "type:tests/test_mcp.py#StartTest",
+   "file": "tests/test_mcp.py",
+   "line": 224
+  },
+  {
+   "s": "file:tests/test_mcp.py",
+   "p": "defines",
+   "o": "type:tests/test_mcp.py#WriteNoteTest",
+   "file": "tests/test_mcp.py",
+   "line": 57
+  },
+  {
+   "s": "file:tests/test_mcp.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_mcp.py",
+   "line": 15
+  },
+  {
+   "s": "file:tests/test_mcp.py",
+   "p": "refers",
+   "o": "file:README.md",
+   "file": "tests/test_mcp.py",
+   "line": 185
+  },
+  {
+   "s": "file:tests/test_notes.py",
+   "p": "defines",
+   "o": "type:tests/test_notes.py#NotesLineEndingTests",
+   "file": "tests/test_notes.py",
+   "line": 30
+  },
+  {
+   "s": "file:tests/test_notes.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_notes.py",
+   "line": 14
+  },
+  {
+   "s": "file:tests/test_notes.py",
+   "p": "imports",
+   "o": "file:handoff247/cli.py",
+   "file": "tests/test_notes.py",
+   "line": 15
+  },
+  {
+   "s": "file:tests/test_notes.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_notes.py",
+   "line": 16
+  },
+  {
+   "s": "file:tests/test_notes.py",
+   "p": "refers",
+   "o": "file:HANDOFF.notes.md",
+   "file": "tests/test_notes.py",
+   "line": 40
+  },
+  {
+   "s": "file:tests/test_ontology.py",
+   "p": "defines",
+   "o": "type:tests/test_ontology.py#InlineCheckBesideOpenRouteTests",
+   "file": "tests/test_ontology.py",
+   "line": 203
+  },
+  {
+   "s": "file:tests/test_ontology.py",
+   "p": "defines",
+   "o": "type:tests/test_ontology.py#InlineCheckOnlyTests",
+   "file": "tests/test_ontology.py",
+   "line": 139
+  },
+  {
+   "s": "file:tests/test_ontology.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_ontology.py",
+   "line": 15
+  },
+  {
+   "s": "file:tests/test_ontology.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_ontology.py",
+   "line": 16
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "defines",
+   "o": "type:tests/test_pages.py#DeadCodeTests",
+   "file": "tests/test_pages.py",
+   "line": 58
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "defines",
+   "o": "type:tests/test_pages.py#VendoredLibraryTests",
+   "file": "tests/test_pages.py",
+   "line": 83
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_pages.py",
+   "line": 14
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "imports",
+   "o": "file:handoff247/build.py",
+   "file": "tests/test_pages.py",
+   "line": 15
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_pages.py",
+   "line": 16
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "refers",
+   "o": "file:HANDOFF.notes.md",
+   "file": "tests/test_pages.py",
+   "line": 101
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "refers",
+   "o": "file:README.md",
+   "file": "tests/test_pages.py",
+   "line": 117
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "refers",
+   "o": "file:handoff247/build.py",
+   "file": "tests/test_pages.py",
+   "line": 18
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "refers",
+   "o": "file:handoff247/labels.py",
+   "file": "tests/test_pages.py",
+   "line": 18
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "refers",
+   "o": "file:handoff247/mermaid.py",
+   "file": "tests/test_pages.py",
+   "line": 18
+  },
+  {
+   "s": "file:tests/test_pages.py",
+   "p": "refers",
+   "o": "file:handoff247/render_md.py",
+   "file": "tests/test_pages.py",
+   "line": 18
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "defines",
+   "o": "type:tests/test_report.py#CommandTest",
+   "file": "tests/test_report.py",
+   "line": 248
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "defines",
+   "o": "type:tests/test_report.py#FindingsTest",
+   "file": "tests/test_report.py",
+   "line": 122
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "defines",
+   "o": "type:tests/test_report.py#FormTest",
+   "file": "tests/test_report.py",
+   "line": 84
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "defines",
+   "o": "type:tests/test_report.py#McpTest",
+   "file": "tests/test_report.py",
+   "line": 306
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "defines",
+   "o": "type:tests/test_report.py#RenderTest",
+   "file": "tests/test_report.py",
+   "line": 161
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "defines",
+   "o": "type:tests/test_report.py#Tags",
+   "file": "tests/test_report.py",
+   "line": 41
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_report.py",
+   "line": 18
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "imports",
+   "o": "file:handoff247/build.py",
+   "file": "tests/test_report.py",
+   "line": 19
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "imports",
+   "o": "file:handoff247/cli.py",
+   "file": "tests/test_report.py",
+   "line": 20
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "imports",
+   "o": "file:handoff247/mcp.py",
+   "file": "tests/test_report.py",
+   "line": 21
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "imports",
+   "o": "file:handoff247/notes.py",
+   "file": "tests/test_report.py",
+   "line": 22
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_report.py",
+   "line": 23
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "refers",
+   "o": "file:HANDOFF.notes.md",
+   "file": "tests/test_report.py",
+   "line": 81
+  },
+  {
+   "s": "file:tests/test_report.py",
+   "p": "refers",
+   "o": "file:README.md",
+   "file": "tests/test_report.py",
+   "line": 302
+  },
+  {
+   "s": "file:tests/test_review_handlers.py",
+   "p": "defines",
+   "o": "type:tests/test_review_handlers.py#AccessTests",
+   "file": "tests/test_review_handlers.py",
+   "line": 263
+  },
+  {
+   "s": "file:tests/test_review_handlers.py",
+   "p": "defines",
+   "o": "type:tests/test_review_handlers.py#LeakTests",
+   "file": "tests/test_review_handlers.py",
+   "line": 356
+  },
+  {
+   "s": "file:tests/test_review_handlers.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_review_handlers.py",
+   "line": 17
+  },
+  {
+   "s": "file:tests/test_review_handlers.py",
+   "p": "imports",
+   "o": "file:handoff247/cli.py",
+   "file": "tests/test_review_handlers.py",
+   "line": 18
+  },
+  {
+   "s": "file:tests/test_review_handlers.py",
+   "p": "imports",
+   "o": "file:handoff247/handlers.py",
+   "file": "tests/test_review_handlers.py",
+   "line": 19
+  },
+  {
+   "s": "file:tests/test_review_handlers.py",
+   "p": "imports",
+   "o": "file:handoff247/model.py",
+   "file": "tests/test_review_handlers.py",
+   "line": 20
+  },
+  {
+   "s": "file:tests/test_review_handlers.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_review_handlers.py",
+   "line": 21
+  },
+  {
+   "s": "file:tests/test_review_handlers.py",
+   "p": "mentions",
+   "o": "host:hooks.slack.com",
+   "file": "tests/test_review_handlers.py",
+   "line": 452
+  },
+  {
+   "s": "file:tests/test_review_notes.py",
+   "p": "defines",
+   "o": "type:tests/test_review_notes.py#SecretEnvDefaultTest",
+   "file": "tests/test_review_notes.py",
+   "line": 247
+  },
+  {
+   "s": "file:tests/test_review_notes.py",
+   "p": "defines",
+   "o": "type:tests/test_review_notes.py#StatedSecretTest",
+   "file": "tests/test_review_notes.py",
+   "line": 103
+  },
+  {
+   "s": "file:tests/test_review_notes.py",
+   "p": "defines",
+   "o": "type:tests/test_review_notes.py#UpdateBytesTest",
+   "file": "tests/test_review_notes.py",
+   "line": 206
+  },
+  {
+   "s": "file:tests/test_review_notes.py",
+   "p": "defines",
+   "o": "type:tests/test_review_notes.py#WriteNoteBytesTest",
+   "file": "tests/test_review_notes.py",
+   "line": 128
+  },
+  {
+   "s": "file:tests/test_review_notes.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_review_notes.py",
+   "line": 19
+  },
+  {
+   "s": "file:tests/test_review_notes.py",
+   "p": "imports",
+   "o": "file:handoff247/mermaid.py",
+   "file": "tests/test_review_notes.py",
+   "line": 20
+  },
+  {
+   "s": "file:tests/test_review_notes.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_review_notes.py",
+   "line": 21
+  },
+  {
+   "s": "file:tests/test_review_notes.py",
+   "p": "imports",
+   "o": "file:handoff247/render_md.py",
+   "file": "tests/test_review_notes.py",
+   "line": 22
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "defines",
+   "o": "type:tests/test_review_pages.py#EntityTextTest",
+   "file": "tests/test_review_pages.py",
+   "line": 243
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "defines",
+   "o": "type:tests/test_review_pages.py#EscapeHelpersTest",
+   "file": "tests/test_review_pages.py",
+   "line": 224
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "defines",
+   "o": "type:tests/test_review_pages.py#FeatureGapTest",
+   "file": "tests/test_review_pages.py",
+   "line": 143
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "defines",
+   "o": "type:tests/test_review_pages.py#GapMatchTest",
+   "file": "tests/test_review_pages.py",
+   "line": 188
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "defines",
+   "o": "type:tests/test_review_pages.py#NothingFoundTest",
+   "file": "tests/test_review_pages.py",
+   "line": 131
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "defines",
+   "o": "type:tests/test_review_pages.py#RoutesWithoutScreensTest",
+   "file": "tests/test_review_pages.py",
+   "line": 92
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_review_pages.py",
+   "line": 24
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "imports",
+   "o": "file:handoff247/build.py",
+   "file": "tests/test_review_pages.py",
+   "line": 25
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "imports",
+   "o": "file:handoff247/explore.py",
+   "file": "tests/test_review_pages.py",
+   "line": 26
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "imports",
+   "o": "file:handoff247/journeys.py",
+   "file": "tests/test_review_pages.py",
+   "line": 27
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_review_pages.py",
+   "line": 28
+  },
+  {
+   "s": "file:tests/test_review_pages.py",
+   "p": "imports",
+   "o": "file:handoff247/render_users.py",
+   "file": "tests/test_review_pages.py",
+   "line": 29
+  },
+  {
+   "s": "file:tests/test_review_routes.py",
+   "p": "defines",
+   "o": "type:tests/test_review_routes.py#AnnotatedAndImportedTests",
+   "file": "tests/test_review_routes.py",
+   "line": 375
+  },
+  {
+   "s": "file:tests/test_review_routes.py",
+   "p": "defines",
+   "o": "type:tests/test_review_routes.py#ProjectCase",
+   "file": "tests/test_review_routes.py",
+   "line": 32
+  },
+  {
+   "s": "file:tests/test_review_routes.py",
+   "p": "defines",
+   "o": "type:tests/test_review_routes.py#RegistrationFormsTests",
+   "file": "tests/test_review_routes.py",
+   "line": 300
+  },
+  {
+   "s": "file:tests/test_review_routes.py",
+   "p": "defines",
+   "o": "type:tests/test_review_routes.py#SamePathOnTwoBlueprintsOfOneFileTests",
+   "file": "tests/test_review_routes.py",
+   "line": 204
+  },
+  {
+   "s": "file:tests/test_review_routes.py",
+   "p": "defines",
+   "o": "type:tests/test_review_routes.py#SamePathOnTwoBlueprintsTests",
+   "file": "tests/test_review_routes.py",
+   "line": 117
+  },
+  {
+   "s": "file:tests/test_review_routes.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_review_routes.py",
+   "line": 16
+  },
+  {
+   "s": "file:tests/test_screens.py",
+   "p": "defines",
+   "o": "type:tests/test_screens.py#Entities",
+   "file": "tests/test_screens.py",
+   "line": 48
+  },
+  {
+   "s": "file:tests/test_screens.py",
+   "p": "defines",
+   "o": "type:tests/test_screens.py#TokenTime",
+   "file": "tests/test_screens.py",
+   "line": 24
+  },
+  {
+   "s": "file:tests/test_screens.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_screens.py",
+   "line": 11
+  },
+  {
+   "s": "file:tests/test_screens.py",
+   "p": "imports",
+   "o": "file:handoff247/model.py",
+   "file": "tests/test_screens.py",
+   "line": 12
+  },
+  {
+   "s": "file:tests/test_screens.py",
+   "p": "refers",
+   "o": "file:handoff247/screens.py",
+   "file": "tests/test_screens.py",
+   "line": 1
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "defines",
+   "o": "type:tests/test_users_page.py#BacktickRouteTest",
+   "file": "tests/test_users_page.py",
+   "line": 47
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "defines",
+   "o": "type:tests/test_users_page.py#CodeSpanTest",
+   "file": "tests/test_users_page.py",
+   "line": 21
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "defines",
+   "o": "type:tests/test_users_page.py#DynamicVerbTest",
+   "file": "tests/test_users_page.py",
+   "line": 115
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "defines",
+   "o": "type:tests/test_users_page.py#EscapeHelpersTest",
+   "file": "tests/test_users_page.py",
+   "line": 234
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "defines",
+   "o": "type:tests/test_users_page.py#EscapedMarkupTest",
+   "file": "tests/test_users_page.py",
+   "line": 187
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "defines",
+   "o": "type:tests/test_users_page.py#InlineCheckWordingTest",
+   "file": "tests/test_users_page.py",
+   "line": 82
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "defines",
+   "o": "type:tests/test_users_page.py#NotDerivedUserTypeTest",
+   "file": "tests/test_users_page.py",
+   "line": 252
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "defines",
+   "o": "type:tests/test_users_page.py#ScreenNotDerivedTest",
+   "file": "tests/test_users_page.py",
+   "line": 321
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_users_page.py",
+   "line": 13
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "imports",
+   "o": "file:handoff247/build.py",
+   "file": "tests/test_users_page.py",
+   "line": 14
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "imports",
+   "o": "file:handoff247/journeys.py",
+   "file": "tests/test_users_page.py",
+   "line": 108
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_users_page.py",
+   "line": 15
+  },
+  {
+   "s": "file:tests/test_users_page.py",
+   "p": "imports",
+   "o": "file:handoff247/render_users.py",
+   "file": "tests/test_users_page.py",
+   "line": 16
+  },
+  {
+   "s": "file:tests/test_viewer.py",
+   "p": "defines",
+   "o": "type:tests/test_viewer.py#ViewerDataBlockTests",
+   "file": "tests/test_viewer.py",
+   "line": 25
+  },
+  {
+   "s": "file:tests/test_viewer.py",
+   "p": "defines",
+   "o": "type:tests/test_viewer.py#ViewerInlineCheckTests",
+   "file": "tests/test_viewer.py",
+   "line": 88
+  },
+  {
+   "s": "file:tests/test_viewer.py",
+   "p": "imports",
+   "o": "file:handoff247/cli.py",
+   "file": "tests/test_viewer.py",
+   "line": 16
+  },
+  {
+   "s": "file:tests/test_wiki.py",
+   "p": "defines",
+   "o": "type:tests/test_wiki.py#BuiltWiki",
+   "file": "tests/test_wiki.py",
+   "line": 100
+  },
+  {
+   "s": "file:tests/test_wiki.py",
+   "p": "defines",
+   "o": "type:tests/test_wiki.py#CodeSpan",
+   "file": "tests/test_wiki.py",
+   "line": 14
+  },
+  {
+   "s": "file:tests/test_wiki.py",
+   "p": "defines",
+   "o": "type:tests/test_wiki.py#OpenTo",
+   "file": "tests/test_wiki.py",
+   "line": 28
+  },
+  {
+   "s": "file:tests/test_wiki.py",
+   "p": "imports",
+   "o": "file:handoff247/__init__.py",
+   "file": "tests/test_wiki.py",
+   "line": 11
+  },
+  {
+   "s": "file:tests/test_wiki.py",
+   "p": "imports",
+   "o": "file:handoff247/build.py",
+   "file": "tests/test_wiki.py",
+   "line": 108
+  },
+  {
+   "s": "file:tests/test_wiki.py",
+   "p": "imports",
+   "o": "file:handoff247/pipeline.py",
+   "file": "tests/test_wiki.py",
+   "line": 109
+  },
+  {
    "s": "op:batch",
    "p": "handledBy",
    "o": "file:handoff247/analyzers/shell.py",
@@ -3372,12 +5966,20 @@
    "label": "docs.analyze_dockerfile"
   },
   {
-   "s": "op:html",
+   "s": "op:handoff247/analyzers/__init__.py:7:html",
    "p": "handledBy",
    "o": "file:handoff247/analyzers/web.py",
    "file": "handoff247/analyzers/__init__.py",
    "line": 12,
    "label": "web.analyze_html"
+  },
+  {
+   "s": "op:handoff247/analyzers/__init__.py:7:json",
+   "p": "handledBy",
+   "o": "file:handoff247/analyzers/docs.py",
+   "file": "handoff247/analyzers/__init__.py",
+   "line": 19,
+   "label": "docs.analyze_json"
   },
   {
    "s": "op:javascript",
@@ -3386,14 +5988,6 @@
    "file": "handoff247/analyzers/__init__.py",
    "line": 10,
    "label": "web.analyze_js"
-  },
-  {
-   "s": "op:json",
-   "p": "handledBy",
-   "o": "file:handoff247/analyzers/docs.py",
-   "file": "handoff247/analyzers/__init__.py",
-   "line": 19,
-   "label": "docs.analyze_json"
   },
   {
    "s": "op:markdown",
@@ -3481,6 +6075,11 @@
    "o": "project:HandOff247"
   },
   {
+   "s": "person:언뀨이스트",
+   "p": "authored",
+   "o": "project:HandOff247"
+  },
+  {
    "s": "project:HandOff247",
    "p": "contains",
    "o": "area:.github"
@@ -3504,6 +6103,16 @@
    "s": "project:HandOff247",
    "p": "contains",
    "o": "file:.handoffignore"
+  },
+  {
+   "s": "project:HandOff247",
+   "p": "contains",
+   "o": "file:AiInstruction.md"
+  },
+  {
+   "s": "project:HandOff247",
+   "p": "contains",
+   "o": "file:CHANGELOG.md"
   },
   {
    "s": "project:HandOff247",
@@ -3561,9 +6170,16 @@
   {
    "s": "table:handoff247/analyzers/__init__.py:7",
    "p": "hasOperation",
-   "o": "op:html",
+   "o": "op:handoff247/analyzers/__init__.py:7:html",
    "file": "handoff247/analyzers/__init__.py",
    "line": 12
+  },
+  {
+   "s": "table:handoff247/analyzers/__init__.py:7",
+   "p": "hasOperation",
+   "o": "op:handoff247/analyzers/__init__.py:7:json",
+   "file": "handoff247/analyzers/__init__.py",
+   "line": 19
   },
   {
    "s": "table:handoff247/analyzers/__init__.py:7",
@@ -3571,13 +6187,6 @@
    "o": "op:javascript",
    "file": "handoff247/analyzers/__init__.py",
    "line": 10
-  },
-  {
-   "s": "table:handoff247/analyzers/__init__.py:7",
-   "p": "hasOperation",
-   "o": "op:json",
-   "file": "handoff247/analyzers/__init__.py",
-   "line": 19
   },
   {
    "s": "table:handoff247/analyzers/__init__.py:7",
@@ -3650,159 +6259,180 @@
    "line": 24
   },
   {
-   "s": "table:handoff247/journeys.py:139",
+   "s": "table:handoff247/build.py:22",
+   "p": "hasOperation",
+   "o": "op:handoff247/build.py:22:html",
+   "file": "handoff247/build.py",
+   "line": 22
+  },
+  {
+   "s": "table:handoff247/build.py:22",
+   "p": "hasOperation",
+   "o": "op:handoff247/build.py:22:json",
+   "file": "handoff247/build.py",
+   "line": 23
+  },
+  {
+   "s": "table:handoff247/build.py:22",
+   "p": "hasOperation",
+   "o": "op:md",
+   "file": "handoff247/build.py",
+   "line": 22
+  },
+  {
+   "s": "table:handoff247/journeys.py:238",
    "p": "hasOperation",
    "o": "op:background",
    "file": "handoff247/journeys.py",
-   "line": 161
+   "line": 260
   },
   {
-   "s": "table:handoff247/journeys.py:139",
+   "s": "table:handoff247/journeys.py:238",
    "p": "hasOperation",
    "o": "op:branch",
    "file": "handoff247/journeys.py",
-   "line": 163
+   "line": 262
   },
   {
-   "s": "table:handoff247/journeys.py:139",
+   "s": "table:handoff247/journeys.py:238",
    "p": "hasOperation",
    "o": "op:call",
    "file": "handoff247/journeys.py",
-   "line": 167
+   "line": 266
   },
   {
-   "s": "table:handoff247/journeys.py:139",
+   "s": "table:handoff247/journeys.py:238",
    "p": "hasOperation",
    "o": "op:external",
    "file": "handoff247/journeys.py",
-   "line": 159
+   "line": 258
   },
   {
-   "s": "table:handoff247/journeys.py:139",
+   "s": "table:handoff247/journeys.py:238",
    "p": "hasOperation",
    "o": "op:field",
    "file": "handoff247/journeys.py",
-   "line": 145
+   "line": 244
   },
   {
-   "s": "table:handoff247/journeys.py:139",
+   "s": "table:handoff247/journeys.py:238",
    "p": "hasOperation",
    "o": "op:file",
    "file": "handoff247/journeys.py",
-   "line": 152
+   "line": 251
   },
   {
-   "s": "table:handoff247/journeys.py:139",
+   "s": "table:handoff247/journeys.py:238",
    "p": "hasOperation",
    "o": "op:message",
    "file": "handoff247/journeys.py",
-   "line": 165
-  },
-  {
-   "s": "table:handoff247/journeys.py:139",
-   "p": "hasOperation",
-   "o": "op:redirect",
-   "file": "handoff247/journeys.py",
-   "line": 143
-  },
-  {
-   "s": "table:handoff247/journeys.py:139",
-   "p": "hasOperation",
-   "o": "op:render",
-   "file": "handoff247/journeys.py",
-   "line": 139
-  },
-  {
-   "s": "table:handoff247/journeys.py:139",
-   "p": "hasOperation",
-   "o": "op:render_dynamic",
-   "file": "handoff247/journeys.py",
-   "line": 141
-  },
-  {
-   "s": "table:handoff247/journeys.py:139",
-   "p": "hasOperation",
-   "o": "op:setting",
-   "file": "handoff247/journeys.py",
-   "line": 155
-  },
-  {
-   "s": "table:handoff247/journeys.py:139",
-   "p": "hasOperation",
-   "o": "op:sql",
-   "file": "handoff247/journeys.py",
-   "line": 147
-  },
-  {
-   "s": "table:handoff247/journeys.py:139",
-   "p": "hasOperation",
-   "o": "op:sql_dynamic",
-   "file": "handoff247/journeys.py",
-   "line": 150
-  },
-  {
-   "s": "table:handoff247/leaving.py:257",
-   "p": "hasOperation",
-   "o": "op:.python-version",
-   "file": "handoff247/leaving.py",
-   "line": 257
-  },
-  {
-   "s": "table:handoff247/leaving.py:257",
-   "p": "hasOperation",
-   "o": "op:.tool-versions",
-   "file": "handoff247/leaving.py",
-   "line": 259
-  },
-  {
-   "s": "table:handoff247/leaving.py:257",
-   "p": "hasOperation",
-   "o": "op:go.mod",
-   "file": "handoff247/leaving.py",
    "line": 264
   },
   {
-   "s": "table:handoff247/mcp.py:421",
+   "s": "table:handoff247/journeys.py:238",
+   "p": "hasOperation",
+   "o": "op:redirect",
+   "file": "handoff247/journeys.py",
+   "line": 242
+  },
+  {
+   "s": "table:handoff247/journeys.py:238",
+   "p": "hasOperation",
+   "o": "op:render",
+   "file": "handoff247/journeys.py",
+   "line": 238
+  },
+  {
+   "s": "table:handoff247/journeys.py:238",
+   "p": "hasOperation",
+   "o": "op:render_dynamic",
+   "file": "handoff247/journeys.py",
+   "line": 240
+  },
+  {
+   "s": "table:handoff247/journeys.py:238",
+   "p": "hasOperation",
+   "o": "op:setting",
+   "file": "handoff247/journeys.py",
+   "line": 254
+  },
+  {
+   "s": "table:handoff247/journeys.py:238",
+   "p": "hasOperation",
+   "o": "op:sql",
+   "file": "handoff247/journeys.py",
+   "line": 246
+  },
+  {
+   "s": "table:handoff247/journeys.py:238",
+   "p": "hasOperation",
+   "o": "op:sql_dynamic",
+   "file": "handoff247/journeys.py",
+   "line": 249
+  },
+  {
+   "s": "table:handoff247/leaving.py:268",
+   "p": "hasOperation",
+   "o": "op:.python-version",
+   "file": "handoff247/leaving.py",
+   "line": 268
+  },
+  {
+   "s": "table:handoff247/leaving.py:268",
+   "p": "hasOperation",
+   "o": "op:.tool-versions",
+   "file": "handoff247/leaving.py",
+   "line": 270
+  },
+  {
+   "s": "table:handoff247/leaving.py:268",
+   "p": "hasOperation",
+   "o": "op:go.mod",
+   "file": "handoff247/leaving.py",
+   "line": 275
+  },
+  {
+   "s": "table:handoff247/mcp.py:587",
    "p": "hasOperation",
    "o": "op:initialize",
    "file": "handoff247/mcp.py",
-   "line": 421
+   "line": 587
   },
   {
-   "s": "table:handoff247/mcp.py:421",
+   "s": "table:handoff247/mcp.py:587",
    "p": "hasOperation",
    "o": "op:ping",
    "file": "handoff247/mcp.py",
-   "line": 427
+   "line": 593
   },
   {
-   "s": "table:handoff247/mcp.py:421",
+   "s": "table:handoff247/mcp.py:587",
    "p": "hasOperation",
    "o": "op:resources/list",
    "file": "handoff247/mcp.py",
-   "line": 443
+   "line": 616
   },
   {
-   "s": "table:handoff247/mcp.py:421",
+   "s": "table:handoff247/mcp.py:587",
    "p": "hasOperation",
    "o": "op:resources/read",
    "file": "handoff247/mcp.py",
-   "line": 448
+   "line": 621
   },
   {
-   "s": "table:handoff247/mcp.py:421",
+   "s": "table:handoff247/mcp.py:587",
    "p": "hasOperation",
    "o": "op:tools/call",
    "file": "handoff247/mcp.py",
-   "line": 431
+   "line": 597
   },
   {
-   "s": "table:handoff247/mcp.py:421",
+   "s": "table:handoff247/mcp.py:587",
    "p": "hasOperation",
    "o": "op:tools/list",
    "file": "handoff247/mcp.py",
-   "line": 429
+   "line": 595
   }
  ],
- "generated": "2026-11-14"
+ "generated": "2026-12-04"
 }

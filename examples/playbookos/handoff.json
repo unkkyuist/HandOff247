@@ -1,6 +1,6 @@
 {
  "generator": "HandOff247",
- "version": "0.6.0",
+ "version": "1.0.0",
  "generated": "2026-11-14",
  "project": {
   "name": "PlayBookOS",
@@ -13891,6 +13891,7 @@
     ]
    }
   ],
+  "vendored_tables": [],
   "routes": [
    {
     "verb": "GET",
@@ -13902,7 +13903,8 @@
      "serve",
      "server"
     ],
-    "handler": ""
+    "handler": "",
+    "id": "GET /session"
    },
    {
     "verb": "POST",
@@ -13914,7 +13916,8 @@
      "serve",
      "server"
     ],
-    "handler": ""
+    "handler": "",
+    "id": "POST /auth/login"
    },
    {
     "verb": "POST",
@@ -13926,7 +13929,8 @@
      "serve",
      "server"
     ],
-    "handler": ""
+    "handler": "",
+    "id": "POST /api/{operation}"
    },
    {
     "verb": "POST",
@@ -13938,7 +13942,8 @@
      "serve",
      "server"
     ],
-    "handler": ""
+    "handler": "",
+    "id": "POST /media/{projectId}"
    },
    {
     "verb": "GET",
@@ -13950,7 +13955,8 @@
      "serve",
      "server"
     ],
-    "handler": ""
+    "handler": "",
+    "id": "GET /health"
    },
    {
     "verb": "MCP",
@@ -13962,7 +13968,8 @@
      "serve",
      "server"
     ],
-    "handler": ""
+    "handler": "",
+    "id": "MCP /mcp"
    }
   ],
   "static": [
@@ -17215,7 +17222,8 @@
      ],
      "assets": [],
      "calls": [],
-     "kind": "page without a known route"
+     "kind": "page without a known route",
+     "access_not_derived": []
     },
     {
      "id": "wwwroot/index.html",
@@ -17283,7 +17291,8 @@
        "func": "fetch"
       }
      ],
-     "kind": "page without a known route"
+     "kind": "page without a known route",
+     "access_not_derived": []
     }
    ],
    "terms": [
@@ -17462,7 +17471,7 @@
     },
     {
      "id": "wwwroot/index.html:4:2",
-     "text": "◫ &nbsp; 전체 프로젝트",
+     "text": "◫ 전체 프로젝트",
      "kind": "button",
      "screen": "wwwroot/index.html",
      "file": "wwwroot/index.html",
@@ -17475,7 +17484,7 @@
     },
     {
      "id": "wwwroot/index.html:4:3",
-     "text": "⌘ &nbsp; 도구 · 서버",
+     "text": "⌘ 도구 · 서버",
      "kind": "button",
      "screen": "wwwroot/index.html",
      "file": "wwwroot/index.html",
@@ -17488,7 +17497,7 @@
     },
     {
      "id": "wwwroot/index.html:4:4",
-     "text": "◇ &nbsp; 취향 · 개발 원칙",
+     "text": "◇ 취향 · 개발 원칙",
      "kind": "button",
      "screen": "wwwroot/index.html",
      "file": "wwwroot/index.html",
@@ -17501,7 +17510,7 @@
     },
     {
      "id": "wwwroot/index.html:4:5",
-     "text": "▣ &nbsp; 설치 · 폴더 선택",
+     "text": "▣ 설치 · 폴더 선택",
      "kind": "button",
      "screen": "wwwroot/index.html",
      "file": "wwwroot/index.html",
@@ -17514,7 +17523,7 @@
     },
     {
      "id": "wwwroot/index.html:4:6",
-     "text": "◎ &nbsp; AI 에이전트",
+     "text": "◎ AI 에이전트",
      "kind": "button",
      "screen": "wwwroot/index.html",
      "file": "wwwroot/index.html",
@@ -17527,7 +17536,7 @@
     },
     {
      "id": "wwwroot/index.html:4:7",
-     "text": "▧ &nbsp; 공용 레퍼런스",
+     "text": "▧ 공용 레퍼런스",
      "kind": "button",
      "screen": "wwwroot/index.html",
      "file": "wwwroot/index.html",
@@ -17781,6 +17790,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": false,
      "renders": [],
      "redirects": [],
@@ -17807,6 +17817,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": false,
      "renders": [],
      "redirects": [],
@@ -17833,6 +17844,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": false,
      "renders": [],
      "redirects": [],
@@ -17859,6 +17871,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": false,
      "renders": [],
      "redirects": [],
@@ -17885,6 +17898,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": false,
      "renders": [],
      "redirects": [],
@@ -17911,6 +17925,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": false,
      "renders": [],
      "redirects": [],

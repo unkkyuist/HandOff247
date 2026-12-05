@@ -18,8 +18,6 @@ source: "tests/test_handoff.py"
 **Notes from the previous owner**
 
 > Runs the full pipeline on a copy of the fixture outside Git, so both file-listing paths are covered.
->
-> <!-- added by HandOff247 for new items -->
 
 **defines** →
 

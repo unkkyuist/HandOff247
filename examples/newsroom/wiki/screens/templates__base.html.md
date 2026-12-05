@@ -15,7 +15,7 @@ source: "templates/base.html"
 
 **shows** →
 
-- [`static/logo.svg`](../assets/static__logo.svg.md) (<img>) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
+- [`static/logo.svg`](../assets/static__logo.svg.md) (&lt;img>) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
 - [`static/paper.png`](../assets/static__paper.png.md) (url() in a stylesheet) · [static/site.css:2](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/static/site.css#L2)
 
 **is defined in** ←

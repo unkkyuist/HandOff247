@@ -22,7 +22,7 @@ source: "templates/home.html"
 - [`generated:published.csv`](../assets/generated-published.csv.md) (link "Download the list") · [templates/home.html:13](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/home.html#L13)
 - [`static/logo.svg`](../assets/static__logo.svg.md) (through the layout templates/base.html) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
 - [`static/paper.png`](../assets/static__paper.png.md) (through the layout templates/base.html) · [static/site.css:2](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/static/site.css#L2)
-- [`upload:cover`](../assets/upload-cover.md) (<img>) · [templates/home.html:8](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/home.html#L8)
+- [`upload:cover`](../assets/upload-cover.md) (&lt;img>) · [templates/home.html:8](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/home.html#L8)
 
 **is defined in** ←
 

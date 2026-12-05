@@ -1,6 +1,6 @@
 ---
 generator: HandOff247
-id: "op:json"
+id: "op:handoff247/analyzers/__init__.py:7:json"
 type: Operation
 source: "handoff247/analyzers/__init__.py"
 ---

@@ -77,7 +77,8 @@ RELATIONS = [
     ("starts", "starts", "is started by", "The file starts the command-line tool."),
     ("authored", "has commits in", "has commits by", "Author in the Git history of the project."),
     # the application as its users meet it; a route is a feature
-    ("openTo", "is open to", "may use", "Role check on the route, or none found (anyone)."),
+    ("openTo", "is open to", "may use", "Role check on the route, or none found (anyone); marked inferred when the "
+     "handler stops on a condition whose user type was not derived."),
     ("sees", "sees", "is seen by", "A route this user type may use shows the screen."),
     ("shows", "shows", "is shown by", "The route renders the screen."),
     ("builtOn", "is built on", "is part of", "The template extends or includes the other one."),
@@ -150,14 +151,41 @@ class _Builder:
         self.relations[(s, p, o)] = r
 
 
+def _open_to(f: dict, owner: str) -> tuple[str, int, str, str]:
+    """Where the openTo relation of feature ``f`` to ``owner`` was read, its label and its qualifier.
+    A feature with no derived user type but a condition that stops with abort(401/403) is not
+    called unchecked: the relation to anyone is kept, marked inferred, and points at the condition."""
+    checks = f.get("inline_checks") or []
+    if owner == "anyone" and checks:
+        c = checks[0]
+        where = f"{c.get('file', '')}:{c.get('line', 0)}"
+        return (c.get("file", ""), c.get("line", 0), "",
+                f"a condition in the handler stops with abort(401/403) at {where} ({c.get('text', '')}); "
+                "the user type it admits was not derived")
+    ev = f["access_evidence"][0] if f["access_evidence"] else {"file": f["file"], "line": f["line"], "text": ""}
+    return ev["file"], ev["line"], ev.get("text", "") or "no role check found", ""
+
+
 def _journeys(b: _Builder, project: Project, notes, fid) -> None:
     """User types, screens, terms, data, states, assets and shared functions, with the
     relations between them and to the routes and files that already exist."""
     from .explore import Explorer
+    from .journeys import ANYONE
     ex = Explorer(project, notes)
     j = ex.j
     if not j["user_types"] and not j["screens"]:
         return
+    # routes listed under anyone: those that stop on a condition no user type was derived from, and the rest
+    checked = [f for f in j["features"] if ex.inline_checks(f["id"])]
+    unchecked = [f for f in j["features"] if ex._listed_for(f["id"]) == [ANYONE] and not ex.inline_checks(f["id"])]
+    stops = "with abort(401/403) on a condition in the handler, and the user type that condition admits was not derived"
+    if not checked:
+        told_anyone = "no role check was found on the routes it uses"
+    elif unchecked:
+        told_anyone = (f"no role check was found on the routes it uses; {len(checked)} of them "
+                       f"stop{'s' if len(checked) == 1 else ''} {stops}")
+    else:
+        told_anyone = f"no user type was derived for the routes listed here: each stops {stops}"
 
     def rid(feature: str) -> str:
         return "route:" + feature
@@ -166,7 +194,7 @@ def _journeys(b: _Builder, project: Project, notes, fid) -> None:
         return f"state:{table}.{column}={value}"
 
     for u in j["user_types"]:
-        told = "no role check was found on the routes it uses" if u["kind"] == "anyone" else \
+        told = told_anyone if u["kind"] == "anyone" else \
             (f"told apart in {len(u['evidence'])} place(s)" if u["evidence"] else "")
         ev = u["evidence"][0] if u["evidence"] else {}
         b.ent("user:" + u["name"], "UserType", u["name"], first_line(notes.get(f"User: {u['name']}")) or told,
@@ -181,21 +209,33 @@ def _journeys(b: _Builder, project: Project, notes, fid) -> None:
             b.rel("screen:" + s["id"], "builtOn", "screen:" + inc["screen"], s["file"], inc["line"], "includes")
         for c in s["calls"]:
             b.rel("screen:" + s["id"], "leadsTo", rid(c["feature"]), c["file"], c["line"], "script call")
+    behind: dict[tuple[str, str], tuple] = {}               # (user type, screen) reached through a route that stops on a condition
     for f in j["features"]:
-        for owner in ex.who(f["id"]):
-            ev = f["access_evidence"][0] if f["access_evidence"] else {"file": f["file"], "line": f["line"], "text": ""}
-            b.rel(rid(f["id"]), "openTo", "user:" + owner, ev["file"], ev["line"], ev.get("text", "") or "no role check found")
+        owners = ex._listed_for(f["id"])                    # user type names; ex.who() is wording, never an id
+        for owner in owners:
+            b.rel(rid(f["id"]), "openTo", "user:" + owner, *_open_to(f, owner))
         for rn in f["renders"]:
             if rn.get("screen"):
                 b.rel(rid(f["id"]), "shows", "screen:" + rn["screen"], rn["file"], rn["line"])
-                for owner in ex.who(f["id"]):
-                    b.rel("user:" + owner, "sees", "screen:" + rn["screen"], rn["file"], rn["line"], f["id"])
+                for owner in owners:
+                    qualifier = _open_to(f, owner)[3]
+                    if qualifier:
+                        behind.setdefault((owner, rn["screen"]), (rn["file"], rn["line"], f["id"], qualifier))
+                    else:
+                        b.rel("user:" + owner, "sees", "screen:" + rn["screen"], rn["file"], rn["line"], f["id"])
         for rd in f["redirects"]:
             for target in rd.get("to", []):
                 b.rel(rid(f["id"]), "redirectsTo", rid(target), rd["file"], rd["line"], " and ".join(rd.get("when", [])))
+    for (owner, sid), at in list(behind.items()):
+        if ("user:" + owner, "sees", "screen:" + sid) in b.relations:
+            del behind[(owner, sid)]                        # a route without such a condition shows it too
+        else:
+            b.rel("user:" + owner, "sees", "screen:" + sid, *at)
+    routeless = {s["id"] for s in j["screens"] if s["kind"] == "page without a known route"}
     for u in j["user_types"]:                               # pages no route renders
         for sid in u["screens"]:
-            b.rel("user:" + u["name"], "sees", "screen:" + sid, sid, 1, "no route found; served as a file")
+            if sid in routeless:
+                b.rel("user:" + u["name"], "sees", "screen:" + sid, sid, 1, "no route found; served as a file")
     for fn in j["functions"]:
         b.ent("func:" + fn["id"], "Function", fn["name"], f"run by {len(fn['features'])} feature(s)", fn["file"], fn["line"])
         b.rel(fid(fn["file"]), "defines", "func:" + fn["id"], fn["file"], fn["line"])
@@ -246,10 +286,20 @@ def _journeys(b: _Builder, project: Project, notes, fid) -> None:
     for a in j["assets"]:
         first = next((x for key in ("registered_by", "written_by", "used_in") for x in a[key]), {})
         gone = sorted({u for sid in a["screens"] for u in ex.who_sees(sid)})
+        unknown = list(a["unknown"])
+        # a["screens"] already holds every screen built on a layout that shows the asset, so anyone
+        # can only come from one of them: leave it out when each such screen is behind a condition
+        hidden = [sid for sid in a["screens"] if (ANYONE, sid) in behind]
+        in_sight = [sid for sid in a["screens"] if (ANYONE, sid) not in behind
+                    and (ex.screens[sid]["open"] or sid in routeless)]
+        if ANYONE in gone and hidden and not in_sight:
+            gone.remove(ANYONE)
+            unknown += [f"appears on {sid}, which is shown only by {behind[(ANYONE, sid)][2]}: {behind[(ANYONE, sid)][3]}"
+                        for sid in hidden]
         b.ent("asset:" + a["id"], "Asset", a["id"], a["kind"] + (f"; appears on {len(a['screens'])} screen(s)" if a["screens"]
                                                                   else "; no use found"),
               a.get("file", "") or first.get("file", ""), first.get("line", 0) if not a.get("file") else 0,
-              kind=a["kind"], seen_by=gone, not_verified=a["unknown"])
+              kind=a["kind"], seen_by=gone, not_verified=unknown)
         for sid in a["screens"]:
             use = next((u for u in a["used_in"] if u["file"] == sid), None) or (a["used_in"][0] if a["used_in"] else None)
             if use:
@@ -362,7 +412,8 @@ def build(project: Project, notes) -> dict:
 
     # ---------------------------------------------------------------- interfaces
     for r in L.get("routes", []):
-        name = f"{r['verb']} {r['path']}"
+        # the feature id journeys gave the route: qualified when two routes declare the same verb and path
+        name = r.get("id") or f"{r['verb']} {r['path']}"
         rid = b.ent("route:" + name, "Route", name, f"handler `{r['handler']}`" if r.get("handler") else "", r["file"], r["line"])
         b.rel(fid(r["file"]), "defines", rid, r["file"], r["line"])
         if r.get("forwards_to"):

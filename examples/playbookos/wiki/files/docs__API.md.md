@@ -42,6 +42,6 @@ source: "docs/API.md"
 
 - `PlayBook API / data contract` — h1, [line 1](https://github.com/unkkyuist/PlayBookOS/blob/7153e47ec28a0b1933c24404db08a43a468b6c14/docs/API.md#L1)
 - `WriteEntry` — h2, [line 72](https://github.com/unkkyuist/PlayBookOS/blob/7153e47ec28a0b1933c24404db08a43a468b6c14/docs/API.md#L72)
-- `ToolDefinition ('PLAYBOOK_HOME/tools.json')` — h2, [line 120](https://github.com/unkkyuist/PlayBookOS/blob/7153e47ec28a0b1933c24404db08a43a468b6c14/docs/API.md#L120)
+- `` ToolDefinition (`PLAYBOOK_HOME/tools.json`) `` — h2, [line 120](https://github.com/unkkyuist/PlayBookOS/blob/7153e47ec28a0b1933c24404db08a43a468b6c14/docs/API.md#L120)
 - `Errors` — h2, [line 145](https://github.com/unkkyuist/PlayBookOS/blob/7153e47ec28a0b1933c24404db08a43a468b6c14/docs/API.md#L145)
 - `Work-instruction improvement API` — h2, [line 149](https://github.com/unkkyuist/PlayBookOS/blob/7153e47ec28a0b1933c24404db08a43a468b6c14/docs/API.md#L149)

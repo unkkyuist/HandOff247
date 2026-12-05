@@ -6,7 +6,7 @@ generator: HandOff247
 
 A switch or mapping that turns an operation name into the code that handles it.
 
-4 found. [Back to the index](index.md)
+5 found. [Back to the index](index.md)
 
 ## `handoff247/analyzers/__init__.py:7`
 
@@ -22,8 +22,8 @@ A switch or mapping that turns an operation name into the code that handles it.
 - [`css`](operations/css.md) · [handoff247/analyzers/__init__.py:13](../../../handoff247/analyzers/__init__.py#L13)
 - [`dockerfile`](operations/dockerfile.md) · [handoff247/analyzers/__init__.py:23](../../../handoff247/analyzers/__init__.py#L23)
 - [`html`](operations/html.md) · [handoff247/analyzers/__init__.py:12](../../../handoff247/analyzers/__init__.py#L12)
-- [`javascript`](operations/javascript.md) · [handoff247/analyzers/__init__.py:10](../../../handoff247/analyzers/__init__.py#L10)
 - [`json`](operations/json.md) · [handoff247/analyzers/__init__.py:19](../../../handoff247/analyzers/__init__.py#L19)
+- [`javascript`](operations/javascript.md) · [handoff247/analyzers/__init__.py:10](../../../handoff247/analyzers/__init__.py#L10)
 - [`markdown`](operations/markdown.md) · [handoff247/analyzers/__init__.py:17](../../../handoff247/analyzers/__init__.py#L17)
 - [`msbuild`](operations/msbuild.md) · [handoff247/analyzers/__init__.py:22](../../../handoff247/analyzers/__init__.py#L22)
 - [`powershell`](operations/powershell.md) · [handoff247/analyzers/__init__.py:14](../../../handoff247/analyzers/__init__.py#L14)
@@ -39,66 +39,83 @@ A switch or mapping that turns an operation name into the code that handles it.
 
 - [`handoff247/analyzers/__init__.py`](files/handoff247__analyzers____init__.py.md) · [handoff247/analyzers/__init__.py:7](../../../handoff247/analyzers/__init__.py#L7)
 
-## `handoff247/journeys.py:139`
+## `handoff247/build.py:22`
+
+> 3 operation(s), picked by `dict`
+
+- **Class:** Dispatch table — A switch or mapping that turns an operation name into the code that handles it.
+- **Source:** [handoff247/build.py:22](../../../handoff247/build.py#L22)
+
+**has operation** →
+
+- [`html`](operations/html-2.md) · [handoff247/build.py:22](../../../handoff247/build.py#L22)
+- [`json`](operations/json-2.md) · [handoff247/build.py:23](../../../handoff247/build.py#L23)
+- [`md`](operations/md.md) · [handoff247/build.py:22](../../../handoff247/build.py#L22)
+
+**is defined in** ←
+
+- [`handoff247/build.py`](files/handoff247__build.py.md) · [handoff247/build.py:22](../../../handoff247/build.py#L22)
+
+## `handoff247/journeys.py:238`
 
 > 13 operation(s), picked by `k`
 
 - **Class:** Dispatch table — A switch or mapping that turns an operation name into the code that handles it.
-- **Source:** [handoff247/journeys.py:139](../../../handoff247/journeys.py#L139)
+- **Source:** [handoff247/journeys.py:238](../../../handoff247/journeys.py#L238)
 
 **has operation** →
 
-- [`background`](operations/background.md) · [handoff247/journeys.py:161](../../../handoff247/journeys.py#L161)
-- [`branch`](operations/branch.md) · [handoff247/journeys.py:163](../../../handoff247/journeys.py#L163)
-- [`call`](operations/call.md) · [handoff247/journeys.py:167](../../../handoff247/journeys.py#L167)
-- [`external`](operations/external.md) · [handoff247/journeys.py:159](../../../handoff247/journeys.py#L159)
-- [`field`](operations/field.md) · [handoff247/journeys.py:145](../../../handoff247/journeys.py#L145)
-- [`file`](operations/file.md) · [handoff247/journeys.py:152](../../../handoff247/journeys.py#L152)
-- [`message`](operations/message.md) · [handoff247/journeys.py:165](../../../handoff247/journeys.py#L165)
-- [`redirect`](operations/redirect.md) · [handoff247/journeys.py:143](../../../handoff247/journeys.py#L143)
-- [`render`](operations/render.md) · [handoff247/journeys.py:139](../../../handoff247/journeys.py#L139)
-- [`render_dynamic`](operations/render_dynamic.md) · [handoff247/journeys.py:141](../../../handoff247/journeys.py#L141)
-- [`setting`](operations/setting.md) · [handoff247/journeys.py:155](../../../handoff247/journeys.py#L155)
-- [`sql`](operations/sql.md) · [handoff247/journeys.py:147](../../../handoff247/journeys.py#L147)
-- [`sql_dynamic`](operations/sql_dynamic.md) · [handoff247/journeys.py:150](../../../handoff247/journeys.py#L150)
+- [`background`](operations/background.md) · [handoff247/journeys.py:260](../../../handoff247/journeys.py#L260)
+- [`branch`](operations/branch.md) · [handoff247/journeys.py:262](../../../handoff247/journeys.py#L262)
+- [`call`](operations/call.md) · [handoff247/journeys.py:266](../../../handoff247/journeys.py#L266)
+- [`external`](operations/external.md) · [handoff247/journeys.py:258](../../../handoff247/journeys.py#L258)
+- [`field`](operations/field.md) · [handoff247/journeys.py:244](../../../handoff247/journeys.py#L244)
+- [`file`](operations/file.md) · [handoff247/journeys.py:251](../../../handoff247/journeys.py#L251)
+- [`message`](operations/message.md) · [handoff247/journeys.py:264](../../../handoff247/journeys.py#L264)
+- [`redirect`](operations/redirect.md) · [handoff247/journeys.py:242](../../../handoff247/journeys.py#L242)
+- [`render`](operations/render.md) · [handoff247/journeys.py:238](../../../handoff247/journeys.py#L238)
+- [`render_dynamic`](operations/render_dynamic.md) · [handoff247/journeys.py:240](../../../handoff247/journeys.py#L240)
+- [`setting`](operations/setting.md) · [handoff247/journeys.py:254](../../../handoff247/journeys.py#L254)
+- [`sql`](operations/sql.md) · [handoff247/journeys.py:246](../../../handoff247/journeys.py#L246)
+- [`sql_dynamic`](operations/sql_dynamic.md) · [handoff247/journeys.py:249](../../../handoff247/journeys.py#L249)
 
 **is defined in** ←
 
-- [`handoff247/journeys.py`](files/handoff247__journeys.py.md) · [handoff247/journeys.py:139](../../../handoff247/journeys.py#L139)
+- [`handoff247/journeys.py`](files/handoff247__journeys.py.md) · [handoff247/journeys.py:238](../../../handoff247/journeys.py#L238)
 
-## `handoff247/leaving.py:257`
+## `handoff247/leaving.py:268`
 
 > 3 operation(s), picked by `name`
 
 - **Class:** Dispatch table — A switch or mapping that turns an operation name into the code that handles it.
-- **Source:** [handoff247/leaving.py:257](../../../handoff247/leaving.py#L257)
+- **Source:** [handoff247/leaving.py:268](../../../handoff247/leaving.py#L268)
 
 **has operation** →
 
-- [`.python-version`](operations/python-version.md) · [handoff247/leaving.py:257](../../../handoff247/leaving.py#L257)
-- [`.tool-versions`](operations/tool-versions.md) · [handoff247/leaving.py:259](../../../handoff247/leaving.py#L259)
-- [`go.mod`](operations/go.mod.md) · [handoff247/leaving.py:264](../../../handoff247/leaving.py#L264)
+- [`.python-version`](operations/python-version.md) · [handoff247/leaving.py:268](../../../handoff247/leaving.py#L268)
+- [`.tool-versions`](operations/tool-versions.md) · [handoff247/leaving.py:270](../../../handoff247/leaving.py#L270)
+- [`go.mod`](operations/go.mod.md) · [handoff247/leaving.py:275](../../../handoff247/leaving.py#L275)
 
 **is defined in** ←
 
-- [`handoff247/leaving.py`](files/handoff247__leaving.py.md) · [handoff247/leaving.py:257](../../../handoff247/leaving.py#L257)
+- [`handoff247/leaving.py`](files/handoff247__leaving.py.md) · [handoff247/leaving.py:268](../../../handoff247/leaving.py#L268)
 
-## `handoff247/mcp.py:421`
+## `handoff247/mcp.py:587`
 
 > 6 operation(s), picked by `method`
 
 - **Class:** Dispatch table — A switch or mapping that turns an operation name into the code that handles it.
-- **Source:** [handoff247/mcp.py:421](../../../handoff247/mcp.py#L421)
+- **Source:** [handoff247/mcp.py:587](../../../handoff247/mcp.py#L587)
 
 **has operation** →
 
-- [`initialize`](operations/initialize.md) · [handoff247/mcp.py:421](../../../handoff247/mcp.py#L421)
-- [`ping`](operations/ping.md) · [handoff247/mcp.py:427](../../../handoff247/mcp.py#L427)
-- [`resources/list`](operations/resources__list.md) · [handoff247/mcp.py:443](../../../handoff247/mcp.py#L443)
-- [`resources/read`](operations/resources__read.md) · [handoff247/mcp.py:448](../../../handoff247/mcp.py#L448)
-- [`tools/call`](operations/tools__call.md) · [handoff247/mcp.py:431](../../../handoff247/mcp.py#L431)
-- [`tools/list`](operations/tools__list.md) · [handoff247/mcp.py:429](../../../handoff247/mcp.py#L429)
+- [`initialize`](operations/initialize.md) · [handoff247/mcp.py:587](../../../handoff247/mcp.py#L587)
+- [`ping`](operations/ping.md) · [handoff247/mcp.py:593](../../../handoff247/mcp.py#L593)
+- [`resources/list`](operations/resources__list.md) · [handoff247/mcp.py:616](../../../handoff247/mcp.py#L616)
+- [`resources/read`](operations/resources__read.md) · [handoff247/mcp.py:621](../../../handoff247/mcp.py#L621)
+- [`tools/call`](operations/tools__call.md) · [handoff247/mcp.py:597](../../../handoff247/mcp.py#L597)
+- [`tools/list`](operations/tools__list.md) · [handoff247/mcp.py:595](../../../handoff247/mcp.py#L595)
 
 **is defined in** ←
 
-- [`handoff247/mcp.py`](files/handoff247__mcp.py.md) · [handoff247/mcp.py:421](../../../handoff247/mcp.py#L421)
+- [`handoff247/mcp.py`](files/handoff247__mcp.py.md) · [handoff247/mcp.py:587](../../../handoff247/mcp.py#L587)

@@ -251,4 +251,47 @@ def load(root: Path, paths: list[str]) -> list[FileInfo]:
                 info.text = text
                 info.lines = text.count("\n") + (0 if text.endswith("\n") or not text else 1)
         files.append(info)
+    _tag_banner_vendored(files)
     return files
+
+
+# A bundled third-party library that sits outside vendor/ (static/, lib/, dist/ ...). The tag is an
+# inference, so every one of three conditions must hold, and the tag says how it was reached.
+BANNER_TAG = "inferred from licence banner"
+BANNER_EXT = (".js", ".mjs", ".css")
+BANNER_MARKS = ("@license", "@preserve", "spdx-license-identifier")
+BANNER_LINES = 5
+BANNER_HEAD_CHARS = 2000
+BANNER_LARGE_BYTES = 100_000
+LIBRARY_DIRS = {"lib", "libs", "dist", "static", "assets", "public", "wwwroot", "vendors",
+                "thirdparty", "3rdparty", "bower_components"}
+
+
+def has_licence_banner(text: str) -> bool:
+    """True when the first lines hold @license, @preserve, an SPDX identifier or open with /*!."""
+    head = "\n".join(text[:BANNER_HEAD_CHARS].split("\n")[:BANNER_LINES]).lower()
+    return head.lstrip().startswith("/*!") or any(m in head for m in BANNER_MARKS)
+
+
+def _tag_banner_vendored(files: list[FileInfo]) -> None:
+    banner = {}
+    by_lang: dict[str, list[FileInfo]] = {}
+    for f in files:
+        if f.lang in ("javascript", "css") and f.text and "vendored" not in f.tags:
+            banner[f.path] = has_licence_banner(f.text)
+            by_lang.setdefault(f.lang, []).append(f)
+    tagged = []
+    for group in by_lang.values():
+        carriers = sum(1 for f in group if banner[f.path])
+        for f in group:
+            if not banner[f.path] or not f.path.lower().endswith(BANNER_EXT):
+                continue
+            # the project's own convention: the other files of this language, never the file itself
+            others = len(group) - 1
+            if others < 1 or (carriers - 1) * 2 >= others:
+                continue
+            in_library_dir = any(part in LIBRARY_DIRS for part in f.path.lower().split("/")[:-1])
+            if in_library_dir or f.size >= BANNER_LARGE_BYTES:
+                tagged.append(f)
+    for f in tagged:
+        f.tags += ["vendored", BANNER_TAG]

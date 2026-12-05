@@ -12,7 +12,7 @@ source: "handoff247/analyzers/python.py"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
 - **Kind of file:** code
-- **Lines:** 282
+- **Lines:** 513
 - **Source:** [handoff247/analyzers/python.py](../../../../handoff247/analyzers/python.py)
 
 **Notes from the previous owner**
@@ -42,4 +42,4 @@ Python analyzer built on the standard ``ast`` module (no code is executed). *(mo
 
 ## Defined here
 
-- `analyze` — function, [line 69](../../../../handoff247/analyzers/python.py#L69)
+- `analyze` — function, [line 255](../../../../handoff247/analyzers/python.py#L255)

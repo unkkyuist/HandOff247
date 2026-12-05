@@ -81,15 +81,21 @@ def assign_pages(onto: dict) -> None:
 
 
 def _code(name: str) -> str:
-    return "`" + str(name).replace("`", "'") + "`"
+    return render_users.code(name)                      # keeps a backtick in the text; never rewrites it
 
 
 def _value(v) -> str:
+    """An attribute outside a code span: text read from the project is shown as the characters it is."""
     if v is True:
         return "yes"
     if isinstance(v, list):
-        return ", ".join(str(x) for x in v)
-    return str(v)
+        return ", ".join(_plain(x) for x in v)
+    return _plain(v)
+
+
+_plain = render_users.plain                             # project text outside a code span: & and < escaped
+_neutral = render_users.neutral                         # the same for unescaped text that may hold code spans:
+#                                                         a summary, a relation label; never a line already escaped
 
 
 class Wiki:
@@ -122,7 +128,7 @@ class Wiki:
 
     def ref(self, page: str, eid: str) -> str:
         e = self.ents[eid]
-        name = e["name"] if e["type"] in ("Project", "Person") else _code(e["name"])
+        name = _plain(e["name"]) if e["type"] in ("Project", "Person") else _code(e["name"])
         if e.get("page") in (None, page):
             return name
         return f"[{name}]({self.href(page, e['page'])})"
@@ -158,11 +164,11 @@ class Wiki:
                 for r in items[:MAX_LIST]:
                     bits = [self.ref(page, r[end])]
                     if r.get("label"):
-                        bits.append(f"({r['label']})")
+                        bits.append(f"({_neutral(r['label'])})")
                     if r.get("file"):
                         bits.append("· " + self.src(page, r["file"], r.get("line", 0)))
                     if r.get("inferred"):
-                        bits.append(f"· *inferred: {r['inferred']}*")
+                        bits.append(f"· *inferred: {_neutral(r['inferred'])}*")
                     s.append("- " + " ".join(bits))
                 if len(items) > MAX_LIST:
                     s.append(f"- … and {len(items) - MAX_LIST} more (all of them are in `ontology.json`)")
@@ -173,11 +179,11 @@ class Wiki:
         """Summary, attributes, the owner's note and the relations of one entity."""
         s = []
         if e.get("summary"):
-            s += [f"> {e['summary']}", ""]
+            s += [f"> {_neutral(e['summary'])}", ""]
         ms = e.get("model_summary")
         if ms:
-            s += [f"**{t('model_written', engine=ms.get('engine', ''), date=ms.get('date', ''))}.** "
-                  "Check it against the source before relying on it.", "", f"> {ms['summary']}", ""]
+            s += [f"**{t('model_written', engine=_plain(ms.get('engine', '')), date=ms.get('date', ''))}.** "
+                  "Check it against the source before relying on it.", "", f"> {_neutral(ms['summary'])}", ""]
         facts =[f"- **Class:** {self.classes[e['type']]['label']} — {self.classes[e['type']]['description']}"]
         for k, v in e.get("attrs", {}).items():
             if k == "language":
@@ -216,14 +222,14 @@ class Wiki:
         if e["type"] == "File":
             f = self.files.get(e["name"])
             if f and f.summary and f.summary != e.get("summary"):
-                s += ["## Comment in the file", "", f"{f.summary}" + (f" *({f.summary_source})*" if f.summary_source else ""), ""]
+                s += ["## Comment in the file", "", f"{_neutral(f.summary)}" + (f" *({f.summary_source})*" if f.summary_source else ""), ""]
             syms = [x for x in (f.symbols if f else []) if x.public]
             if syms:
                 s += ["## Defined here", ""]
                 for x in syms[:120]:
                     name = (x.parent + "." if x.parent and x.kind == "method" else "") + x.name
                     s.append(f"- {_code(name)} — {x.kind}, {self.src(page, f.path, x.line, f'line {x.line}')}"
-                             + (f" — {x.doc}" if x.doc else ""))
+                             + (f" — {_neutral(x.doc)}" if x.doc else ""))
                 if len(syms) > 120:
                     s.append(f"- … and {len(syms) - 120} more")
                 s.append("")
@@ -243,7 +249,7 @@ class Wiki:
                 where = " ".join(self.ref(page, r["s"]) for r in self.inn[e["id"]] if r["p"] == "displays")
                 row = [text, attrs.get("kind", ""), f"{where} {self.src(page, e.get('file', ''), e.get('line', 0))}".strip(),
                        _code(attrs["shown_when"]) if attrs.get("shown_when") else "", leads]
-                s.append("| " + " | ".join(str(x).replace("|", "\\|") for x in row) + " |")
+                s.append("| " + " | ".join(render_users.cell(x) for x in row) + " |")
             return "\n".join(s).rstrip("\n") + "\n"
         for e in self.by_class[cls]:
             s += [f"## {_code(e['name'])}", ""]
@@ -252,12 +258,12 @@ class Wiki:
 
     def overview(self) -> str:
         e, page = self.project, "wiki/overview.md"
-        s = self.front(e["name"], e)
+        s = self.front(_plain(e["name"]), e)
         note = self.n.get("Project")
         if note:
             s += ["**What the previous owner says it is**", "", *["> " + l if l.strip() else ">" for l in note.split("\n")], ""]
         elif e.get("summary"):
-            s += [f"> {e['summary']} *(from the README)*", ""]
+            s += [f"> {_neutral(e['summary'])} *(from the README)*", ""]
         else:
             s += ["*Nobody has written what this project is yet.*", ""]
         g = self.p.git
@@ -280,7 +286,7 @@ class Wiki:
         if modes or launchers:
             s += ["## How it starts", ""]
             for m in modes:
-                s.append(f"- run mode {self.ref(page, m['id'])}" + (f" — {m['summary']}" if m.get("summary") else ""))
+                s.append(f"- run mode {self.ref(page, m['id'])}" + (f" — {_neutral(m['summary'])}" if m.get("summary") else ""))
             for path in launchers[:12]:
                 if "file:" + path in self.ents:
                     s.append(f"- launch script {self.ref(page, 'file:' + path)}")
@@ -299,12 +305,12 @@ class Wiki:
 
     def index(self) -> str:
         page = "wiki/index.md"
-        s = self.front(f"Wiki: {self.p.name}")
+        s = self.front(f"Wiki: {_plain(self.p.name)}")
         s += [f"<sub>Generated by HandOff247 {__version__} on {self.date}. Rewritten on every run; see [AGENTS.md](AGENTS.md).</sub>", "",
               f"{len(self.o['entities'])} things and {len(self.o['relations'])} relations between them, one small page each. "
               "Read the page you need and follow its links; do not load everything.", "",
               "## Start here", "",
-              f"- [Overview](overview.md) — {self.project.get('summary') or 'the project and what was found in it'}",
+              f"- [Overview](overview.md) — {_neutral(self.project.get('summary') or 'the project and what was found in it')}",
               "- [Notes from the previous owner](notes.md) — what could not be read from the code",
               "- [Who uses it](../USERS.md) — user types, their screens, hand-overs, the words on the screens, assets",
               "- [AGENTS.md](AGENTS.md) — how to read this wiki and where to write what you learn",
@@ -349,16 +355,16 @@ class Wiki:
     @staticmethod
     def line_summary(e: dict) -> str:
         if e.get("summary"):
-            return f" — {e['summary']}"
+            return f" — {_neutral(e['summary'])}"
         ms = e.get("model_summary")
         if ms:
             text = ms["summary"] if len(ms["summary"]) <= 220 else ms["summary"][:219].rstrip() + "…"
-            return f" — *(model)* {text}"
+            return f" — *(model)* {_neutral(text)}"
         return ""
 
     def agents(self) -> str:
         s = self.front("How to use this wiki")
-        s += [f"This wiki describes **{self.p.name}** for an AI assistant that has to answer questions about the project or "
+        s += [f"This wiki describes **{_plain(self.p.name)}** for an AI assistant that has to answer questions about the project or "
               "change it. HandOff247 generated it by static analysis; it did not run the code and no language model wrote these pages.", "",
               "## Reading", "",
               "1. Start at [index.md](index.md). Open [overview.md](overview.md), then only the pages the question needs.",
@@ -411,9 +417,9 @@ class Wiki:
 
     def llms_txt(self) -> str:
         e = self.project
-        s = [f"# {self.p.name}", ""]
+        s = [f"# {_plain(self.p.name)}", ""]
         if e.get("summary"):
-            s += [f"> {e['summary']}", ""]
+            s += [f"> {_neutral(e['summary'])}", ""]
         s += [f"Handoff pack generated by HandOff247 {__version__} on {self.date} by static analysis. "
               f"{len(self.o['entities'])} entities and {len(self.o['relations'])} relations; every relation has the file and line it was observed at.", "",
               "## Start here", "",
@@ -445,7 +451,7 @@ class Wiki:
         for cls in OWN_PAGE:
             for e in self.by_class[cls]:
                 pages[e["page"]] = self.entity_page(e)
-        full = [f"# {self.p.name}: the whole wiki in one file", "",
+        full = [f"# {_plain(self.p.name)}: the whole wiki in one file", "",
                 f"Generated by HandOff247 {__version__} on {self.date}. Each section below is one page of `wiki/`.", ""]
         for path, text in pages.items():
             body = text.split("\n---\n", 1)[1] if text.startswith("---\n") else text

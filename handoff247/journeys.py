@@ -18,6 +18,7 @@ the handoff pack may see: every flow links to the flows of the other user types.
 """
 from __future__ import annotations
 
+import ast
 import posixpath
 import re
 
@@ -88,6 +89,100 @@ def match_path(path: str, method: str, features: list[dict]) -> list[str]:
     return [fid for s, fid in hits if s == best]
 
 
+def _case_only_match(name: str, tpaths: set[str]) -> str:
+    """The one template whose path matches ``name`` except for letter case, or ''."""
+    n = name.lstrip("/").lower()
+    hits = sorted(p for p in tpaths if p.lower() == n or p.lower().endswith("/" + n))
+    return hits[0] if len(hits) == 1 else ""
+
+
+def _not_found(subject: str, name: str, tpaths: set[str]) -> str:
+    """Gap text for a template name that did not resolve. A file that differs only in
+    letter case is named, but never linked: whether it is served depends on the file system."""
+    near = _case_only_match(name, tpaths)
+    if near:
+        return (f"{subject} {name!r}; no template has exactly that name, but {near} differs only in letter case "
+                "(the name can resolve only on a case-insensitive file system)")
+    return f"{subject} {name!r}, which was not found among the templates"
+
+
+def _prefix_gap(fid: str, data: dict) -> str:
+    """What to disclose about a route declared on a Blueprint / APIRouter whose URL prefix was not applied.
+
+    The analyser keeps the path as declared when the registration that decides the prefix is not certain
+    from the file, and says so in the route data (``prefix_state``). Empty when the route is on the
+    application itself or its prefix was applied."""
+    name = data.get("blueprint", "")
+    state = data.get("prefix_state", "")
+    if not name or state not in ("unregistered", "uncertain"):
+        return ""
+    declared = data.get("declared_prefix", "")
+    kind, keyword = ("router", "prefix") if data.get("router") else ("blueprint", "url_prefix")
+    reason = ("the prefix it is registered under is not certain from this file" if state == "uncertain"
+              else "where it is registered was not found in this file")
+    text = f"{fid}: declared on {kind} {name}; {reason}, so the path is shown as declared and the real URL may start with a prefix"
+    if declared:
+        text += f" (the constructor gives {keyword} {declared!r})"
+    return text
+
+
+def _imported_owner_gap(fids: list[str], owner: str, file: str) -> str:
+    """One statement for all routes of a file that are declared on a name the file imports."""
+    subject = fids[0] if len(fids) == 1 else f"{fids[0]} and {len(fids) - 1} other route(s) in {file}"
+    return (f"{subject}: declared on {owner}, which is imported into this file; whether it is a blueprint or router "
+            "registered under a URL prefix was not followed, so the path is shown as declared and the real URL may start with a prefix")
+
+
+def _feature_ids(routes: list[dict], route_data: dict[tuple, dict]) -> list[tuple[str, dict]]:
+    """(feature id, route) for every route that becomes a feature.
+
+    The id is ``VERB path``. Routes that would share an id but are declared in different files, or on
+    different blueprints / routers of one file, are different routes whose prefixes were not applied
+    (or separate applications): each is kept, and the id of every one of them is qualified with where
+    it is declared, ``VERB path (file)`` or ``VERB path (file, blueprint)``. The path itself stays as
+    declared. A second route with the same id from the same declaring unit is not a feature, as before.
+
+    Every route dict gets the id of its feature under ``"id"`` (a second route of a unit gets the id
+    of the first), so that whatever lists ``project.links["routes"]`` can name the same thing."""
+    def unit_of(r: dict) -> tuple:
+        data = route_data.get((r["file"], r["line"], r["verb"], r["path"]), {})
+        return (r["file"], data.get("blueprint") or data.get("imported_owner") or "")
+
+    groups: dict[str, dict[tuple, dict]] = {}
+    for r in routes:
+        groups.setdefault(f"{r['verb']} {r['path']}", {}).setdefault(unit_of(r), r)
+    out = []
+    for r in routes:
+        base = f"{r['verb']} {r['path']}"
+        units = groups[base]
+        file, owner = unit_of(r)
+        if len(units) == 1:
+            r["id"] = base
+        elif not owner or len({f for f, _ in units}) == len(units):
+            r["id"] = f"{base} ({file})"
+        else:
+            r["id"] = f"{base} ({file}, {owner})"
+        if units[(file, owner)] is r:
+            out.append((r["id"], r))
+    return out
+
+
+def _redirect_endpoint(tree: ast.Module | None, line: int, bare: str) -> str:
+    """The endpoint as written in the ``redirect(url_for("..."))`` call at a line (``shop.items``), when the
+    effect only carries its last part; the bare name when the source does not settle it."""
+    found = set()
+    for node in ast.walk(tree) if tree is not None else ():
+        if not (isinstance(node, ast.Call) and node.lineno == line):
+            continue
+        for sub in ast.walk(node):
+            if isinstance(sub, ast.Call) and sub.args and isinstance(sub.args[0], ast.Constant) and isinstance(sub.args[0].value, str):
+                func = sub.func
+                fname = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", "")
+                if fname in ("url_for", "reverse") and sub.args[0].value.rsplit(".", 1)[-1] == bare:
+                    found.add(sub.args[0].value)
+    return next(iter(found)) if len(found) == 1 else bare
+
+
 # ---------------------------------------------------------------------------- build
 
 def build(project: Project) -> dict:
@@ -104,13 +199,16 @@ def build(project: Project) -> dict:
     # ------------------------------------------------------------ features (one per route)
     features: dict[str, dict] = {}
     by_endpoint: dict[str, list[str]] = {}
-    for r in project.links.get("routes", []):
-        fid = f"{r['verb']} {r['path']}"
-        if fid in features:
-            continue
+    route_data: dict[tuple, dict] = {}
+    for fc in project.facts:
+        if fc.kind == "route":
+            route_data.setdefault((fc.file, fc.line, fc.data.get("verb", ""), fc.data.get("path", "")), fc.data)
+    origin: dict[str, dict] = {}                    # feature id -> the route fact data it was built from
+    for fid, r in _feature_ids(project.links.get("routes", []), route_data):
+        origin[fid] = route_data.get((r["file"], r["line"], r["verb"], r["path"]), {})
         feat = {"id": fid, "verb": r["verb"], "path": r["path"], "file": r["file"], "line": r["line"],
                 "handler": r.get("handler", ""), "roles": [], "permissions": [], "signed_in": False, "access_evidence": [],
-                "unread_decorators": [], "analysed": False, "renders": [], "redirects": [], "fields": [], "sql": [],
+                "unread_decorators": [], "inline_checks": [], "analysed": False, "renders": [], "redirects": [], "fields": [], "sql": [],
                 "files": [], "settings": [], "external": [], "background": [], "branches": [], "messages": [], "calls": [],
                 "dynamic": []}
         f = files.get(r["file"])
@@ -126,6 +224,7 @@ def build(project: Project) -> dict:
             effects = []
         feat["roles"], feat["permissions"], feat["signed_in"] = acc["roles"], acc["permissions"], acc["signed_in"]
         feat["access_evidence"], feat["unread_decorators"] = acc["evidence"], acc["unread"]
+        feat["inline_checks"] = acc.get("inline_checks", [])
         seen = set()
         for seq, e in enumerate(effects):
             key = (e["kind"], e["file"], e["line"], e.get("name", ""), e.get("text", ""), e.get("test", ""), e.get("func", ""))
@@ -148,7 +247,7 @@ def build(project: Project) -> dict:
                 feat["sql"].append({**where, **{x: e[x] for x in ("verb", "reads", "writes", "sets", "filters", "param_columns",
                                                                     "creates", "text")}})
             elif k == "sql_dynamic":
-                feat["dynamic"].append({**where, "what": "SQL built at run time", "text": e["text"]})
+                feat["dynamic"].append({**where, "what": "SQL built at run time", "text": e["text"], "verb": e.get("verb", "")})
             elif k == "file":
                 feat["files"].append({**where, **{x: e[x] for x in ("op", "upload", "expr", "dir", "dir_name", "dir_env", "name")
                                                   if x in e}})
@@ -171,15 +270,51 @@ def build(project: Project) -> dict:
         if feat["handler"]:
             by_endpoint.setdefault(feat["handler"], []).append(fid)
     feature_list = list(features.values())
+
+    def endpoint_features(name: str, here: str = "") -> list[str]:
+        """Features an endpoint name stands for: ``handler``, ``blueprint.handler`` or ``.handler``.
+
+        ``blueprint.handler`` only fits a route declared on the blueprint that carries that name
+        (``Blueprint("<name>", ...)``); ``.handler`` written in a handler means the blueprint of that
+        handler (``here``). Whatever is left must be one function: a name that fits handlers of two
+        different functions resolves to nothing rather than to one of them."""
+        blueprint, dot, handler = name.rpartition(".")
+        found = by_endpoint.get(handler, [])
+        if blueprint:
+            want = blueprint.rsplit(".", 1)[-1]
+            found = [fid for fid in found if origin[fid].get("blueprint_name") == want]
+        elif dot and here:
+            unit = (features[here]["file"], origin[here].get("blueprint", ""))
+            found = [fid for fid in found if (features[fid]["file"], origin[fid].get("blueprint", "")) == unit]
+        functions_hit = {(features[fid]["file"], features[fid]["line"]) for fid in found}
+        return found if len(functions_hit) == 1 else []
+
+    imported_owners: dict[tuple, list[str]] = {}
+    for feat in feature_list:
+        if origin[feat["id"]].get("imported_owner"):
+            imported_owners.setdefault((feat["file"], origin[feat["id"]]["imported_owner"]), []).append(feat["id"])
     for feat in feature_list:
         for d in feat["dynamic"]:
             gap(f"{feat['id']}: {d['what']} ({d['text']})", d["file"], d["line"])
         for d in feat["unread_decorators"]:
             gap(f"{feat['id']} is also wrapped by {d['text']}, which was not read as an access check", d["file"], d["line"])
+        for c in feat["inline_checks"]:
+            gap(f"{feat['id']}: a condition in the handler stops with abort(401/403) ({c.get('text', '')}); "
+                "the user type it admits was not derived", c["file"], c["line"])
+        note = _prefix_gap(feat["id"], origin[feat["id"]])
+        if note:
+            gap(note, feat["file"], feat["line"])
+        group = imported_owners.get((feat["file"], origin[feat["id"]].get("imported_owner", "")), [])
+        if group and group[0] == feat["id"]:            # said once for the file, at its first such route
+            gap(_imported_owner_gap(group, origin[feat["id"]]["imported_owner"], feat["file"]), feat["file"], feat["line"])
         if not feat["analysed"]:
             gap(f"{feat['id']}: the handler was not analysed (only Python handlers are followed)", feat["file"], feat["line"])
         for rd in feat["redirects"]:
-            rd["to"] = by_endpoint.get(rd["endpoint"], []) if "endpoint" in rd else match_path(rd["path"], "GET", feature_list)
+            if "endpoint" in rd:
+                name = rd["endpoint"] if "." in rd["endpoint"] else _redirect_endpoint(py.trees.get(rd["file"]), rd["line"], rd["endpoint"])
+                rd["to"] = endpoint_features(name, feat["id"] if rd["file"] == feat["file"] else "")
+            else:
+                rd["to"] = match_path(rd["path"], "GET", feature_list)
 
     # ------------------------------------------------------------ screens
     parsed = {f.path: scr.parse_template(f, locales) for f in project.files if scr.is_template(f)}
@@ -188,10 +323,10 @@ def build(project: Project) -> dict:
     for path, t in parsed.items():
         ext = scr.resolve_template(t["extends"], path, tpaths) if t["extends"] else ""
         if t["extends"] and not ext:
-            gap(f"{path} extends {t['extends']!r}, which was not found among the templates", path, 1)
+            gap(_not_found(f"{path} extends", t["extends"], tpaths), path, 1)
         screens[path] = {"id": path, "file": path, "title": t["title"], "extends": ext, "includes": [], "extended_by": [],
                          "included_by": [], "routes": [], "roles": [], "open": False, "signed_in": False, "terms": [],
-                         "assets": [], "calls": [], "kind": "page"}
+                         "assets": [], "calls": [], "kind": "page", "access_not_derived": []}
         for inc in t["includes"]:
             target = scr.resolve_template(inc["name"], path, tpaths)
             if target:
@@ -209,7 +344,7 @@ def build(project: Project) -> dict:
                 if feat["id"] not in screens[target]["routes"]:
                     screens[target]["routes"].append(feat["id"])
             else:
-                gap(f"{feat['id']} renders {rn['template']!r}, which was not found among the templates", rn["file"], rn["line"])
+                gap(_not_found(f"{feat['id']} renders", rn["template"], tpaths), rn["file"], rn["line"])
     for s in screens.values():
         if not s["routes"]:
             if s["extended_by"]:
@@ -218,6 +353,8 @@ def build(project: Project) -> dict:
                 s["kind"] = "partial"
             else:
                 s["kind"] = "page without a known route"
+        checked: list[str] = []      # routes with no declared access whose handler stops on an underived condition
+        unchecked = False            # a route shows the screen without any check at all
         for fid in s["routes"]:
             feat = features[fid]
             for role in feat["roles"]:
@@ -228,6 +365,12 @@ def build(project: Project) -> dict:
                     s["signed_in"] = True
                 else:
                     s["open"] = True
+                    if feat["inline_checks"]:
+                        checked.append(fid)
+                    else:
+                        unchecked = True
+        # "open" stays as it is; readers must not present such a screen as seen by anyone without qualification
+        s["access_not_derived"] = [] if unchecked else sorted(checked)
 
     def chain(screen_id: str) -> list[str]:
         """The screen and every layout it extends, nearest first."""
@@ -266,8 +409,9 @@ def build(project: Project) -> dict:
 
     def url_features(url: dict, method: str) -> list[str]:
         if url["kind"] == "endpoint":
-            fids = by_endpoint.get(url["endpoint"], [])
-            ok = [fid for fid in fids if not method or method in features[fid]["verb"].split(",") or features[fid]["verb"] == "ANY"]
+            written = scr.URL_FOR.search(url.get("raw", ""))     # the dotted name; url["endpoint"] is its last part
+            fids = endpoint_features(written.group(1) if written else url["endpoint"])
+            ok =[fid for fid in fids if not method or method in features[fid]["verb"].split(",") or features[fid]["verb"] == "ANY"]
             return ok or fids
         if url["kind"] == "path":
             return match_path(url["path"], method, feature_list)

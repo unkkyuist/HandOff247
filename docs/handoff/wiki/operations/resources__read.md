@@ -8,8 +8,8 @@ source: "handoff247/mcp.py"
 # `resources/read`
 
 - **Class:** Operation — One named operation of a dispatch table.
-- **Source:** [handoff247/mcp.py:448](../../../../handoff247/mcp.py#L448)
+- **Source:** [handoff247/mcp.py:621](../../../../handoff247/mcp.py#L621)
 
 **is an operation of** ←
 
-- [`handoff247/mcp.py:421`](../operations.md) · [handoff247/mcp.py:448](../../../../handoff247/mcp.py#L448)
+- [`handoff247/mcp.py:587`](../operations.md) · [handoff247/mcp.py:621](../../../../handoff247/mcp.py#L621)

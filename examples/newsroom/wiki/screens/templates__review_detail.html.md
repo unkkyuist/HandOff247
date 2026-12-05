@@ -19,7 +19,7 @@ source: "templates/review_detail.html"
 
 - [`static/logo.svg`](../assets/static__logo.svg.md) (through the layout templates/base.html) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
 - [`static/paper.png`](../assets/static__paper.png.md) (through the layout templates/base.html) · [static/site.css:2](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/static/site.css#L2)
-- [`upload:cover`](../assets/upload-cover.md) (<img>) · [templates/review_detail.html:6](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/review_detail.html#L6)
+- [`upload:cover`](../assets/upload-cover.md) (&lt;img>) · [templates/review_detail.html:6](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/review_detail.html#L6)
 
 **is defined in** ←
 
@@ -27,7 +27,7 @@ source: "templates/review_detail.html"
 
 **is seen by** ←
 
-- [`editor`](../users/editor.md) (GET /review/<int:article_id>) · [app.py:96](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L96)
+- [`editor`](../users/editor.md) (GET /review/&lt;int:article_id>) · [app.py:96](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L96)
 
 **is shown by** ←
 

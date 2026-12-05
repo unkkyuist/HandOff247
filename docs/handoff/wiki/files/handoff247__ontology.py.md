@@ -12,7 +12,7 @@ source: "handoff247/ontology.py"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
 - **Kind of file:** code
-- **Lines:** 437
+- **Lines:** 488
 - **Source:** [handoff247/ontology.py](../../../../handoff247/ontology.py)
 
 **Notes from the previous owner**
@@ -23,12 +23,13 @@ source: "handoff247/ontology.py"
 
 - [`handoff247/__init__.py`](handoff247____init__.py.md) · [handoff247/ontology.py:10](../../../../handoff247/ontology.py#L10)
 - [`handoff247/connect.py`](handoff247__connect.py.md) · [handoff247/ontology.py:11](../../../../handoff247/ontology.py#L11)
-- [`handoff247/explore.py`](handoff247__explore.py.md) · [handoff247/ontology.py:156](../../../../handoff247/ontology.py#L156)
+- [`handoff247/explore.py`](handoff247__explore.py.md) · [handoff247/ontology.py:172](../../../../handoff247/ontology.py#L172)
+- [`handoff247/journeys.py`](handoff247__journeys.py.md) · [handoff247/ontology.py:173](../../../../handoff247/ontology.py#L173)
 - [`handoff247/model.py`](handoff247__model.py.md) · [handoff247/ontology.py:12](../../../../handoff247/ontology.py#L12)
 
 **refers to** →
 
-- [`README.md`](README.md.md) · [handoff247/ontology.py:280](../../../../handoff247/ontology.py#L280)
+- [`README.md`](README.md.md) · [handoff247/ontology.py:330](../../../../handoff247/ontology.py#L330)
 
 **is part of** ←
 
@@ -45,7 +46,7 @@ The project as an ontology: typed entities and typed relations between them. *(m
 
 ## Defined here
 
-- `first_line` — function, [line 104](../../../../handoff247/ontology.py#L104)
-- `_Builder.ent` — method, [line 118](../../../../handoff247/ontology.py#L118)
-- `_Builder.rel` — method, [line 134](../../../../handoff247/ontology.py#L134)
-- `build` — function, [line 271](../../../../handoff247/ontology.py#L271)
+- `first_line` — function, [line 105](../../../../handoff247/ontology.py#L105)
+- `_Builder.ent` — method, [line 119](../../../../handoff247/ontology.py#L119)
+- `_Builder.rel` — method, [line 135](../../../../handoff247/ontology.py#L135)
+- `build` — function, [line 321](../../../../handoff247/ontology.py#L321)

@@ -24,9 +24,9 @@ import re
 import sys
 from pathlib import Path
 
-from . import __version__, leaving, ontology, summarize, translate, wiki
+from . import __version__, leaving, ontology, report, summarize, translate, wiki
 from .explore import Explorer
-from .notes import DEFAULT_NAME, HEADING, load, skeleton, update
+from .notes import DEFAULT_NAME, HEADING, line_ending, load, read_exact, skeleton, update, write_exact
 from .pipeline import analyze_project
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
@@ -112,11 +112,20 @@ TOOLS = [
                              "line": {"type": "integer", "description": "A line in that file (optional)."}}, ["path"]),
      "annotations": READ_ONLY},
     {"name": "handoff_page",
-     "description": "Read a page of the handoff pack, rendered in memory (no pack on disk needed): README.md, HANDOVER.md, USERS.md, "
+     "description": "Read a page of the handoff pack, rendered in memory (no pack on disk needed): README.md, REPORT.md, HANDOVER.md, USERS.md, "
                     "RUNNING.md, CONNECTIONS.md, CODEMAP.md, FILES.md, llms.txt, or any wiki page such as wiki/index.md, "
                     "wiki/AGENTS.md, wiki/users/<name>.md, wiki/features/<…>.md, wiki/files/<…>.md. Without `name` it lists the pages. "
                     f"Long pages come in parts of {MAX_PAGE} characters; pass `start` to continue.",
      "inputSchema": _schema({"project": PROJECT, "name": {"type": "string"}, "start": {"type": "integer"}}, []),
+     "annotations": READ_ONLY},
+    {"name": "handoff_report",
+     "description": "The standard hand-over report as data: the same numbered sections for every project (summary, scope, "
+                    "readiness, system, running, interfaces, users and features, data, external services, open work, knowledge "
+                    "transfer, limits, file inventory). Without `section` it returns the checklist score, the open findings with "
+                    "id, priority and what to do, and the list of sections. Pass `section` (an id such as readiness or a number "
+                    "such as 3) for that section's tables; `format` markdown returns it as text instead of JSON.",
+     "inputSchema": _schema({"project": PROJECT, "section": {"type": "string", "description": "Section id or number, e.g. users or 7."},
+                             "format": {"type": "string", "description": "json (default) or markdown."}}, []),
      "annotations": READ_ONLY},
     {"name": "handoff_build",
      "description": "Write or refresh the handoff pack (pages, diagrams, ontology.json, wiki, llms.txt) for a project folder "
@@ -158,8 +167,117 @@ TOOLS = [
 ]
 
 
+TOOL_BY_NAME = {t["name"]: t for t in TOOLS}
+ARG_TYPES = {"string": (str, "a string"), "integer": (int, "an integer"), "boolean": (bool, "true or false (a JSON boolean)")}
+
+# Shapes of a secret value that an agent is likely to paste into a note; refused, never written.
+NOTE_SECRETS = (
+    re.compile(r"\b[a-z][a-z0-9+.-]*://[^\s/:@]+:[^\s/@]{3,}@", re.I),                  # credentials in a URL
+    re.compile(r"\bbearer\s+[A-Za-z0-9._~+/-]{16,}", re.I),
+)
+
+# "the password is X", "token: X", "api key = X": a word for a secret, then is/was/are, "=" or ":", then one token.
+# Whether the note is refused depends on that one token (see _is_value): a value is refused, a word is not, so
+# "the password is hunter2hunter2" is refused and "the password is kept in the vault" is written.
+_SECRET_WORD = r"(?<![A-Za-z0-9])(?:pass(?:word|wd|phrase)|pwd|pw|secret|token|credential|(?:api[ _-]?)?key)s?"
+_STATED = re.compile(_SECRET_WORD + r"(?:\s+(?:is|was|are|were)\b\s*[:=]?|\s*[:=])\s*"
+                     r"(?:(?:now|currently|still|just|simply|set to|changed to|reset to|equal to)\s+)*(\S+)", re.I)
+# "login admin / pw Xk29dkLLq0aa": the word directly followed by the value, without "is"
+_ADJACENT = re.compile(r"(?<![A-Za-z0-9])(?:pass(?:word|wd|phrase)|pwd|pw)\s+(\S+)", re.I)
+_WRAPPING = "'\"`([<{*_"
+_TRAILING = "'\"`)]>}*_.,;:!?"
+_MIN_VALUE = 6                                      # "30min", "2FA", "12" are not values
+_HEX = re.compile(r"[0-9a-f]{16,}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.I)
+# One token that has a digit or a symbol and is still a name, not a value:
+_NAMES = (
+    re.compile(r"\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|%[A-Za-z_][A-Za-z0-9_]*%|[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+"),   # a variable
+    re.compile(r"(?:[a-z][a-z0-9+.-]*://|~/|\.{1,2}/|[A-Za-z]:[\\/])\S*"),      # an address or a path (credentials in a
+                                                                               # URL are refused by NOTE_SECRETS)
+    # a tool, an algorithm or a format, alone or with describing words: "1Password-managed", "HS256-signed"
+    re.compile(r"(?:1password|(?:hs|rs|es|ps)(?:256|384|512)|sha-?(?:1|2|3|224|256|384|512)|md5|aes-?(?:128|192|256)?"
+               r"|rsa-?(?:1024|2048|3072|4096)?|ed25519|base64|bcrypt|scrypt|argon2(?:id?|d)?|pbkdf2|oauth2?|jwt|totp|2fa"
+               r"|x509|utf-?8)(?:-[a-z]+)*", re.I),
+)
+
+
+def _is_value(token: str, strong: bool = False) -> bool:
+    """Whether one token after "password is" reads as the secret itself and not as a word of a sentence.
+    A value has a digit or a symbol, or is hexadecimal, or is one run of 12 or more letters with capitals inside
+    it. Ordinary words, also joined by "-", "'", "/", "\\" or "." ("short-lived", "ops/newsroom", "config/app.yaml"),
+    names of variables, paths, addresses and names of tools and formats are not values. ``strong`` (no "is" before the token) asks for a digit
+    and a letter and eight characters."""
+    token = token.lstrip(_WRAPPING).rstrip(_TRAILING)
+    if any(rx.fullmatch(token) for rx in _NAMES):
+        return False
+    digit, letter = any(c.isdigit() for c in token), any(c.isalpha() for c in token)
+    if strong:
+        return len(token) >= 8 and digit and letter
+    if len(token) < _MIN_VALUE:
+        return False
+    if digit or _HEX.fullmatch(token):
+        return True
+    parts = re.split(r"[-'’/\\.]", token)
+    if all(p.isalpha() for p in parts):             # words; one long run with capitals inside it is not a word
+        return any(len(p) >= 12 and any(c.isupper() for c in p[1:]) and any(c.islower() for c in p) for p in parts)
+    return True                                     # some other symbol
+
+
+def states_secret(text: str) -> bool:
+    """True when a note states a key, token or password instead of saying where it is kept."""
+    if any(rx.search(text) for _, rx in leaving.SECRET_PATTERNS) or summarize.ASSIGNED_SECRET.search(text) \
+            or any(rx.search(text) for rx in NOTE_SECRETS):
+        return True
+    return any(_is_value(m.group(1)) for m in _STATED.finditer(text)) \
+        or any(_is_value(m.group(1), strong=True) for m in _ADJACENT.finditer(text))
+
+
 class ToolError(Exception):
     pass
+
+
+def _check_args(tool: dict, args: dict) -> dict:
+    """The arguments checked against the tool's own inputSchema; a JSON null counts as not given."""
+    props = tool["inputSchema"]["properties"]
+    out = {}
+    for key, value in args.items():
+        if key not in props:
+            raise ToolError(f"unknown argument {key!r}; {tool['name']} takes: {', '.join(props)}")
+        if value is None:
+            continue
+        kind = props[key].get("type")
+        if kind == "integer" and isinstance(value, float) and value.is_integer():
+            value = int(value)                      # some JSON clients send 5.0
+        if kind in ARG_TYPES:
+            cls, words = ARG_TYPES[kind]
+            if not isinstance(value, cls) or (kind == "integer" and isinstance(value, bool)):
+                raise ToolError(f"{key} must be {words}")
+        out[key] = value
+    missing = [k for k in tool["inputSchema"].get("required", []) if k not in out]
+    if missing:
+        raise ToolError(f"missing argument: {', '.join(missing)}")
+    return out
+
+
+def _flag(args: dict, key: str) -> bool:
+    value = args.get(key)
+    if value is None:
+        return False
+    if not isinstance(value, bool):
+        raise ToolError(f"{key} must be true or false (a JSON boolean)")
+    return value
+
+
+def _limit(args: dict, default: int) -> int:
+    raw = args.get("limit")
+    if raw is None or (raw == 0 and not isinstance(raw, bool)):
+        return default
+    try:
+        n = -1 if isinstance(raw, bool) else int(raw)
+    except (TypeError, ValueError):
+        n = -1
+    if n < 1:
+        raise ToolError("limit must be a whole number, 1 or more")
+    return n
 
 
 class Server:
@@ -167,6 +285,7 @@ class Server:
         self.default = default
         self.cache: dict[str, tuple] = {}
         self.rendered: dict[str, dict[str, str]] = {}
+        self.reports: dict[str, dict] = {}
 
     # ------------------------------------------------------------ helpers
     def root(self, args: dict) -> Path:
@@ -194,6 +313,7 @@ class Server:
     def forget(self, root: Path) -> None:
         self.cache.pop(str(root), None)
         self.rendered.pop(str(root), None)
+        self.reports.pop(str(root), None)
 
     def explorer(self, root: Path) -> Explorer:
         project, notes, _ = self.model(root)
@@ -211,7 +331,9 @@ class Server:
                 linker = Linker("plain")
                 pg = Pages(project, all_diagrams(project), notes, linker, DEFAULT_NAME, date)
                 pg.entity_pages = {e["id"]: e["page"] for e in onto["entities"] if e.get("page")}
-                out = {"README.md": pg.readme(), "HANDOVER.md": pg.handover(), "USERS.md": pg.users(), "RUNNING.md": pg.running(),
+                self.reports[key] = report.build(project, notes, pg, pg.d, date, DEFAULT_NAME)
+                out = {"README.md": pg.readme(), "REPORT.md": report.to_markdown(self.reports[key], linker),
+                       "HANDOVER.md": pg.handover(), "USERS.md": pg.users(), "RUNNING.md": pg.running(),
                        "CONNECTIONS.md": pg.connections(), "CODEMAP.md": pg.codemap(), "FILES.md": pg.file_cards()}
                 out.update(wiki.Wiki(project, onto, notes, linker, DEFAULT_NAME, date).render())
             out.pop("llms-full.txt", None)                   # the same pages again, in one very long file
@@ -228,6 +350,7 @@ class Server:
         _, _, onto = self.model(root)
         out = self.explorer(root).overview(onto)
         out["pages"] = "handoff_page lists and reads every page of the pack"
+        out["report"] = "handoff_report gives the standard hand-over report: checklist score, open findings by priority, numbered sections"
         return self._json(out)
 
     def handoff_users(self, args: dict) -> str:
@@ -241,8 +364,9 @@ class Server:
         text = str(args.get("text", "")).strip()
         if not text:
             raise ToolError("text is empty: pass the user's words or the label they see")
+        limit = _limit(args, 8)
         ex = self.explorer(self.root(args))
-        return self._json(ex.find(text, str(args.get("user") or ""), int(args.get("limit") or 8)))
+        return self._json(ex.find(text, str(args.get("user") or ""), limit))
 
     def handoff_feature(self, args: dict) -> str:
         try:
@@ -265,7 +389,7 @@ class Server:
 
     def handoff_page(self, args: dict) -> str:
         pages = self.pages(self.root(args))
-        name = str(args.get("name") or "").replace("\\", "/").lstrip("./")
+        name = re.sub(r"^(?:\./)+", "", str(args.get("name") or "").replace("\\", "/"))
         if not name:
             main = [p for p in pages if "/" not in p]
             groups: dict[str, int] = {}
@@ -280,25 +404,50 @@ class Server:
             raise ToolError(f"no page {name!r}" + (f"; did you mean {', '.join(close)}?" if close else "; call handoff_page without a name for the list"))
         text = pages[name]
         start = max(0, int(args.get("start") or 0))
+        if start > 0 and start >= len(text):
+            raise ToolError(f"{name} has {len(text)} characters; start={start} is past the end")
         part = text[start:start + MAX_PAGE]
         more = len(text) - start - len(part)
         return part + (f"\n\n[{more} more characters: call handoff_page again with start={start + len(part)}]" if more > 0 else "")
 
+    def handoff_report(self, args: dict) -> str:
+        root = self.root(args)
+        self.pages(root)                                    # renders the report with the pages, once per project
+        data = self.reports[str(root)]
+        form = str(args.get("format") or "json").lower()
+        if form not in ("json", "markdown"):
+            raise ToolError("format must be json or markdown")
+        want = str(args.get("section") or "").strip().lower()
+        if not want:
+            if form == "markdown":
+                return report.to_text(data)
+            return self._json({k: data[k] for k in ("schema", "title", "generated", "project", "summary", "findings")}
+                              | {"sections": [{"id": s["id"], "number": s["number"], "title": s["title"]} for s in data["sections"]],
+                                 "next": "handoff_report with section for the tables; handoff_page REPORT.md for the whole text"})
+        sec = next((s for s in data["sections"] if want in (s["id"], s["number"].lower())), None)
+        if sec is None:
+            raise ToolError(f"no section {want!r}; known: " + ", ".join(f"{s['number']} {s['id']}" for s in data["sections"]))
+        if form == "markdown":
+            from .render_md import Linker
+            return report.to_markdown({**data, "sections": [sec]}, Linker("plain"))
+        return self._json(sec)
+
     # ------------------------------------------------------------ tools
     def handoff_build(self, args: dict) -> str:
+        summarize_too = _flag(args, "summarize")
         root = self.root(args)
         from .cli import main
         buf = io.StringIO()
-        argv = ["go", str(root)] + (["--summarize"] if args.get("summarize") else [])
+        argv = ["go", str(root)] + (["--summarize"] if summarize_too else [])
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
             code = main(argv)
         self.forget(root)
         return buf.getvalue().strip() + ("" if code == 0 else f"\n(exit code {code})")
 
     def handoff_todo(self, args: dict) -> str:
+        limit = _limit(args, 40)
         root = self.root(args)
-        project, notes, onto = self.model(root)
-        limit = int(args.get("limit") or 40)
+        project, notes, _ = self.model(root)
         from .render_md import Linker, Pages
         pages = Pages(project, {}, notes, Linker("plain"), DEFAULT_NAME, "")
         important = pages.undocumented()
@@ -368,7 +517,12 @@ class Server:
         text, removed = summarize.redact(f.text)
         lines = text.split("\n")
         start = max(1, int(args.get("start") or 1))
-        end = min(len(lines), int(args.get("end") or start + MAX_LINES - 1), start + MAX_LINES - 1)
+        if start > len(lines):
+            raise ToolError(f"{path} has {len(lines)} lines; start={start} is past the end")
+        want = int(args.get("end") or start + MAX_LINES - 1)
+        if want < start:
+            raise ToolError(f"end ({want}) is before start ({start})")
+        end = min(len(lines), want, start + MAX_LINES - 1)
         body = "\n".join(f"{i:>5}  {lines[i - 1]}" for i in range(start, end + 1))
         head = f"{path} lines {start}-{end} of {len(lines)}" + (f"; {removed} line(s) removed as possible secrets" if removed else "")
         return head + "\n" + body
@@ -377,14 +531,16 @@ class Server:
         root = self.root(args)
         project, _, _ = self.model(root)
         heading = re.sub(r"^#+\s*", "", str(args.get("heading", ""))).strip()
-        text = str(args.get("text", "")).strip()
+        replace = _flag(args, "replace")
+        # a bare \r becomes a line break when the notes file is read again, so it must not hide a heading
+        text = str(args.get("text", "")).replace("\r\n", "\n").replace("\r", "\n").strip()
         if not text:
             raise ToolError("text is empty")
         if len(text) > MAX_NOTE:
             raise ToolError(f"text is longer than {MAX_NOTE} characters; keep notes short")
-        if any(HEADING.match(l) for l in text.split("\n")):
+        if any(HEADING.match(l) for l in text.splitlines()):
             raise ToolError("text must not contain '## ' headings")
-        if any(rx.search(text) for _, rx in leaving.SECRET_PATTERNS) or summarize.ASSIGNED_SECRET.search(text):
+        if states_secret(text):
             raise ToolError("text looks like it contains a key, token or password; say where it is kept instead")
         allowed = {k for k, _ in skeleton(project) if k != "Translations"}
         ops = {o["key"] for tb in project.links.get("tables", []) for o in tb["ops"]}
@@ -393,30 +549,40 @@ class Server:
         path = root / DEFAULT_NAME
         if not path.exists():
             update(path, project)
-        raw = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
         notes = load(path)
-        if notes.get(heading) and not args.get("replace"):
+        if notes.get(heading) and replace is not True:
             raise ToolError(f"'## {heading}' already has text; pass replace=true to replace it. Current text:\n{notes.get(heading)}")
-        body = text + "\n\n" + AGENT_MARK.format(date=datetime.date.today().isoformat())
-        lines = raw.split("\n")
-        start = next((i for i, l in enumerate(lines) if (m := HEADING.match(l)) and m.group(1).strip() == heading), None)
+        body = (text + "\n\n" + AGENT_MARK.format(date=datetime.date.today().isoformat())).split("\n")
+        # The file is the owner's: it is read and written as it is on disk, so a byte order mark stays and every
+        # line outside this heading keeps its bytes, line ending included. Only the lines written here get an
+        # ending: the one the heading line has, or the one most lines have.
+        mark, raw = read_exact(path)
+        newline = line_ending(raw)
+        lines = raw.split("\n")                     # a line of a CRLF file keeps its "\r" here
+        start = next((i for i, l in enumerate(lines) if (m := HEADING.match(l.rstrip("\r"))) and m.group(1).strip() == heading), None)
         if start is None:
-            sep = "" if raw.endswith("\n") else "\n"
-            raw = raw + sep + f"\n## {heading}\n{body}\n"
+            sep = "" if raw.endswith("\n") or not raw else newline
+            raw = raw + sep + newline + "".join(l + newline for l in [f"## {heading}", *body])
         else:
-            end = next((i for i in range(start + 1, len(lines)) if HEADING.match(lines[i])), len(lines))
-            keep_blank = [""] if end < len(lines) else []
-            lines[start + 1:end] = body.split("\n") + keep_blank
-            raw = "\n".join(lines)
-        path.write_text(raw, encoding="utf-8")
+            end = next((i for i in range(start + 1, len(lines)) if HEADING.match(lines[i].rstrip("\r"))), len(lines))
+            if start < len(lines) - 1:              # the heading line has an ending of its own
+                newline = "\r\n" if lines[start].endswith("\r") else "\n"
+            head = "\n".join(lines[:start + 1]) + ("\n" if start < len(lines) - 1 else newline)
+            blank = [""] if end < len(lines) else []
+            raw = head + "".join(l + newline for l in body + blank) + "\n".join(lines[end:])
+        write_exact(path, mark, raw)
         self.forget(root)
         return f"wrote '## {heading}' in {path}. Run handoff_build to put it into the pack."
 
     # ------------------------------------------------------------ protocol
     def handle(self, msg: dict) -> dict | None:
-        mid, method = msg.get("id"), msg.get("method", "")
+        mid, method = msg.get("id"), msg.get("method")
         if mid is None:                             # a notification: no answer
             return None
+        if not isinstance(method, str):
+            if "result" in msg or "error" in msg:   # a client's response to a request: no answer
+                return None
+            return _error(mid, -32600, "invalid request: method is missing or is not a string")
         try:
             if method == "initialize":
                 asked = (msg.get("params") or {}).get("protocolVersion", "")
@@ -429,14 +595,21 @@ class Server:
             elif method == "tools/list":
                 result = {"tools": TOOLS}
             elif method == "tools/call":
-                params = msg.get("params") or {}
-                name, args = params.get("name", ""), params.get("arguments") or {}
-                fn = getattr(self, name, None) if name in {t["name"] for t in TOOLS} else None
-                if not fn:
+                params = msg.get("params")
+                if not isinstance(params, dict):
+                    return _error(mid, -32602, "params must be an object")
+                name, args = params.get("name", ""), params.get("arguments")
+                if args is None:
+                    args = {}
+                if not isinstance(args, dict):
+                    return _error(mid, -32602, "params.arguments must be an object")
+                tool = TOOL_BY_NAME.get(name) if isinstance(name, str) else None
+                if not tool:
                     return _error(mid, -32602, f"unknown tool {name!r}")
+                fn = getattr(self, name)
                 try:
                     with contextlib.redirect_stdout(sys.stderr):
-                        text = fn(args)
+                        text = fn(_check_args(tool, args))
                     result = {"content": [{"type": "text", "text": text}], "isError": False}
                 except ToolError as e:
                     result = {"content": [{"type": "text", "text": str(e)}], "isError": True}
@@ -449,7 +622,7 @@ class Server:
                 uri = str((msg.get("params") or {}).get("uri", ""))
                 name = uri.removeprefix("handoff://page/")
                 pages = self.pages(self.root({})) if self.default else {}
-                if name not in pages:
+                if name == uri or name not in pages:    # only the handoff://page/ URIs that resources/list gives
                     return _error(mid, -32002, f"resource not found: {uri}")
                 result = {"contents": [{"uri": uri, "mimeType": "text/markdown", "text": pages[name]}]}
             elif method in ("prompts/list", "resources/templates/list"):
@@ -473,6 +646,9 @@ def _error(mid, code: int, message: str) -> dict:
 
 
 def serve(default: str | None = None) -> int:
+    if default and not Path(default).expanduser().is_dir():
+        print(f"error: {default} is not a folder", file=sys.stderr)    # stderr only: stdout is the protocol stream
+        return 2
     out = sys.stdout.buffer
     sys.stdout = sys.stderr                         # anything printed by mistake must not corrupt the protocol
     server = Server(default)
@@ -487,7 +663,7 @@ def serve(default: str | None = None) -> int:
         else:
             if isinstance(msg, list):               # batches (older protocol versions)
                 replies = [r for r in (server.handle(m) for m in msg if isinstance(m, dict)) if r]
-                reply = replies or None
+                reply = replies or (None if msg else _error(None, -32600, "invalid request"))
             else:
                 reply = server.handle(msg) if isinstance(msg, dict) else _error(None, -32600, "invalid request")
         if reply:

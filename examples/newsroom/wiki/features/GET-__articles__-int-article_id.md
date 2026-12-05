@@ -48,7 +48,7 @@ source: "app.py"
 In the order of the handler. A step that starts with *when* only runs under that condition.
 
 1. anyone: link whose text is set at run time on templates/home.html — [templates/home.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/home.html#L10)
-2. GET /articles/<int:article_id> runs `article` — [app.py:24](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L24)
+2. GET /articles/&lt;int:article_id> runs `article` — [app.py:24](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L24)
 3. reads articles — [db.py:35](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/db.py#L35) *(through `db.get_article`)*
 4. shows templates/article.html — [app.py:28](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L28)
 
@@ -83,4 +83,4 @@ Settings, states and outside dependencies this feature depends on.
 
 - no access check was found on the route; a check made in middleware or a base class would not be seen
 
-*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points listed under `check`.*
+*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check.*

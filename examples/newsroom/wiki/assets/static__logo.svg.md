@@ -17,7 +17,7 @@ source: "static/logo.svg"
 **appears on** ←
 
 - [`templates/article.html`](../screens/templates__article.html.md) (through the layout templates/base.html) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
-- [`templates/base.html`](../screens/templates__base.html.md) (<img>) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
+- [`templates/base.html`](../screens/templates__base.html.md) (&lt;img>) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
 - [`templates/desk.html`](../screens/templates__desk.html.md) (through the layout templates/base.html) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
 - [`templates/edit.html`](../screens/templates__edit.html.md) (through the layout templates/base.html) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
 - [`templates/home.html`](../screens/templates__home.html.md) (through the layout templates/base.html) · [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10)
@@ -42,7 +42,7 @@ source: "static/logo.svg"
 
 **Referenced at**
 
-- [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10) — <img>
+- [templates/base.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/base.html#L10) — &lt;img>
 
 **If it is replaced or deleted**
 

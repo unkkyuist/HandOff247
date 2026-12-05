@@ -9,7 +9,7 @@ type: Area
 > The package. Data flows inventory → analyzers → connect → (mermaid, render_md, render_html) → build. pipeline.py wires the first three; cli.py and build.py the rest.
 
 - **Class:** Area — A top-level folder of the project.
-- **Files:** 32
+- **Files:** 33
 
 **Notes from the previous owner**
 
@@ -44,6 +44,7 @@ type: Area
 - [`handoff247/render_html.py`](../files/handoff247__render_html.py.md)
 - [`handoff247/render_md.py`](../files/handoff247__render_md.py.md)
 - [`handoff247/render_users.py`](../files/handoff247__render_users.py.md)
+- [`handoff247/report.py`](../files/handoff247__report.py.md)
 - [`handoff247/screens.py`](../files/handoff247__screens.py.md)
 - [`handoff247/summarize.py`](../files/handoff247__summarize.py.md)
 - [`handoff247/translate.py`](../files/handoff247__translate.py.md)

@@ -84,7 +84,7 @@ Two rules when you answer. The same word can be on several screens: name the scr
 | depends on | is a dependency of | The file declares or imports the package. |
 | starts | is started by | The file starts the command-line tool. |
 | has commits in | has commits by | Author in the Git history of the project. |
-| is open to | may use | Role check on the route, or none found (anyone). |
+| is open to | may use | Role check on the route, or none found (anyone); marked inferred when the handler stops on a condition whose user type was not derived. |
 | sees | is seen by | A route this user type may use shows the screen. |
 | shows | is shown by | The route renders the screen. |
 | is built on | is part of | The template extends or includes the other one. |

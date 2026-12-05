@@ -19,6 +19,7 @@ analysed.
 from __future__ import annotations
 
 import ast
+import copy
 import posixpath
 import re
 
@@ -52,6 +53,126 @@ SQL_START = re.compile(r"^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE\s+TABLE|WITH)\b
 SQL_KEYWORDS = {"where", "join", "on", "order", "group", "limit", "left", "right", "inner", "outer", "cross", "full",
                 "having", "union", "set", "values", "as", "using", "natural", "returning", "offset", "for"}
 STATE_VALUE = re.compile(r"[\w .:/-]{1,40}$")
+# A column, field or variable whose name says it holds a secret. A literal written next to such a name is
+# never copied into the pack; the file and line stay, so the reader can open the source.
+# The short words (pass, pw, pin, otp) count only as a whole word of an identifier: `user_pass`, `pinCode`,
+# `ADMIN_PIN`, but not `passenger`, `bypass`, `spinner` or `pinned`.
+SECRET_WORD = re.compile(r"passw|passphr|pwd|secret|token|credential|auth(?!or)|hash|salt|api_?key"
+                         r"|(?<![A-Za-z])(?<!primary )(?<!foreign )key(?![A-Za-z])"
+                         r"|(?<![A-Za-z])(?:pass|pw|pin|otp)(?![A-Za-z])"
+                         r"|(?-i:(?<![A-Za-z])(?:pass|pw|pin|otp)(?=[A-Z])|(?<=[a-z])(?:Pass|Pw|Pin|Otp)(?![a-z]))", re.I)
+SECRET_TEXT = re.compile(r"authorization|bearer", re.I)    # header words that SECRET_WORD leaves out
+NOT_COPIED = "[value not copied]"
+LOOKUP_KEY = re.compile(r"[\w.\-\[\]]{1,60}$")             # a field, header or column name; not a URL or a sentence
+# `<base>.role` is the role of the signed-in user only on these bases; `target.role` and a bare `user.role`
+# are the record acted on (`user = load(uid)`).
+SIGNED_IN_USER = {"current_user", "g.user", "g.current_user", "request.user"}
+# A URL that carries its secret in the address: credentials before the host, or the path of a webhook.
+URL_USERINFO = re.compile(r"(\b[A-Za-z][\w+.-]*://)[^/@\s]+@")
+URL_PARTS = re.compile(r"(https?://)([^/?#\s]+)([^\s]*)", re.I)
+WEBHOOK_HOSTS = {"hooks.slack.com", "hooks.zapier.com", "maker.ifttt.com", "chat.googleapis.com", "outlook.office.com",
+                 "api.telegram.org"}
+WEBHOOK_PATH = re.compile(r"/(?:api/)?webhooks?/", re.I)   # discord.com/api/webhooks/<id>/<token> and the like
+# what is left between a stray apostrophe and the quote that opens a real literal: `… = '`, `IN ('`, `LIKE '`
+MISPAIRED = re.compile(r"(?:[=(,<>]|\b(?:LIKE|IN|IS|THEN|ELSE|WHEN|VALUES))\s*$|\s=\s|\n", re.I)
+
+
+def _sql_pieces(text: str) -> tuple[list[tuple[str, str]], bool]:
+    """A statement cut into ``(quote, text)`` pieces: quote '' for code, else the literal's quote character
+    with its inner text. SQL comments are left out. The flag is False when a quote could not be paired
+    safely (no closing quote, or a pair that swallowed code); the pieces then end before that quote."""
+    pieces: list[tuple[str, str]] = []
+    code: list[str] = []
+    i, n = 0, len(text)
+
+    def flush() -> None:
+        if code:
+            pieces.append(("", "".join(code)))
+            code.clear()
+    while i < n:
+        ch = text[i]
+        if text.startswith("--", i):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+        elif text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            if j < 0:
+                break                                   # the rest is a comment
+            code.append(" ")
+            i = j + 2
+        elif ch in "'\"":
+            j = i + 1
+            while j < n:
+                if text[j] == "\\" and j + 1 < n:
+                    j += 2
+                elif text[j] == ch and text[j + 1:j + 2] == ch:
+                    j += 2                              # a doubled quote inside the literal
+                elif text[j] == ch:
+                    break
+                else:
+                    j += 1
+            if j >= n or MISPAIRED.search(text[i + 1:j]):
+                flush()
+                return pieces, False
+            flush()
+            pieces.append((ch, text[i + 1:j]))
+            i = j + 1
+        else:
+            code.append(ch)
+            i += 1
+    flush()
+    return pieces, True
+
+
+def _hide_quoted(text: str) -> str:
+    """The text with every quoted literal replaced and its comments dropped, when it names something
+    secret. When the quotes cannot be paired safely, nothing after the first such quote is kept."""
+    if not SECRET_WORD.search(text):
+        return text
+    pieces, paired = _sql_pieces(text)
+    return "".join("'…'" if quote else part for quote, part in pieces) + ("" if paired else "'…")
+
+
+def _value_hidden(value: str | bytes) -> str | None:
+    """The text to show for a literal that is a secret by its value: a key or token pattern, credentials in
+    a URL, a webhook address. None when the literal is not one."""
+    from .leaving import SECRET_PATTERNS
+    if isinstance(value, bytes):
+        value = value.decode("latin-1")
+    if any(rx.search(value) for _, rx in SECRET_PATTERNS):
+        return NOT_COPIED
+    shown = URL_USERINFO.sub(lambda m: m.group(1) + NOT_COPIED + "@", value)
+
+    def webhook(m: re.Match) -> str:
+        host = m.group(2).rsplit("@", 1)[-1].lower()
+        known = host in WEBHOOK_HOSTS or host.endswith(".webhook.office.com") or WEBHOOK_PATH.search(m.group(3))
+        return f"{m.group(1)}{m.group(2)}/{NOT_COPIED}" if known and len(m.group(3)) > 1 else m.group(0)
+    shown = URL_PARTS.sub(webhook, shown)
+    return shown if shown != value else None
+
+
+# a word of a message that can be a value rather than a word: six or more characters with a digit or a symbol in it
+VALUE_LIKE = re.compile(r"(?<!\S)(?=\S{6,})(?=\S*[\d_@#$%^&*+=/\\:~|])\S+")
+
+
+def _shown_text(text: str) -> str:
+    """A message the code shows, or the marker when the message names or holds something secret."""
+    if (SECRET_WORD.search(text) or SECRET_TEXT.search(text)) and VALUE_LIKE.search(text):
+        return NOT_COPIED                               # "Wrong password" stays: it is what the user sees and asks about
+    return _value_hidden(text) or text
+
+
+def _shown_path(path: str) -> str:
+    """A redirect target with its path kept and the values of its query string replaced."""
+    base, sep, query = path.partition("?")
+    if not sep:
+        head, hash_, frag = path.partition("#")
+        return head + (hash_ + (NOT_COPIED if "=" in frag else frag) if hash_ else "")
+    pairs = []
+    for pair in query.split("#", 1)[0].split("&"):
+        key = pair.split("=", 1)[0]
+        pairs.append(f"{key}={NOT_COPIED}" if "=" in pair and LOOKUP_KEY.match(key) else NOT_COPIED)
+    return base + "?" + "&".join(pairs)
 
 
 # ---------------------------------------------------------------------------- SQL
@@ -87,7 +208,18 @@ def parse_sql(sql: str, params: list | None = None) -> dict | None:
     list at the matching placeholder, are reported. ``params`` holds one entry per
     placeholder: ``("lit", value)``, ``("name", variable)`` or ``None``.
     """
-    s = " ".join(sql.split())
+    pieces, paired = _sql_pieces(sql)
+    counter = iter(range(10_000))
+    built, literals = [], []
+    for quote, part in pieces:
+        if not quote:                                   # placeholders are numbered in code only, not inside a literal
+            built.append(re.sub(r"\?|%s", lambda _: f"?{next(counter)}", part))
+        elif quote in part or "\\" in part:
+            built.append("'…'")                         # an escaped quote inside: not read as a value
+        else:
+            built.append(quote + part + quote)
+            literals.append(part)
+    s = " ".join("".join(built).split())
     m = SQL_START.match(s)
     if not m:
         return None
@@ -100,11 +232,27 @@ def parse_sql(sql: str, params: list | None = None) -> dict | None:
         return None
     if m.group(1).islower() and not re.search(r"[*=?(;]", s):
         return None
-    counter = iter(range(10_000))
-    s = re.sub(r"\?|%s", lambda _: f"?{next(counter)}", s)
     out = {"verb": verb, "reads": [], "writes": [], "sets": [], "filters": [], "param_columns": [], "creates": [],
-           "text": " ".join(sql.split())[:200]}
+           "text": " ".join(_hide_quoted(sql).split())[:200]}
     params = params or []
+    literals += [p[1] for p in params if p and p[0] == "lit"]
+    noted: list[str] = []                               # literals that were read as the value of a column
+
+    def key_like(value: str) -> bool:
+        return bool(LOOKUP_KEY.match(value) and SECRET_WORD.search(value))
+
+    def finish() -> dict:
+        """A statement that stores or looks up a secret by its name (`SET value = '…' WHERE name = 'api_key'`)
+        holds the secret in another literal, so none of its literals is reported. The same when the quotes
+        of the statement could not be paired."""
+        left = list(literals)
+        for v in noted:
+            if v in left:
+                left.remove(v)
+        keyed = out.pop("_keyed", False)
+        if not paired or keyed or any(key_like(v) for v in left):
+            out["sets"], out["filters"] = [], []
+        return out
 
     def value_of(token: str):
         token = token.strip()
@@ -118,7 +266,15 @@ def parse_sql(sql: str, params: list | None = None) -> dict | None:
 
     def note(kind: str, table: str, column: str, token: str) -> None:
         v = value_of(token)
-        if not v or not table:
+        if not v:
+            return
+        if v[0] == "lit":
+            noted.append(v[1])
+            if SECRET_WORD.search(column):
+                return                                  # the table is still listed; the value is not a state to report
+            if key_like(v[1]):
+                out["_keyed"] = True                    # the name of a secret, written as the value of a plain column
+        if not table:
             return
         if v[0] == "lit" and STATE_VALUE.match(v[1]):
             out[kind].append({"table": table, "column": column, "value": v[1]})
@@ -152,7 +308,7 @@ def parse_sql(sql: str, params: list | None = None) -> dict | None:
                 if word and word.upper() not in ("PRIMARY", "FOREIGN", "UNIQUE", "CHECK", "CONSTRAINT", "KEY", "INDEX"):
                     cols.append(word)
             out["creates"].append({"table": cm.group(1), "columns": cols})
-        return out
+        return finish()
     if verb == "INSERT":
         cm = re.match(r"INSERT\s+(?:OR\s+\w+\s+)?INTO\s+[\"`\[]?(\w+)[\"`\]]?\s*(?:\(([^)]*)\))?\s*(?:VALUES\s*\((.*)\))?", s, re.I)
         if cm:
@@ -173,7 +329,7 @@ def parse_sql(sql: str, params: list | None = None) -> dict | None:
                 if len(cols) == len(vals):
                     for c, v in zip(cols, vals):
                         note("sets", table, c, v)
-        return out
+        return finish()
     if verb == "UPDATE":
         cm = re.match(r"UPDATE\s+(?:OR\s+\w+\s+)?[\"`\[]?(\w+)[\"`\]]?\s+SET\s+(.*?)(?:\s+WHERE\s+(.*))?$", s, re.I)
         if cm:
@@ -185,14 +341,14 @@ def parse_sql(sql: str, params: list | None = None) -> dict | None:
                     note("sets", table, am.group(1), am.group(2))
             if cm.group(3):
                 where(cm.group(3), [table])
-        return out
+        return finish()
     if verb == "DELETE":
         cm = re.match(r"DELETE\s+FROM\s+[\"`\[]?(\w+)[\"`\]]?(?:\s+WHERE\s+(.*))?", s, re.I)
         if cm:
             out["writes"].append(cm.group(1))
             if cm.group(2):
                 where(cm.group(2), [cm.group(1)])
-        return out
+        return finish()
     tables = []
     stop = r"(?=\b(?:WHERE|GROUP|ORDER|LIMIT|JOIN|LEFT|RIGHT|INNER|OUTER|CROSS|FULL|NATURAL|UNION|HAVING|ON)\b|\)|$)"
     items = [x for fm in re.finditer(r"\bFROM\s+(.+?)" + stop, s, re.I) for x in fm.group(1).split(",")]
@@ -209,7 +365,7 @@ def parse_sql(sql: str, params: list | None = None) -> dict | None:
     wm = re.search(r"\bWHERE\b(.*)$", s, re.I)
     if wm and tables:
         where(wm.group(1), tables)
-    return out
+    return finish()
 
 
 # ---------------------------------------------------------------------------- Python
@@ -245,6 +401,174 @@ def _src(node: ast.AST, limit: int = 160) -> str:
     except Exception:                                   # unparse cannot fail on parsed code, but never break a run
         return ""
     return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+def _without_literals(node: ast.AST, limit: int, lookups: bool) -> str:
+    """The expression as text with its string literals replaced. Dictionary keys stay; with ``lookups`` the
+    key of a subscript (``request.form["password"]``) and of a ``.get("name")`` lookup stay as well."""
+    node = copy.deepcopy(node)                          # the indexed tree is read again later
+    keep = {id(k) for d in ast.walk(node) if isinstance(d, ast.Dict) for k in d.keys if k is not None}
+    if lookups:
+        for x in ast.walk(node):
+            key = None
+            if isinstance(x, ast.Subscript):
+                key = x.slice
+            elif isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr == "get" and x.args \
+                    and not _dotted(x.func).startswith(HTTP_ROOTS):
+                key = x.args[0]                         # requests.get("https://…") is a request, not a lookup
+            if key is not None and _lit(key) is not None and LOOKUP_KEY.match(_lit(key)):
+                keep.add(id(key))
+    for c in ast.walk(node):
+        if isinstance(c, ast.Constant) and isinstance(c.value, (str, bytes)) and id(c) not in keep:
+            c.value = NOT_COPIED
+    return _src(node, limit)                            # hidden before cutting, so no half literal is left
+
+
+def _test_src(node: ast.AST, limit: int = 160) -> str:
+    """A condition, or the expression of a ``raise``, as text. When it names something secret, none of its
+    string literals is copied (compared, passed to a call, a default); only lookup keys stay."""
+    text = _src(node, 100_000)
+    if not (SECRET_WORD.search(text) or SECRET_TEXT.search(text)):
+        return _without_secret_values(node, limit)
+    return _without_literals(node, limit, True)
+
+
+def _safe_src(node: ast.AST, limit: int = 160, name: str = "") -> str:
+    """A call or expression as text. When it (or the variable ``name`` it is assigned to) names something
+    secret, its string literals are not copied; dictionary keys and keyword names stay, so the shape is readable."""
+    hint = name + " " + _src(node, 100_000)
+    if not (SECRET_WORD.search(hint) or SECRET_TEXT.search(hint)):
+        return _without_secret_values(node, limit)
+    return _without_literals(node, limit, False)
+
+
+def _without_secret_values(node: ast.AST, limit: int) -> str:
+    """The expression as text when nothing in it names a secret: a literal that is one by its value (a key
+    pattern, credentials in a URL, a webhook address) is still not copied."""
+    hits = [c for c in ast.walk(node) if isinstance(c, ast.Constant) and isinstance(c.value, (str, bytes))
+            and _value_hidden(c.value) is not None]
+    if not hits:
+        return _src(node, limit)
+    node = copy.deepcopy(node)                          # the indexed tree is read again later
+    for c in ast.walk(node):
+        if isinstance(c, ast.Constant) and isinstance(c.value, (str, bytes)):
+            c.value = _value_hidden(c.value) or c.value
+    return _src(node, limit)                            # hidden before cutting, so no half literal is left
+
+
+def _status(node: ast.AST | None) -> int:
+    """401 or 403 when the expression is that status (``403``, ``HTTPStatus.FORBIDDEN``,
+    ``status.HTTP_401_UNAUTHORIZED``), else 0."""
+    if isinstance(node, ast.Constant) and type(node.value) is int and node.value in (401, 403):
+        return node.value
+    if isinstance(node, (ast.Attribute, ast.Name)):
+        word = _name(node)
+        if word in ("FORBIDDEN", "HTTP_403_FORBIDDEN"):
+            return 403
+        if word in ("UNAUTHORIZED", "HTTP_401_UNAUTHORIZED"):
+            return 401
+    return 0
+
+
+def _call_status(call: ast.Call, position: int | None, keywords: tuple[str, ...]) -> int:
+    if position is not None and len(call.args) > position and _status(call.args[position]):
+        return _status(call.args[position])
+    return next((_status(k.value) for k in call.keywords if k.arg in keywords and _status(k.value)), 0)
+
+
+# exceptions and responses that are a 401/403 by their name (werkzeug, Django, Django REST framework)
+REFUSAL_NAMES = {"Forbidden": 403, "Unauthorized": 401, "PermissionDenied": 403, "NotAuthenticated": 401,
+                 "HttpResponseForbidden": 403}
+RESPONSE_FUNCS = {"make_response", "Response", "JSONResponse", "HttpResponse", "PlainTextResponse", "HTMLResponse"}
+STATUS_KEYWORDS = ("status_code", "status", "code")
+
+
+def _refusal_call(call: ast.Call) -> str:
+    code = _call_status(call, 0, STATUS_KEYWORDS) if _name(call.func) == "abort" else 0
+    return f"abort({code})" if code else ""
+
+
+def _refusal(st: ast.AST) -> str:
+    """How a statement refuses the request with 401 or 403 (``abort(403)``, ``raise HTTPException(403)``,
+    ``return with status 403``), or '' when it does not."""
+    value = getattr(st, "value", None)
+    if isinstance(st, (ast.Expr, ast.Return)) and isinstance(value, ast.Call) and _refusal_call(value):
+        return _refusal_call(value)
+    if isinstance(st, ast.Raise) and st.exc is not None:
+        name = _name(st.exc)
+        if name in REFUSAL_NAMES:
+            return f"raise {name}"
+        if isinstance(st.exc, ast.Call):
+            code = _call_status(st.exc, 0 if name.endswith(("HTTPException", "HTTPError")) else None, STATUS_KEYWORDS)
+            return f"raise {name}({code})" if code else ""
+    if isinstance(st, ast.Return) and value is not None:
+        if isinstance(value, ast.Tuple) and len(value.elts) >= 2 and _status(value.elts[1]):
+            return f"return with status {_status(value.elts[1])}"
+        if isinstance(value, ast.Call):
+            name = _name(value.func)
+            code = REFUSAL_NAMES.get(name) or _call_status(value, 1 if name in RESPONSE_FUNCS else None, STATUS_KEYWORDS[:2])
+            return f"return with status {code}" if code else ""
+    return ""
+
+
+def _own_expressions(st: ast.AST) -> list[ast.AST]:
+    """The expressions written on a statement itself: the test of an ``if``, not the statements under it."""
+    out = []
+    for _, value in ast.iter_fields(st):
+        for v in value if isinstance(value, list) else [value]:
+            if isinstance(v, ast.expr):
+                out.append(v)
+            elif isinstance(v, ast.withitem):
+                out.append(v.context_expr)
+    return out
+
+
+def _rebound(func: ast.AST) -> set[str]:
+    """Names a handler binds itself: its parameters (except one filled by ``Depends(...)``) and everything it
+    assigns to. ``current_user = load(uid)`` is then a record, not the signed-in user; ``session[...] = x``
+    is listed as ``session[]``."""
+    names: set[str] = set()
+    args = getattr(func, "args", None)
+    if args is not None:
+        positional = args.posonlyargs + args.args
+        defaults = [None] * (len(positional) - len(args.defaults)) + list(args.defaults)
+        for a, d in list(zip(positional, defaults)) + list(zip(args.kwonlyargs, args.kw_defaults)):
+            if not (isinstance(d, ast.Call) and _name(d.func) in ("Depends", "Security")):
+                names.add(a.arg)
+
+    def bind(target: ast.AST) -> None:
+        if isinstance(target, (ast.Tuple, ast.List)):
+            for el in target.elts:
+                bind(el)
+        elif isinstance(target, ast.Starred):
+            bind(target.value)
+        elif isinstance(target, ast.Subscript):
+            names.add(_dotted(target.value) + "[]")
+        elif _dotted(target):
+            names.add(_dotted(target))
+    for n in ast.walk(func):
+        if isinstance(n, ast.Assign):
+            for t in n.targets:
+                bind(t)
+        elif isinstance(n, (ast.AnnAssign, ast.AugAssign, ast.NamedExpr, ast.For, ast.AsyncFor)):
+            bind(n.target)
+        elif isinstance(n, ast.withitem) and n.optional_vars is not None:
+            bind(n.optional_vars)
+    return names
+
+
+def _can_leave(st: ast.AST) -> bool:
+    """Whether a statement holds a ``return``, a ``raise`` or an ``abort(...)`` call of its own (nested
+    functions are not entered)."""
+    stack = [st]
+    while stack:
+        n = stack.pop()
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+            continue
+        if isinstance(n, (ast.Return, ast.Raise)) or (isinstance(n, ast.Call) and _name(n.func) == "abort"):
+            return True
+        stack.extend(ast.iter_child_nodes(n))
+    return False
 
 
 def _strings(node: ast.AST) -> list[str]:
@@ -303,7 +627,7 @@ class PyIndex:
             for node in tree.body:
                 if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
                     env = self._env_in(node.value)
-                    consts[node.targets[0].id] = {"line": node.lineno, "env": env, "expr": _src(node.value, 80)}
+                    consts[node.targets[0].id] = {"line": node.lineno, "env": env, "expr": _safe_src(node.value, 80, node.targets[0].id)}
             self.consts[path] = consts
 
     def module_file(self, module: str, importer: str, level: int) -> str:
@@ -404,7 +728,96 @@ class PyIndex:
                 out["evidence"].append({**ev, "from_name": True})
             elif name not in QUIET_DECOS:
                 out["unread"].append(ev)
+        # A check written as the handler's own top-level statement: `if session.get("role") != "x": abort(403)`.
+        # Only that one shape names a user type. Any other condition that stops with 401/403 is listed in
+        # `inline_checks` without a role, because the user type it admits was not derived. The same holds
+        # once an earlier top-level statement can leave the handler (`if request.method == "GET": return …`):
+        # the check then guards only part of the route, so it does not name who may open it.
+        # A refusal is `abort(401/403)` in any spelling, a raised HTTPException (or Forbidden, Unauthorized …)
+        # with that status, or a returned response with it. Every refusal anywhere in the handler body that
+        # did not name a user type is listed: nested under another `if`, in a `try` or a loop, after other
+        # statements of the branch, or inside an expression (`ok or abort(403)`).
+        out["inline_checks"] = []
+        rebound = _rebound(node)
+        left = False
+        taken: set[int] = set()
+        for st in getattr(node, "body", []):
+            first = st.body[0] if isinstance(st, ast.If) and st.body else None
+            how = _refusal(first) if first is not None else ""
+            if not how:
+                left = left or _can_leave(st)
+                continue
+            taken.add(id(first))
+            ev = {"file": file, "line": st.lineno, "inline": True, "text": f"if {_test_src(st.test, 100)}: {how}"}
+            roles = self._inline_roles(st.test, rebound) if not st.orelse and not out["roles"] and not left else []
+            if roles:
+                out["roles"] += roles
+                out["evidence"].append(ev)
+            else:
+                out["inline_checks"].append(ev)
+            left = left or any(_can_leave(x) for x in st.orelse)
+
+        def record(line: int, text: str) -> None:
+            if not any(c["line"] == line and c["text"] == text for c in out["inline_checks"]):
+                out["inline_checks"].append({"file": file, "line": line, "inline": True, "text": text})
+
+        def visit(stmts: list, under: tuple | None) -> None:
+            """``under``: the nearest ``if`` around the statements and whether they are its else branch."""
+            for st in stmts:
+                if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    continue
+                how = "" if id(st) in taken else _refusal(st)
+                if how and under:
+                    test = _test_src(under[0].test, 100)
+                    record(st.lineno if under[1] else under[0].lineno, f"if {f'not ({test})' if under[1] else test}: {how}")
+                elif how:
+                    record(st.lineno, how)
+                elif id(st) not in taken:
+                    for expr in _own_expressions(st):       # `allowed or abort(403)`, `x = a if ok else abort(401)`
+                        if any(isinstance(c, ast.Call) and _refusal_call(c) for c in ast.walk(expr)):
+                            record(st.lineno, _test_src(expr, 100))
+                if isinstance(st, ast.If):
+                    visit(st.body, (st, False))
+                    visit(st.orelse, (st, True))
+                    continue
+                for name in ("body", "orelse", "finalbody"):
+                    visit(getattr(st, name, None) or [], under)
+                for part in list(getattr(st, "handlers", None) or []) + list(getattr(st, "cases", None) or []):
+                    visit(part.body, under)
+        visit(getattr(node, "body", []), None)
+        out["inline_checks"].sort(key=lambda c: c["line"])
         return out
+
+    @staticmethod
+    def _inline_roles(test: ast.AST, rebound: set[str] = frozenset()) -> list[str]:
+        """Roles admitted by ``<role> != "x"`` or ``<role> not in ("x", "y")``, the only shapes that are read.
+        ``rebound``: names the handler assigns itself; a role read from one of them is not the signed-in user's."""
+        if not isinstance(test, ast.Compare) or len(test.ops) != 1:
+            return []
+        left, right = test.left, test.comparators[0]
+        if isinstance(left, ast.Attribute):
+            base, parts = left.value, []
+            while isinstance(base, ast.Attribute):          # a plain dotted name only: `find_user().role` is not one
+                parts.append(base.attr)
+                base = base.value
+            dotted = ".".join([base.id] + parts[::-1]) if isinstance(base, ast.Name) else ""
+            named = left.attr == "role" and dotted in SIGNED_IN_USER and dotted not in rebound and base.id not in rebound
+        elif isinstance(left, ast.Subscript):
+            named = _dotted(left.value) == "session" and _lit(left.slice) == "role"
+        else:
+            named = isinstance(left, ast.Call) and _dotted(left.func) == "session.get" and len(left.args) == 1 \
+                and not left.keywords and _lit(left.args[0]) == "role"
+        if not named or (_dotted(left.value if not isinstance(left, ast.Call) else left.func.value) == "session"
+                         and rebound & {"session", "session[]"}):
+            return []
+        if isinstance(test.ops[0], ast.NotEq) and _lit(right) is not None:
+            roles = [_lit(right)]
+        elif isinstance(test.ops[0], ast.NotIn) and isinstance(right, (ast.List, ast.Tuple, ast.Set)) and right.elts \
+                and all(_lit(e) is not None for e in right.elts):
+            roles = list(dict.fromkeys(_lit(e) for e in right.elts))
+        else:
+            return []
+        return roles if all(r.strip() for r in roles) else []      # `!= ""` names no user type
 
     # ------------------------------------------------------------ effects
     def effects(self, file: str, node: ast.AST, max_depth: int = 4) -> list[dict]:
@@ -423,7 +836,7 @@ class PyIndex:
                 c = conds
                 if isinstance(n, (ast.If, ast.IfExp)) and child is not n.test:
                     body = n.body if isinstance(n.body, list) else [n.body]
-                    test = _src(n.test, 120)
+                    test = _test_src(n.test, 120)
                     c = conds + [test if any(child is b for b in body) else f"not ({test})"]
                 found[id(child)] = c
                 visit(child, c)
@@ -470,7 +883,7 @@ class PyIndex:
 
         def dir_of(expr: ast.AST) -> dict:
             """The module-level folder variable and literal file name an expression is built from."""
-            info = {"expr": _src(expr, 100)}
+            info = {"expr": _safe_src(expr, 100)}
             for n in ast.walk(expr):
                 c = self.resolve_const(file, n)
                 if c and "dir" not in info:
@@ -479,7 +892,8 @@ class PyIndex:
                     env = self.consts[c[0]][c[1]].get("env")
                     if env:
                         info["dir_env"] = env
-                if _lit(n) and re.search(r"\.\w{2,5}$", _lit(n)) and "name" not in info:
+                if _lit(n) and re.search(r"\.\w{2,5}$", _lit(n)) and "name" not in info and not SECRET_WORD.search(_lit(n)) \
+                        and _value_hidden(_lit(n)) is None:
                     info["name"] = _lit(n)
             return info
 
@@ -495,6 +909,8 @@ class PyIndex:
                 (names if stores else files)[n.targets[0].id] = up
 
         handled_sql: set[int] = set()
+        # the constant pieces of an f-string: one is listed as a statement only when a table was read from it
+        pieces = {id(v) for n in body_nodes if isinstance(n, ast.JoinedStr) for v in n.values}
         for n in body_nodes:
             if isinstance(n, ast.If) and n is not node:
                 outcome = []
@@ -503,19 +919,19 @@ class PyIndex:
                     if call is not None:
                         cn = _name(call.func)
                         if cn == "flash" and call.args and _lit(call.args[0]):
-                            outcome.append(f'shows the message "{_lit(call.args[0])}"')
-                        elif cn == "abort" and call.args:
-                            outcome.append(f"stops with {_src(call, 60)}")
+                            outcome.append(f'shows the message "{_shown_text(_lit(call.args[0]))}"')
+                        elif cn == "abort" and (call.args or call.keywords):
+                            outcome.append(f"stops with {_test_src(call, 60)}")
                         elif cn == "redirect":
                             outcome.append("redirects" + self._redirect_text(call))
                         elif cn in RENDER_FUNCS:
                             tpl = next((_lit(a) for a in call.args if _lit(a)), "")
                             outcome.append(f"shows {tpl}" if tpl else "renders a page")
                     elif isinstance(st, ast.Raise):
-                        outcome.append("raises " + (_src(st.exc, 60) if st.exc else "again"))
+                        outcome.append("raises " + (_test_src(st.exc, 60) if st.exc else "again"))
                     elif isinstance(st, ast.Return) and st.value is None:
                         outcome.append("returns early")
-                add("branch", n, test=_src(n.test), outcome="; ".join(outcome), has_else=bool(n.orelse))
+                add("branch", n, test=_test_src(n.test), outcome="; ".join(outcome), has_else=bool(n.orelse))
             elif isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
                 c = self.resolve_const(file, n)
                 if c and self.consts[c[0]][c[1]].get("env"):
@@ -531,10 +947,23 @@ class PyIndex:
             elif isinstance(n, ast.JoinedStr):
                 head = "".join(v.value for v in n.values if isinstance(v, ast.Constant) and isinstance(v.value, str))
                 if SQL_START.match(head):
-                    add("sql_dynamic", n, text=_src(n, 120))
+                    # The quotes are paired on the statement itself, not on the escaped Python source of the
+                    # f-string, and the inserted expressions are put back after the literals are hidden.
+                    holes: list[str] = []
+                    raw = []
+                    for v in n.values:
+                        if isinstance(v, ast.Constant) and isinstance(v.value, str):
+                            raw.append(v.value.replace("\x00", " "))
+                        else:
+                            raw.append(f"\x00{len(holes)}\x00")
+                            holes.append("{" + _test_src(v.value if isinstance(v, ast.FormattedValue) else v, 60) + "}")
+                    text = " ".join(_hide_quoted("".join(raw)).split())
+                    text = "f'" + re.sub("\x00(\\d+)\x00", lambda m: holes[int(m.group(1))], text) + "'"
+                    add("sql_dynamic", n, text=text if len(text) <= 120 else text[:119] + "…",
+                        verb=SQL_START.match(head).group(1).upper().split()[0])
             elif isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in handled_sql and SQL_START.match(n.value):
                 parsed = parse_sql(n.value)
-                if parsed:
+                if parsed and (id(n) not in pieces or parsed["reads"] or parsed["writes"] or parsed["creates"]):
                     add("sql", n, **parsed)
             fa = field_access(n)
             if fa:
@@ -576,22 +1005,22 @@ class PyIndex:
                 if tpl:
                     add("render", n, template=tpl)
                 elif fname == "render_template":
-                    add("render_dynamic", n, text=_src(n, 100))
+                    add("render_dynamic", n, text=_safe_src(n, 100))
             elif fname == "redirect":
                 target = self._redirect_target(n)
                 if target:
                     add("redirect", n, **target)
             elif fname == "flash" and first is not None and _lit(first):
-                add("message", n, text=_lit(first), how="flash")
+                add("message", n, text=_shown_text(_lit(first)), how="flash")
             elif fname == "abort":
                 msg = next((_lit(a) for a in n.args[1:] if _lit(a)), None) or \
                     next((_lit(k.value) for k in n.keywords if k.arg in ("description", "message", "detail") and _lit(k.value)), None)
                 if msg:
-                    add("message", n, text=msg, how=f"abort({_src(first, 10) if first is not None else ''})")
+                    add("message", n, text=_shown_text(msg), how=f"abort({_test_src(first, 24) if first is not None else ''})")
             elif fname == "HTTPException":
                 msg = next((_lit(k.value) for k in n.keywords if k.arg == "detail" and _lit(k.value)), None)
                 if msg:
-                    add("message", n, text=msg, how="HTTPException")
+                    add("message", n, text=_shown_text(msg), how="HTTPException")
             if isinstance(n.func, ast.Attribute) and n.func.attr == "save" and n.args:
                 up = upload_in(n.func.value)
                 add("file", n, op="store", upload=up, **dir_of(n.args[0]))
@@ -603,22 +1032,22 @@ class PyIndex:
                 add("file", n, op="write", upload="", **dir_of(n.func.value))
             elif fname in ("send_from_directory", "send_file", "FileResponse", "sendfile") and n.args:
                 info = dir_of(ast.Tuple(elts=list(n.args[:2]), ctx=ast.Load()))
-                info["expr"] = _src(n, 100)
+                info["expr"] = _safe_src(n, 100)
                 add("file", n, op="serve", upload="", **info)
             elif dotted in ("os.remove", "os.unlink", "shutil.rmtree") and n.args:
                 add("file", n, op="delete", upload="", **dir_of(n.args[0]))
             elif fname == "unlink" and isinstance(n.func, ast.Attribute):
                 add("file", n, op="delete", upload="", **dir_of(n.func.value))
             if dotted.startswith(HTTP_ROOTS) or fname == "urlopen":
-                add("external", n, what="HTTP request", text=_src(n, 100))
+                add("external", n, what="HTTP request", text=_safe_src(n, 100))
             elif fname in STORAGE_METHODS:
-                add("external", n, what="external storage", text=_src(n, 100))
+                add("external", n, what="external storage", text=_safe_src(n, 100))
             elif fname in MAIL_METHODS or dotted.startswith("smtplib."):
-                add("external", n, what="e-mail", text=_src(n, 100))
+                add("external", n, what="e-mail", text=_safe_src(n, 100))
             elif fname in BACKGROUND_METHODS and isinstance(n.func, ast.Attribute):
-                add("background", n, text=_src(n, 100))
+                add("background", n, text=_safe_src(n, 100))
             elif fname == "Thread" and any(k.arg == "target" for k in n.keywords):
-                add("background", n, text=_src(n, 100))
+                add("background", n, text=_safe_src(n, 100))
             target = self.resolve_call(file, n.func)
             if target and target != (file, getattr(node, "name", "")):
                 tfile, tname = target
@@ -658,7 +1087,7 @@ class PyIndex:
             if isinstance(n, ast.Call) and _name(n.func) in ("url_for", "reverse") and n.args and _lit(n.args[0]):
                 return {"endpoint": _lit(n.args[0]).rsplit(".", 1)[-1]}
         if call.args and _lit(call.args[0]) and _lit(call.args[0]).startswith("/"):
-            return {"path": _lit(call.args[0])}
+            return {"path": _shown_path(_lit(call.args[0]))}
         return None
 
     def _redirect_text(self, call: ast.Call) -> str:

@@ -1,16 +1,22 @@
 {
  "generator": "HandOff247",
- "version": "0.6.0",
+ "version": "1.0.0",
  "generated": "2026-11-14",
  "project": {
   "name": "Newsroom",
   "git": {
-   "head": "3cdb94f",
-   "head_full": "3cdb94fd05499d90188ad972e4bc3ec57e5b1579",
+   "head": "ca14c16",
+   "head_full": "ca14c166ed1979cbee310cd345bfc68073d98828",
    "branch": "main",
    "remote": "https://github.com/unkkyuist/HandOff247.git",
-   "commits": [],
-   "uncommitted": 1,
+   "commits": [
+    {
+     "sha": "f0caf56",
+     "date": "2026-11-14",
+     "subject": "v0.6.0: the application from its users' side, and an MCP server that briefs an agent on the whole project"
+    }
+   ],
+   "uncommitted": 0,
    "subdir": "tests/fixtures/newsroom"
   }
  },
@@ -773,6 +779,7 @@
   ],
   "modes": [],
   "tables": [],
+  "vendored_tables": [],
   "routes": [
    {
     "verb": "GET",
@@ -781,7 +788,8 @@
     "line": 18,
     "forwards_to": "",
     "modes": [],
-    "handler": "home"
+    "handler": "home",
+    "id": "GET /"
    },
    {
     "verb": "GET",
@@ -790,7 +798,8 @@
     "line": 24,
     "forwards_to": "",
     "modes": [],
-    "handler": "article"
+    "handler": "article",
+    "id": "GET /articles/<int:article_id>"
    },
    {
     "verb": "GET",
@@ -799,7 +808,8 @@
     "line": 32,
     "forwards_to": "",
     "modes": [],
-    "handler": "uploaded"
+    "handler": "uploaded",
+    "id": "GET /uploads/<path:name>"
    },
    {
     "verb": "GET",
@@ -808,7 +818,8 @@
     "line": 37,
     "forwards_to": "",
     "modes": [],
-    "handler": "published_list"
+    "handler": "published_list",
+    "id": "GET /published.csv"
    },
    {
     "verb": "GET,POST",
@@ -817,7 +828,8 @@
     "line": 42,
     "forwards_to": "",
     "modes": [],
-    "handler": "login"
+    "handler": "login",
+    "id": "GET,POST /login"
    },
    {
     "verb": "GET",
@@ -826,7 +838,8 @@
     "line": 57,
     "forwards_to": "",
     "modes": [],
-    "handler": "desk"
+    "handler": "desk",
+    "id": "GET /desk"
    },
    {
     "verb": "GET,POST",
@@ -835,7 +848,8 @@
     "line": 63,
     "forwards_to": "",
     "modes": [],
-    "handler": "new_article"
+    "handler": "new_article",
+    "id": "GET,POST /desk/new"
    },
    {
     "verb": "POST",
@@ -844,7 +858,8 @@
     "line": 75,
     "forwards_to": "",
     "modes": [],
-    "handler": "submit"
+    "handler": "submit",
+    "id": "POST /desk/<int:article_id>/submit"
    },
    {
     "verb": "GET",
@@ -853,7 +868,8 @@
     "line": 89,
     "forwards_to": "",
     "modes": [],
-    "handler": "review_queue"
+    "handler": "review_queue",
+    "id": "GET /review"
    },
    {
     "verb": "GET",
@@ -862,7 +878,8 @@
     "line": 95,
     "forwards_to": "",
     "modes": [],
-    "handler": "review_detail"
+    "handler": "review_detail",
+    "id": "GET /review/<int:article_id>"
    },
    {
     "verb": "POST",
@@ -871,7 +888,8 @@
     "line": 101,
     "forwards_to": "",
     "modes": [],
-    "handler": "publish"
+    "handler": "publish",
+    "id": "POST /review/<int:article_id>/publish"
    },
    {
     "verb": "POST",
@@ -880,7 +898,8 @@
     "line": 116,
     "forwards_to": "",
     "modes": [],
-    "handler": "send_back"
+    "handler": "send_back",
+    "id": "POST /review/<int:article_id>/return"
    },
    {
     "verb": "GET",
@@ -889,7 +908,8 @@
     "line": 125,
     "forwards_to": "",
     "modes": [],
-    "handler": "preview"
+    "handler": "preview",
+    "id": "GET /preview/<int:article_id>"
    }
   ],
   "static": [],
@@ -948,7 +968,7 @@
      {
       "file": "app.py",
       "line": 11,
-      "default": "dev"
+      "default": "[value not copied]"
      }
     ],
     "writes": [],
@@ -1147,7 +1167,8 @@
       "upload:cover"
      ],
      "calls": [],
-     "kind": "page"
+     "kind": "page",
+     "access_not_derived": []
     },
     {
      "id": "templates/base.html",
@@ -1181,7 +1202,8 @@
       "static/paper.png"
      ],
      "calls": [],
-     "kind": "layout"
+     "kind": "layout",
+     "access_not_derived": []
     },
     {
      "id": "templates/desk.html",
@@ -1210,7 +1232,8 @@
      ],
      "assets": [],
      "calls": [],
-     "kind": "page"
+     "kind": "page",
+     "access_not_derived": []
     },
     {
      "id": "templates/edit.html",
@@ -1237,7 +1260,8 @@
      ],
      "assets": [],
      "calls": [],
-     "kind": "page"
+     "kind": "page",
+     "access_not_derived": []
     },
     {
      "id": "templates/home.html",
@@ -1263,7 +1287,8 @@
       "generated:published.csv"
      ],
      "calls": [],
-     "kind": "page"
+     "kind": "page",
+     "access_not_derived": []
     },
     {
      "id": "templates/login.html",
@@ -1286,7 +1311,8 @@
      ],
      "assets": [],
      "calls": [],
-     "kind": "page"
+     "kind": "page",
+     "access_not_derived": []
     },
     {
      "id": "templates/review.html",
@@ -1310,7 +1336,8 @@
      ],
      "assets": [],
      "calls": [],
-     "kind": "page"
+     "kind": "page",
+     "access_not_derived": []
     },
     {
      "id": "templates/review_detail.html",
@@ -1338,7 +1365,8 @@
       "upload:cover"
      ],
      "calls": [],
-     "kind": "page"
+     "kind": "page",
+     "access_not_derived": []
     }
    ],
    "terms": [
@@ -1982,6 +2010,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [
       {
@@ -2086,6 +2115,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [
       {
@@ -2193,6 +2223,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [],
      "redirects": [],
@@ -2244,6 +2275,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [],
      "redirects": [],
@@ -2296,6 +2328,7 @@
      "signed_in": false,
      "access_evidence": [],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [
       {
@@ -2490,6 +2523,7 @@
       }
      ],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [
       {
@@ -2699,6 +2733,7 @@
       }
      ],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [
       {
@@ -3104,6 +3139,7 @@
       }
      ],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [],
      "redirects": [
@@ -3410,6 +3446,7 @@
       }
      ],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [
       {
@@ -3614,6 +3651,7 @@
       }
      ],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [
       {
@@ -3812,6 +3850,7 @@
       }
      ],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [],
      "redirects": [
@@ -4231,6 +4270,7 @@
       }
      ],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [],
      "redirects": [
@@ -4474,6 +4514,7 @@
       }
      ],
      "unread_decorators": [],
+     "inline_checks": [],
      "analysed": true,
      "renders": [
       {
@@ -5531,18 +5572,22 @@
     "remotes": [
      "origin"
     ],
-    "uncommitted": 1,
-    "uncommitted_files": [
-     {
-      "state": "??",
-      "path": "tests/fixtures/newsroom/"
-     }
-    ],
+    "uncommitted": 0,
+    "uncommitted_files": [],
     "unpushed": [],
     "stashes": 0,
     "shallow": false,
-    "authors": [],
-    "commits": 0
+    "authors": [
+     {
+      "name": "R B",
+      "commits": 1,
+      "last": "2026-11-14",
+      "first": "2026-11-14"
+     }
+    ],
+    "commits": 1,
+    "first_commit": "2026-11-14",
+    "last_commit": "2026-11-14"
    },
    "local_only": [],
    "prerequisites": [],
@@ -5594,8 +5639,8 @@
    {
     "key": "committed",
     "label": "Everything is committed",
-    "state": "todo",
-    "detail": "1 uncommitted change(s)"
+    "state": "ok",
+    "detail": "clean work tree"
    },
    {
     "key": "pushed",

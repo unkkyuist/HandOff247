@@ -49,13 +49,15 @@ def analyze_markdown(f: FileInfo, facts: list[Fact]) -> None:
             para.append(s)
     if para and not first_para:
         first_para = " ".join(para)
-    clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", first_para)
+    # only 300 characters are kept; cutting first keeps the link pattern from rescanning a huge paragraph
+    clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", first_para[:2000])
     clean = re.sub(r"[*_`]{1,3}", "", clean)
     if clean:
         f.summary, f.summary_source = first_sentence(clean, 300), "first paragraph"
     elif title:
         f.summary, f.summary_source = title, "title"
-    for m in re.finditer(r"(?<!!)\[[^\]]*\]\(([^)\s#]+)(?:#[^)]*)?\)", text):
+    # the label length is bounded so a run of unclosed '[' cannot make the scan quadratic
+    for m in re.finditer(r"(?<!!)\[[^\]]{0,500}\]\(([^)\s#]+)(?:#[^)]*)?\)", text):
         target = m.group(1)
         if not re.match(r"[a-z]+:", target):
             f.imports.append((target, text.count("\n", 0, m.start()) + 1))

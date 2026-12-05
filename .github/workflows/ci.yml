@@ -20,6 +20,8 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - name: Document HandOff247 itself
         run: python -m handoff247 build . -o handoff/self --date 2026-01-01
+      - name: Standard report only
+        run: python -m handoff247 report tests/fixtures/newsroom -o handoff/report --date 2026-01-01
       - name: One-step run on a folder of projects
         run: python -m handoff247 tests/fixtures --workspace -o handoff/all --date 2026-01-01
   action:
@@ -30,4 +32,4 @@ jobs:
         with:
           path: tests/fixtures/mini
           output: handoff/mini
-      - run: test -f handoff/mini/README.md && test -f handoff/mini/index.html
+      - run: test -f handoff/mini/README.md && test -f handoff/mini/index.html && test -f handoff/mini/report.html

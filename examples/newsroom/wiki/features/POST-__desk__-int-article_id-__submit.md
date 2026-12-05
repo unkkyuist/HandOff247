@@ -63,7 +63,7 @@ In the order of the handler. A step that starts with *when* only runs under that
 
 1. author: button "Send for review" on templates/desk.html, shown when `a.status == 'draft'` — [templates/desk.html:16](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/desk.html#L16)
 2. the route lets through role author (@require_role('author')) — [app.py:74](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L74)
-3. POST /desk/<int:article_id>/submit runs `submit` — [app.py:75](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L75)
+3. POST /desk/&lt;int:article_id>/submit runs `submit` — [app.py:75](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L75)
 4. *when* `user_id`: reads users — [db.py:25](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/db.py#L25) *(through `require_role → current_user → db.get_user`)*
 5. *when* `user is None`: redirects to GET,POST /login — [auth.py:21](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/auth.py#L21) *(through `require_role`)*
 6. reads articles — [db.py:35](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/db.py#L35) *(through `db.get_article`)*
@@ -119,4 +119,4 @@ Settings, states and outside dependencies this feature depends on.
 
 - hand-overs are derived from a shared column value, not traced row by row
 
-*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points listed under `check`.*
+*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check.*

@@ -1,0 +1,3350 @@
+{
+ "schema": "handoff247.report/1",
+ "generator": "HandOff247",
+ "version": "1.0.0",
+ "generated": "2026-11-14",
+ "title": "Hand-over report: Newsroom",
+ "project": {
+  "name": "Newsroom",
+  "source": "https://github.com/unkkyuist/HandOff247@ca14c16",
+  "commit": "ca14c16",
+  "branch": "main",
+  "notes_file": "examples/newsroom.notes.md"
+ },
+ "summary": {
+  "readiness": {
+   "ready": 10,
+   "total": 13
+  },
+  "findings": {
+   "High": 0,
+   "Medium": 3,
+   "Low": 1
+  },
+  "figures": {
+   "Files": 21,
+   "Lines": 426,
+   "Languages": 3,
+   "Run modes": 0,
+   "Operations": 0,
+   "HTTP routes": 13,
+   "MCP tools": 0,
+   "Settings": 6,
+   "User types": 3,
+   "Screens": 8,
+   "Features": 13,
+   "Data tables": 2
+  }
+ },
+ "findings": [
+  {
+   "id": "HO-03",
+   "priority": "Medium",
+   "title": "No tests were found",
+   "detail": "no test files found",
+   "action": "Say in the notes how a change is checked before it is released.",
+   "section": "3",
+   "where": {
+    "refs": []
+   }
+  },
+  {
+   "id": "HO-12",
+   "priority": "Medium",
+   "title": "Hand-over questions are unanswered",
+   "detail": "1/8 answered: missing Successor checklist, Credentials and accounts, Open work and next steps, Deploy and release, Routine operations, Data and backups, People and contacts",
+   "action": "Answer the open Topic headings in the notes file.",
+   "section": "3",
+   "where": {
+    "refs": []
+   }
+  },
+  {
+   "id": "HO-20",
+   "priority": "Medium",
+   "title": "Credentials have to be handed over outside the repository",
+   "detail": "1 setting(s) have a name that suggests a credential: NEWSROOM_SECRET. Their values are not in this report.",
+   "action": "Hand the values over through a password manager and record where they are kept in the notes.",
+   "section": "9",
+   "where": {
+    "refs": []
+   }
+  },
+  {
+   "id": "HO-04",
+   "priority": "Low",
+   "title": "No license file",
+   "detail": "no LICENSE file",
+   "action": "Add a LICENSE file, or say in the notes who may use the code.",
+   "section": "3",
+   "where": {
+    "refs": []
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "summary",
+   "number": "1",
+   "title": "Summary",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "note",
+     "heading": "Project",
+     "text": "A small publishing application that exists only as a test fixture for HandOff247 (`tests/fixtures/newsroom`). Authors write articles and upload a cover image, editors review and publish them, and readers see the published articles on the front page. It is not deployed anywhere; the notes below are example text."
+    },
+    {
+     "type": "text",
+     "text": "The README says: A small publishing application used as a test fixture: authors write articles and upload a cover image, editors review and publish them, and readers see the published articles on the front page."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "label": "Files",
+       "value": 21
+      },
+      {
+       "label": "Lines",
+       "value": 426
+      },
+      {
+       "label": "Languages",
+       "value": 3
+      },
+      {
+       "label": "HTTP routes",
+       "value": 13
+      },
+      {
+       "label": "Settings",
+       "value": 6
+      },
+      {
+       "label": "User types",
+       "value": 3
+      },
+      {
+       "label": "Screens",
+       "value": 8
+      },
+      {
+       "label": "Features",
+       "value": 13
+      },
+      {
+       "label": "Data tables",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "type": "meter",
+     "label": "Hand-over checklist",
+     "value": 10,
+     "total": 13
+    },
+    {
+     "type": "bars",
+     "title": "Open findings by priority",
+     "unit": "",
+     "items": [
+      {
+       "label": "High",
+       "value": 0
+      },
+      {
+       "label": "Medium",
+       "value": 3
+      },
+      {
+       "label": "Low",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "top-findings",
+     "title": "Findings of high priority",
+     "columns": [
+      {
+       "name": "Id"
+      },
+      {
+       "name": "Finding"
+      },
+      {
+       "name": "Detail"
+      },
+      {
+       "name": "What to do"
+      }
+     ],
+     "rows": [],
+     "empty": "No finding of high priority."
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "number": "2",
+   "title": "Scope and method",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "text": "The report was produced by reading the files of the project folder. Nothing was run, no network request was made and no database was opened. This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "label": "Files read",
+       "value": 21
+      },
+      {
+       "label": "Files not parsed",
+       "value": 3
+      },
+      {
+       "label": "Third-party files kept in the project",
+       "value": 0
+      },
+      {
+       "label": "Commit",
+       "value": "ca14c16"
+      },
+      {
+       "label": "Branch",
+       "value": "main"
+      },
+      {
+       "label": "Notes file",
+       "value": "examples/newsroom.notes.md"
+      }
+     ]
+    },
+    {
+     "type": "bars",
+     "title": "Code by language",
+     "unit": "lines",
+     "items": [
+      {
+       "label": "Python",
+       "value": 248
+      },
+      {
+       "label": "HTML",
+       "value": 129
+      },
+      {
+       "label": "CSS",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "languages",
+     "title": "Languages",
+     "columns": [
+      {
+       "name": "Language"
+      },
+      {
+       "name": "Files",
+       "num": true
+      },
+      {
+       "name": "Lines",
+       "num": true
+      }
+     ],
+     "rows": [
+      [
+       "HTML",
+       8,
+       129
+      ],
+      [
+       "Python",
+       4,
+       248
+      ],
+      [
+       "CSS",
+       1,
+       4
+      ]
+     ],
+     "empty": "No source file in a language the analysers read."
+    },
+    {
+     "type": "table",
+     "id": "skipped",
+     "title": "Files that were not parsed",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Reason"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "static/logo.svg",
+          "line": 0
+         }
+        ]
+       },
+       "binary"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "static/old-banner.png",
+          "line": 0
+         }
+        ]
+       },
+       "binary"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "static/paper.png",
+          "line": 0
+         }
+        ]
+       },
+       "binary"
+      ]
+     ],
+     "empty": "Every file was parsed."
+    }
+   ]
+  },
+  {
+   "id": "readiness",
+   "number": "3",
+   "title": "Hand-over readiness",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "meter",
+     "label": "Checks ready",
+     "value": 10,
+     "total": 13
+    },
+    {
+     "type": "table",
+     "id": "checklist",
+     "title": "Checklist",
+     "columns": [
+      {
+       "name": "State",
+       "facet": true
+      },
+      {
+       "name": "Check"
+      },
+      {
+       "name": "Detail"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The project has a README",
+       "README.md"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "How to start it can be found in the files",
+       "launch scripts, an entry point or run modes were found"
+      ],
+      [
+       {
+        "text": "To do",
+        "tag": true,
+        "sort": 2
+       },
+       "There are tests",
+       "no test files found"
+      ],
+      [
+       {
+        "text": "To do",
+        "tag": true,
+        "sort": 2
+       },
+       "A license file says who may use the code",
+       "no LICENSE file"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The folder is in Git with a remote",
+       "origin"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "Everything is committed",
+       "clean work tree"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "Everything is pushed",
+       "every local commit is on a remote"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "Nothing the program needs exists only on this computer",
+       "no ignored settings or data files"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "No personal folder paths are written into code",
+       "none found"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "No secret-looking values are stored in files",
+       "no key or token patterns matched"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The notes say what the project is",
+       ""
+      ],
+      [
+       {
+        "text": "To do",
+        "tag": true,
+        "sort": 2
+       },
+       "The handover questions are answered",
+       "1/8 answered: missing Successor checklist, Credentials and accounts, Open work and next steps, Deploy and release, Routine operations, Data and backups, People and contacts"
+      ],
+      [
+       {
+        "text": "Ready",
+        "tag": true,
+        "sort": 1
+       },
+       "The most important files have notes",
+       "all have notes"
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "findings",
+     "title": "Findings",
+     "columns": [
+      {
+       "name": "Id"
+      },
+      {
+       "name": "Priority",
+       "facet": true
+      },
+      {
+       "name": "Finding"
+      },
+      {
+       "name": "Detail"
+      },
+      {
+       "name": "What to do"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       "HO-03",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "No tests were found",
+       "no test files found",
+       "Say in the notes how a change is checked before it is released.",
+       {
+        "refs": []
+       }
+      ],
+      [
+       "HO-12",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Hand-over questions are unanswered",
+       "1/8 answered: missing Successor checklist, Credentials and accounts, Open work and next steps, Deploy and release, Routine operations, Data and backups, People and contacts",
+       "Answer the open Topic headings in the notes file.",
+       {
+        "refs": []
+       }
+      ],
+      [
+       "HO-20",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Credentials have to be handed over outside the repository",
+       "1 setting(s) have a name that suggests a credential: NEWSROOM_SECRET. Their values are not in this report.",
+       "Hand the values over through a password manager and record where they are kept in the notes.",
+       {
+        "refs": []
+       }
+      ],
+      [
+       "HO-04",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "No license file",
+       "no LICENSE file",
+       "Add a LICENSE file, or say in the notes who may use the code.",
+       {
+        "refs": []
+       }
+      ]
+     ],
+     "empty": "No open finding."
+    }
+   ]
+  },
+  {
+   "id": "system",
+   "number": "4",
+   "title": "System overview",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "diagram",
+     "name": "system",
+     "title": "System map",
+     "source": "flowchart LR\n  n1[/\"HTTP routes ×13\"/]:::iface\n  classDef entry fill:#fde68a,stroke:#b45309,color:#1f2937\n  classDef launcher fill:#e0e7ff,stroke:#4338ca,color:#1f2937\n  classDef mode fill:#dcfce7,stroke:#15803d,color:#1f2937\n  classDef iface fill:#cffafe,stroke:#0e7490,color:#1f2937\n  classDef table fill:#fce7f3,stroke:#be185d,color:#1f2937\n  classDef hub fill:#f3f4f6,stroke:#6b7280,color:#1f2937,stroke-dasharray:4 3\n  classDef data fill:#fef3c7,stroke:#92400e,color:#1f2937\n  classDef ext fill:#ffffff,stroke:#9ca3af,color:#374151,stroke-dasharray:2 2\n  classDef test fill:#ede9fe,stroke:#6d28d9,color:#1f2937\n  classDef file fill:#ffffff,stroke:#64748b,color:#1f2937\n"
+    },
+    {
+     "type": "table",
+     "id": "starts",
+     "title": "How it starts",
+     "columns": [
+      {
+       "name": "Name"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Exposes"
+      }
+     ],
+     "rows": [
+      [
+       "entry point",
+       "__main__ guard",
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 129
+         }
+        ]
+       },
+       ""
+      ]
+     ],
+     "empty": "No launch script, run mode or entry point was recognised."
+    },
+    {
+     "type": "table",
+     "id": "areas",
+     "title": "Areas",
+     "columns": [
+      {
+       "name": "Area"
+      },
+      {
+       "name": "Files",
+       "num": true
+      },
+      {
+       "name": "Lines",
+       "num": true
+      },
+      {
+       "name": "Note"
+      }
+     ],
+     "rows": [
+      [
+       "(root)",
+       7,
+       277,
+       ""
+      ],
+      [
+       "locales",
+       2,
+       16,
+       ""
+      ],
+      [
+       "static",
+       1,
+       4,
+       ""
+      ],
+      [
+       "templates",
+       8,
+       129,
+       ""
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "reading-order",
+     "title": "Files to read first",
+     "columns": [
+      {
+       "name": "Order",
+       "num": true
+      },
+      {
+       "name": "File"
+      },
+      {
+       "name": "Why"
+      },
+      {
+       "name": "Note or leading comment"
+      }
+     ],
+     "rows": [
+      [
+       1,
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 0
+         }
+        ]
+       },
+       "what the project says about itself",
+       "A small publishing application used as a test fixture: authors write articles and upload a cover image, editors review and publish them, and readers see the published articles on the front page."
+      ]
+     ],
+     "empty": "No reading order could be derived."
+    }
+   ]
+  },
+  {
+   "id": "running",
+   "number": "5",
+   "title": "Running and environment",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "missing",
+     "heading": "Topic: Successor checklist",
+     "text": "First things a successor must do (accounts, machines, deploy steps, scheduled jobs)."
+    },
+    {
+     "type": "table",
+     "id": "launches",
+     "title": "Launch commands",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Runs"
+      }
+     ],
+     "rows": [],
+     "empty": "No launch command was found in scripts or configuration."
+    },
+    {
+     "type": "table",
+     "id": "prerequisites",
+     "title": "Tools and versions the project declares",
+     "columns": [
+      {
+       "name": "Tool"
+      },
+      {
+       "name": "Version"
+      },
+      {
+       "name": "Declared in"
+      }
+     ],
+     "rows": [],
+     "empty": "No tool version is declared."
+    },
+    {
+     "type": "table",
+     "id": "commands",
+     "title": "Command-line tools the scripts start",
+     "columns": [
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Uses",
+       "num": true
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [],
+     "empty": "No well-known command-line tool is started."
+    },
+    {
+     "type": "table",
+     "id": "settings",
+     "title": "Settings (environment variables)",
+     "columns": [
+      {
+       "name": "Name"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Read at"
+      },
+      {
+       "name": "Set at"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "NEWSROOM_COVER_REQUIRED",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 12
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "NEWSROOM_DB",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "db.py",
+          "line": 5
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "NEWSROOM_EXPORTS",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "storage.py",
+          "line": 7
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "NEWSROOM_PORT",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 130
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "NEWSROOM_SECRET",
+        "code": true
+       },
+       "credential by name",
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 11
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "NEWSROOM_UPLOADS",
+        "code": true
+       },
+       "setting",
+       {
+        "refs": [
+         {
+          "file": "storage.py",
+          "line": 6
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ]
+     ],
+     "empty": "No environment variable is read."
+    },
+    {
+     "type": "table",
+     "id": "ports",
+     "title": "Ports",
+     "columns": [
+      {
+       "name": "Port"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Source"
+      }
+     ],
+     "rows": [
+      [
+       5080,
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 130
+         }
+        ]
+       },
+       "NEWSROOM_PORT default"
+      ]
+     ],
+     "empty": "No port number was found."
+    },
+    {
+     "type": "table",
+     "id": "tests",
+     "title": "Tests",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Leading comment"
+      }
+     ],
+     "rows": [],
+     "empty": "No test file was found."
+    },
+    {
+     "type": "missing",
+     "heading": "Topic: Deploy and release",
+     "text": "How a change reaches users: where it runs, who can deploy, the exact steps, how to roll back."
+    },
+    {
+     "type": "table",
+     "id": "ci",
+     "title": "Continuous integration files",
+     "columns": [
+      {
+       "name": "File"
+      }
+     ],
+     "rows": [],
+     "empty": "No CI configuration was found."
+    },
+    {
+     "type": "missing",
+     "heading": "Topic: Routine operations",
+     "text": "What has to be done by hand and how often (daily, monthly, renewals), what to watch, what to do when it breaks."
+    },
+    {
+     "type": "table",
+     "id": "schedules",
+     "title": "Scheduled jobs",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "What"
+      }
+     ],
+     "rows": [],
+     "empty": "No schedule was found in the files."
+    }
+   ]
+  },
+  {
+   "id": "interfaces",
+   "number": "6",
+   "title": "Interfaces",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "routes",
+     "title": "HTTP routes",
+     "columns": [
+      {
+       "name": "Verb",
+       "facet": true
+      },
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Forwards to"
+      },
+      {
+       "name": "In run modes"
+      }
+     ],
+     "rows": [
+      [
+       "GET",
+       {
+        "text": "/",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 18
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "GET",
+       {
+        "text": "/articles/<int:article_id>",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 24
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "GET",
+       {
+        "text": "/uploads/<path:name>",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 32
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "GET",
+       {
+        "text": "/published.csv",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 37
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "GET,POST",
+       {
+        "text": "/login",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 42
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "GET",
+       {
+        "text": "/desk",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 57
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "GET,POST",
+       {
+        "text": "/desk/new",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 63
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "POST",
+       {
+        "text": "/desk/<int:article_id>/submit",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 75
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "GET",
+       {
+        "text": "/review",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 89
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "GET",
+       {
+        "text": "/review/<int:article_id>",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 95
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "POST",
+       {
+        "text": "/review/<int:article_id>/publish",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 101
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "POST",
+       {
+        "text": "/review/<int:article_id>/return",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 116
+         }
+        ]
+       },
+       "",
+       ""
+      ],
+      [
+       "GET",
+       {
+        "text": "/preview/<int:article_id>",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 125
+         }
+        ]
+       },
+       "",
+       ""
+      ]
+     ],
+     "empty": "No HTTP route was found."
+    },
+    {
+     "type": "table",
+     "id": "operations",
+     "title": "Operations",
+     "columns": [
+      {
+       "name": "Table"
+      },
+      {
+       "name": "Operation"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Handler"
+      },
+      {
+       "name": "Calling files",
+       "num": true
+      },
+      {
+       "name": "MCP tools"
+      },
+      {
+       "name": "Note"
+      }
+     ],
+     "rows": [],
+     "empty": "No dispatch table was found."
+    },
+    {
+     "type": "table",
+     "id": "mcp-tools",
+     "title": "MCP tools the project offers",
+     "columns": [
+      {
+       "name": "Tool"
+      },
+      {
+       "name": "Operation"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Description"
+      }
+     ],
+     "rows": [],
+     "empty": "The project defines no MCP tool."
+    },
+    {
+     "type": "table",
+     "id": "mcp-clients",
+     "title": "MCP servers the project connects to",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Server"
+      },
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Run mode"
+      }
+     ],
+     "rows": [],
+     "empty": "No MCP client configuration was found."
+    },
+    {
+     "type": "table",
+     "id": "subcommands",
+     "title": "Subcommands",
+     "columns": [
+      {
+       "name": "Command"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Description"
+      }
+     ],
+     "rows": [],
+     "empty": "No subcommand was found."
+    }
+   ]
+  },
+  {
+   "id": "users",
+   "number": "7",
+   "title": "Users and features",
+   "basis": [
+    "observed",
+    "inferred",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "text": "User types are those of the analysed application: who its code lets do what. They say nothing about who may read this report."
+    },
+    {
+     "type": "diagram",
+     "name": "users",
+     "title": "User types, screens and features",
+     "source": "flowchart LR\n  subgraph g1[\"seen by author, editor, anyone\"]\n    n2[\"article.html\"]:::iface\n  end\n  subgraph g3[\"seen by author\"]\n    n4[\"My desk<br/>desk.html\"]:::iface\n    n5[\"New article<br/>edit.html\"]:::iface\n  end\n  subgraph g6[\"seen by anyone\"]\n    n7[\"Latest articles<br/>home.html\"]:::iface\n    n8[\"Sign in<br/>login.html\"]:::iface\n  end\n  subgraph g9[\"seen by editor\"]\n    n10[\"Review queue<br/>review.html\"]:::iface\n    n11[\"review#95;detail.html\"]:::iface\n  end\n  n12[(\"articles.status = 'in#95;review'\")]:::data\n  n4 -->|\"Send for review\"| n12\n  n13[(\"articles.status = 'draft'\")]:::data\n  n5 -->|\"Save draft\"| n13\n  n14[(\"articles.status = 'published'\")]:::data\n  n11 -->|\"Publish\"| n14\n  n11 -->|\"Send back\"| n13\n  n14 -.->|\"listed on\"| n7\n  n13 -.->|\"tested on\"| n4\n  n12 -.->|\"listed on\"| n10\n  n15[/\"uploaded file cover\"/]:::data\n  n5 -->|\"Cover image\"| n15\n  n15 -->|\"shown on\"| n2\n  n15 -->|\"shown on\"| n7\n  n15 -->|\"shown on\"| n11\n  n16[/\"generated file published.csv\"/]:::data\n  n11 -->|\"Publish\"| n16\n  n16 -->|\"shown on\"| n7\n  classDef entry fill:#fde68a,stroke:#b45309,color:#1f2937\n  classDef launcher fill:#e0e7ff,stroke:#4338ca,color:#1f2937\n  classDef mode fill:#dcfce7,stroke:#15803d,color:#1f2937\n  classDef iface fill:#cffafe,stroke:#0e7490,color:#1f2937\n  classDef table fill:#fce7f3,stroke:#be185d,color:#1f2937\n  classDef hub fill:#f3f4f6,stroke:#6b7280,color:#1f2937,stroke-dasharray:4 3\n  classDef data fill:#fef3c7,stroke:#92400e,color:#1f2937\n  classDef ext fill:#ffffff,stroke:#9ca3af,color:#374151,stroke-dasharray:2 2\n  classDef test fill:#ede9fe,stroke:#6d28d9,color:#1f2937\n  classDef file fill:#ffffff,stroke:#64748b,color:#1f2937\n"
+    },
+    {
+     "type": "table",
+     "id": "user-types",
+     "title": "User types",
+     "columns": [
+      {
+       "name": "User type"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Features",
+       "num": true
+      },
+      {
+       "name": "Screens",
+       "num": true
+      },
+      {
+       "name": "Evidence"
+      },
+      {
+       "name": "Note"
+      }
+     ],
+     "rows": [
+      [
+       "author",
+       "role",
+       4,
+       3,
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 56
+         },
+         {
+          "file": "app.py",
+          "line": 62
+         },
+         {
+          "file": "app.py",
+          "line": 74
+         }
+        ],
+        "more": 2
+       },
+       "Reporters. They mostly ask why an article they sent is not on the front page yet: it is waiting in the editors' queue, or an editor sent it back with a note."
+      ],
+      [
+       "editor",
+       "role",
+       5,
+       3,
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 88
+         },
+         {
+          "file": "app.py",
+          "line": 94
+         },
+         {
+          "file": "app.py",
+          "line": 100
+         }
+        ],
+        "more": 3
+       },
+       "The news desk. They mostly ask about articles that will not publish and about cover images that do not show."
+      ],
+      [
+       "anyone",
+       "anyone",
+       5,
+       3,
+       {
+        "refs": []
+       },
+       ""
+      ]
+     ],
+     "empty": "No user type was derived from the code."
+    },
+    {
+     "type": "table",
+     "id": "features",
+     "title": "Features",
+     "columns": [
+      {
+       "name": "Feature"
+      },
+      {
+       "name": "Handler"
+      },
+      {
+       "name": "Who"
+      },
+      {
+       "name": "Screens"
+      },
+      {
+       "name": "Reads"
+      },
+      {
+       "name": "Writes"
+      },
+      {
+       "name": "Handler followed",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "GET /",
+        "code": true
+       },
+       {
+        "text": "home",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 18
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": [
+         {
+          "file": "templates/home.html",
+          "line": 0
+         }
+        ]
+       },
+       "articles",
+       "",
+       "yes"
+      ],
+      [
+       {
+        "text": "GET /articles/<int:article_id>",
+        "code": true
+       },
+       {
+        "text": "article",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 24
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": [
+         {
+          "file": "templates/article.html",
+          "line": 0
+         }
+        ]
+       },
+       "articles",
+       "",
+       "yes"
+      ],
+      [
+       {
+        "text": "GET /uploads/<path:name>",
+        "code": true
+       },
+       {
+        "text": "uploaded",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 32
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": []
+       },
+       "",
+       "",
+       "yes"
+      ],
+      [
+       {
+        "text": "GET /published.csv",
+        "code": true
+       },
+       {
+        "text": "published_list",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 37
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": []
+       },
+       "",
+       "",
+       "yes"
+      ],
+      [
+       {
+        "text": "GET,POST /login",
+        "code": true
+       },
+       {
+        "text": "login",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 42
+         }
+        ]
+       },
+       "anyone",
+       {
+        "refs": [
+         {
+          "file": "templates/login.html",
+          "line": 0
+         }
+        ]
+       },
+       "users",
+       "",
+       "yes"
+      ],
+      [
+       {
+        "text": "GET /desk",
+        "code": true
+       },
+       {
+        "text": "desk",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 57
+         }
+        ]
+       },
+       "author",
+       {
+        "refs": [
+         {
+          "file": "templates/desk.html",
+          "line": 0
+         }
+        ]
+       },
+       "articles, users",
+       "",
+       "yes"
+      ],
+      [
+       {
+        "text": "GET,POST /desk/new",
+        "code": true
+       },
+       {
+        "text": "new_article",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 63
+         }
+        ]
+       },
+       "author",
+       {
+        "refs": [
+         {
+          "file": "templates/edit.html",
+          "line": 0
+         }
+        ]
+       },
+       "users",
+       "articles",
+       "yes"
+      ],
+      [
+       {
+        "text": "POST /desk/<int:article_id>/submit",
+        "code": true
+       },
+       {
+        "text": "submit",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 75
+         }
+        ]
+       },
+       "author",
+       {
+        "refs": []
+       },
+       "articles, users",
+       "articles",
+       "yes"
+      ],
+      [
+       {
+        "text": "GET /review",
+        "code": true
+       },
+       {
+        "text": "review_queue",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 89
+         }
+        ]
+       },
+       "editor",
+       {
+        "refs": [
+         {
+          "file": "templates/review.html",
+          "line": 0
+         }
+        ]
+       },
+       "articles, users",
+       "",
+       "yes"
+      ],
+      [
+       {
+        "text": "GET /review/<int:article_id>",
+        "code": true
+       },
+       {
+        "text": "review_detail",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 95
+         }
+        ]
+       },
+       "editor",
+       {
+        "refs": [
+         {
+          "file": "templates/review_detail.html",
+          "line": 0
+         }
+        ]
+       },
+       "articles, users",
+       "",
+       "yes"
+      ],
+      [
+       {
+        "text": "POST /review/<int:article_id>/publish",
+        "code": true
+       },
+       {
+        "text": "publish",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 101
+         }
+        ]
+       },
+       "editor",
+       {
+        "refs": []
+       },
+       "articles, users",
+       "articles",
+       "yes"
+      ],
+      [
+       {
+        "text": "POST /review/<int:article_id>/return",
+        "code": true
+       },
+       {
+        "text": "send_back",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 116
+         }
+        ]
+       },
+       "editor",
+       {
+        "refs": []
+       },
+       "users",
+       "articles",
+       "yes"
+      ],
+      [
+       {
+        "text": "GET /preview/<int:article_id>",
+        "code": true
+       },
+       {
+        "text": "preview",
+        "code": true,
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 125
+         }
+        ]
+       },
+       "author; editor",
+       {
+        "refs": [
+         {
+          "file": "templates/article.html",
+          "line": 0
+         }
+        ]
+       },
+       "articles, users",
+       "",
+       "yes"
+      ]
+     ],
+     "empty": "No feature (route with a handler) was found."
+    },
+    {
+     "type": "table",
+     "id": "screens",
+     "title": "Screens",
+     "columns": [
+      {
+       "name": "Screen"
+      },
+      {
+       "name": "Title"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Shown by"
+      },
+      {
+       "name": "Seen by"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/article.html",
+          "line": 0
+         }
+        ]
+       },
+       "",
+       "page",
+       "GET /articles/<int:article_id>, GET /preview/<int:article_id>",
+       "author; editor; anyone"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/base.html",
+          "line": 0
+         }
+        ]
+       },
+       "Newsroom",
+       "layout",
+       "",
+       "author; editor; anyone"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/desk.html",
+          "line": 0
+         }
+        ]
+       },
+       "My desk",
+       "page",
+       "GET /desk",
+       "author"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/edit.html",
+          "line": 0
+         }
+        ]
+       },
+       "New article",
+       "page",
+       "GET,POST /desk/new",
+       "author"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/home.html",
+          "line": 0
+         }
+        ]
+       },
+       "Latest articles",
+       "page",
+       "GET /",
+       "anyone"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/login.html",
+          "line": 0
+         }
+        ]
+       },
+       "Sign in",
+       "page",
+       "GET,POST /login",
+       "anyone"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/review.html",
+          "line": 0
+         }
+        ]
+       },
+       "Review queue",
+       "page",
+       "GET /review",
+       "editor"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/review_detail.html",
+          "line": 0
+         }
+        ]
+       },
+       "",
+       "page",
+       "GET /review/<int:article_id>",
+       "editor"
+      ]
+     ],
+     "empty": "No screen template was found."
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "number": "8",
+   "title": "Data and assets",
+   "basis": [
+    "observed",
+    "inferred",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "missing",
+     "heading": "Topic: Data and backups",
+     "text": "Where the data lives, what is backed up and how to restore it, what cannot be recreated."
+    },
+    {
+     "type": "table",
+     "id": "tables",
+     "title": "Tables",
+     "columns": [
+      {
+       "name": "Table"
+      },
+      {
+       "name": "Columns"
+      },
+      {
+       "name": "Defined at"
+      },
+      {
+       "name": "Reading features",
+       "num": true
+      },
+      {
+       "name": "Writing features",
+       "num": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "articles",
+        "code": true
+       },
+       "id, author_id, title, body, cover, status, review_note, published_at",
+       {
+        "refs": [
+         {
+          "file": "schema.sql",
+          "line": 7
+         }
+        ]
+       },
+       8,
+       4
+      ],
+      [
+       {
+        "text": "users",
+        "code": true
+       },
+       "id, email, role",
+       {
+        "refs": [
+         {
+          "file": "schema.sql",
+          "line": 1
+         }
+        ]
+       },
+       9,
+       0
+      ]
+     ],
+     "empty": "No table was found in SQL text."
+    },
+    {
+     "type": "table",
+     "id": "states",
+     "title": "State values",
+     "columns": [
+      {
+       "name": "Column"
+      },
+      {
+       "name": "Value"
+      },
+      {
+       "name": "Set at"
+      },
+      {
+       "name": "Read at"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "articles.status",
+        "code": true
+       },
+       {
+        "text": "published",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "db.py",
+          "line": 57
+         }
+        ]
+       },
+       {
+        "refs": [
+         {
+          "file": "db.py",
+          "line": 65
+         },
+         {
+          "file": "db.py",
+          "line": 65
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "articles.status",
+        "code": true
+       },
+       {
+        "text": "draft",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "db.py",
+          "line": 44
+         },
+         {
+          "file": "db.py",
+          "line": 61
+         }
+        ]
+       },
+       {
+        "refs": []
+       }
+      ],
+      [
+       {
+        "text": "articles.status",
+        "code": true
+       },
+       {
+        "text": "in_review",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "db.py",
+          "line": 49
+         }
+        ]
+       },
+       {
+        "refs": [
+         {
+          "file": "db.py",
+          "line": 53
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No state value was found."
+    },
+    {
+     "type": "table",
+     "id": "handoffs",
+     "title": "Hand-overs between features",
+     "columns": [
+      {
+       "name": "From"
+      },
+      {
+       "name": "To"
+      },
+      {
+       "name": "Through"
+      },
+      {
+       "name": "Basis"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "POST /review/<int:article_id>/publish",
+        "code": true
+       },
+       {
+        "text": "GET /",
+        "code": true
+       },
+       {
+        "text": "articles.status.published",
+        "code": true
+       },
+       "inferred: one statement sets this value and the other filters on it; that the same rows are meant was not verified"
+      ],
+      [
+       {
+        "text": "POST /desk/<int:article_id>/submit",
+        "code": true
+       },
+       {
+        "text": "GET /review",
+        "code": true
+       },
+       {
+        "text": "articles.status.in_review",
+        "code": true
+       },
+       "inferred: one statement sets this value and the other filters on it; that the same rows are meant was not verified"
+      ]
+     ],
+     "empty": "No hand-over between features was inferred."
+    },
+    {
+     "type": "table",
+     "id": "assets",
+     "title": "Assets",
+     "columns": [
+      {
+       "name": "Asset"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      },
+      {
+       "name": "Screens",
+       "num": true
+      },
+      {
+       "name": "Used at"
+      }
+     ],
+     "rows": [
+      [
+       "uploaded file `cover`",
+       "uploaded",
+       3,
+       {
+        "refs": [
+         {
+          "file": "templates/article.html",
+          "line": 9
+         },
+         {
+          "file": "templates/home.html",
+          "line": 8
+         },
+         {
+          "file": "templates/review_detail.html",
+          "line": 6
+         }
+        ]
+       }
+      ],
+      [
+       "generated file `published.csv`",
+       "generated",
+       1,
+       {
+        "refs": [
+         {
+          "file": "templates/home.html",
+          "line": 13
+         }
+        ]
+       }
+      ],
+      [
+       "static/logo.svg",
+       "static",
+       8,
+       {
+        "refs": [
+         {
+          "file": "templates/base.html",
+          "line": 10
+         }
+        ]
+       }
+      ],
+      [
+       "static/old-banner.png",
+       "static",
+       0,
+       {
+        "refs": []
+       }
+      ],
+      [
+       "static/paper.png",
+       "static",
+       8,
+       {
+        "refs": [
+         {
+          "file": "static/site.css",
+          "line": 2
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No asset was found."
+    },
+    {
+     "type": "table",
+     "id": "runtime-paths",
+     "title": "Files and folders the program writes or reads at run time",
+     "columns": [
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "published.csv",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "storage.py",
+          "line": 23
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No run-time path was found."
+    },
+    {
+     "type": "table",
+     "id": "local-data",
+     "title": "Data files present here but not in the repository",
+     "columns": [
+      {
+       "name": "Path"
+      }
+     ],
+     "rows": [],
+     "empty": "None found."
+    }
+   ]
+  },
+  {
+   "id": "external",
+   "number": "9",
+   "title": "External services and credentials",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "missing",
+     "heading": "Topic: Credentials and accounts",
+     "text": "Where credentials and keys are kept (location only, never the values)."
+    },
+    {
+     "type": "text",
+     "text": "Values of credentials are never copied into this report; only names and places are listed."
+    },
+    {
+     "type": "table",
+     "id": "secret-settings",
+     "title": "Settings whose name suggests a credential",
+     "columns": [
+      {
+       "name": "Name"
+      },
+      {
+       "name": "Read at"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "NEWSROOM_SECRET",
+        "code": true
+       },
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 11
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No setting has such a name."
+    },
+    {
+     "type": "table",
+     "id": "secret-hits",
+     "title": "Places that match a key or token pattern",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Kind"
+      }
+     ],
+     "rows": [],
+     "empty": "No key or token pattern matched."
+    },
+    {
+     "type": "table",
+     "id": "hosts",
+     "title": "Hosts the project names",
+     "columns": [
+      {
+       "name": "Host"
+      },
+      {
+       "name": "In code"
+      },
+      {
+       "name": "In documents"
+      }
+     ],
+     "rows": [],
+     "empty": "No host name was found."
+    },
+    {
+     "type": "table",
+     "id": "packages",
+     "title": "Packages",
+     "columns": [
+      {
+       "name": "Package"
+      },
+      {
+       "name": "Version"
+      },
+      {
+       "name": "Ecosystem",
+       "facet": true
+      },
+      {
+       "name": "Declared in"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "flask",
+        "code": true
+       },
+       "",
+       "import",
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 0
+         },
+         {
+          "file": "auth.py",
+          "line": 0
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "text": "flask",
+        "code": true
+       },
+       ">=3.0",
+       "pypi",
+       {
+        "refs": [
+         {
+          "file": "requirements.txt",
+          "line": 1
+         }
+        ]
+       }
+      ]
+     ],
+     "empty": "No package dependency is declared."
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "number": "10",
+   "title": "Open work and risks",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "missing",
+     "heading": "Topic: Open work and next steps",
+     "text": "What is half done, what was promised to someone, and what you would do next."
+    },
+    {
+     "type": "note",
+     "heading": "Topic: Known issues and risks",
+     "text": "Publishing refuses an article without a cover image while `NEWSROOM_COVER_REQUIRED` is `1` (the default). Editors usually report this as \"the Publish button does nothing\"; the message is shown on the review page."
+    },
+    {
+     "type": "figures",
+     "items": [
+      {
+       "label": "In Git",
+       "value": "yes"
+      },
+      {
+       "label": "Branch",
+       "value": "main"
+      },
+      {
+       "label": "Remotes",
+       "value": "origin"
+      },
+      {
+       "label": "Uncommitted changes",
+       "value": 0
+      },
+      {
+       "label": "Commits on no remote",
+       "value": 0
+      },
+      {
+       "label": "Stashes",
+       "value": 0
+      },
+      {
+       "label": "Commits",
+       "value": 1
+      },
+      {
+       "label": "Last commit",
+       "value": "2026-11-14"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "uncommitted",
+     "title": "Uncommitted files",
+     "columns": [
+      {
+       "name": "State"
+      },
+      {
+       "name": "File"
+      }
+     ],
+     "rows": [],
+     "empty": "The work tree is clean."
+    },
+    {
+     "type": "table",
+     "id": "todos",
+     "title": "TODO and FIXME comments",
+     "columns": [
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Tag",
+       "facet": true
+      },
+      {
+       "name": "Text"
+      }
+     ],
+     "rows": [],
+     "empty": "No such comment was found in code."
+    },
+    {
+     "type": "table",
+     "id": "local-only",
+     "title": "Files Git ignores that are present on this computer",
+     "columns": [
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Kind",
+       "facet": true
+      }
+     ],
+     "rows": [],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "machine-paths",
+     "title": "Folder paths of one computer written into files",
+     "columns": [
+      {
+       "name": "Path"
+      },
+      {
+       "name": "Where"
+      },
+      {
+       "name": "Personal folder",
+       "facet": true
+      }
+     ],
+     "rows": [],
+     "empty": "No absolute path was found."
+    }
+   ]
+  },
+  {
+   "id": "knowledge",
+   "number": "11",
+   "title": "Knowledge transfer",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "questions",
+     "title": "Hand-over questions",
+     "columns": [
+      {
+       "name": "Question"
+      },
+      {
+       "name": "Answered",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       "Project",
+       "yes"
+      ],
+      [
+       "Successor checklist",
+       "no"
+      ],
+      [
+       "Known issues and risks",
+       "yes"
+      ],
+      [
+       "Credentials and accounts",
+       "no"
+      ],
+      [
+       "Open work and next steps",
+       "no"
+      ],
+      [
+       "Deploy and release",
+       "no"
+      ],
+      [
+       "Routine operations",
+       "no"
+      ],
+      [
+       "Data and backups",
+       "no"
+      ],
+      [
+       "People and contacts",
+       "no"
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "file-notes",
+     "title": "Notes on the important files",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Why it matters"
+      },
+      {
+       "name": "Has a note",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 0
+         }
+        ]
+       },
+       "what the project says about itself",
+       "document"
+      ]
+     ],
+     "empty": "No important file was derived."
+    },
+    {
+     "type": "missing",
+     "heading": "Topic: People and contacts",
+     "text": "Who uses it, who to ask about what, vendors and other teams (names and how to reach them)."
+    },
+    {
+     "type": "table",
+     "id": "authors",
+     "title": "Authors in the Git history",
+     "columns": [
+      {
+       "name": "Author"
+      },
+      {
+       "name": "Commits",
+       "num": true
+      },
+      {
+       "name": "First commit"
+      },
+      {
+       "name": "Last commit"
+      }
+     ],
+     "rows": [
+      [
+       "R B",
+       1,
+       "2026-11-14",
+       "2026-11-14"
+      ]
+     ],
+     "empty": "No author is known (no Git history, or a shallow clone)."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "number": "12",
+   "title": "Limits and items not verified",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "text": "What is not listed was not found, which does not mean it does not exist. The items below were seen but could not be followed; treat every statement about them as incomplete."
+    },
+    {
+     "type": "table",
+     "id": "gaps",
+     "title": "Not verified",
+     "columns": [
+      {
+       "name": "What"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [],
+     "empty": "Nothing was recorded as not verified."
+    },
+    {
+     "type": "table",
+     "id": "unfollowed",
+     "title": "Features whose handler was not followed",
+     "columns": [
+      {
+       "name": "Feature"
+      },
+      {
+       "name": "Where"
+      }
+     ],
+     "rows": [],
+     "empty": "Every handler that was found was followed."
+    },
+    {
+     "type": "table",
+     "id": "vendored-tables",
+     "title": "Third-party files with dispatch tables that were left out",
+     "columns": [
+      {
+       "name": "File"
+      }
+     ],
+     "rows": [],
+     "empty": "None."
+    }
+   ]
+  },
+  {
+   "id": "inventory",
+   "number": "A",
+   "title": "File inventory",
+   "basis": [
+    "observed",
+    "person"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "files",
+     "title": "Files",
+     "columns": [
+      {
+       "name": "File"
+      },
+      {
+       "name": "Language",
+       "facet": true
+      },
+      {
+       "name": "Lines",
+       "num": true
+      },
+      {
+       "name": "Category",
+       "facet": true
+      },
+      {
+       "name": "Area"
+      },
+      {
+       "name": "Has a note",
+       "facet": true
+      }
+     ],
+     "rows": [
+      [
+       {
+        "refs": [
+         {
+          "file": "README.md",
+          "line": 0
+         }
+        ]
+       },
+       "Markdown",
+       12,
+       "docs",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "app.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       130,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "auth.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       26,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "db.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       65,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "locales/en.json",
+          "line": 0
+         }
+        ]
+       },
+       "JSON",
+       8,
+       "config",
+       "locales",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "locales/ko.json",
+          "line": 0
+         }
+        ]
+       },
+       "JSON",
+       8,
+       "config",
+       "locales",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "requirements.txt",
+          "line": 0
+         }
+        ]
+       },
+       "requirements",
+       1,
+       "config",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "schema.sql",
+          "line": 0
+         }
+        ]
+       },
+       "other",
+       16,
+       "other",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "static/site.css",
+          "line": 0
+         }
+        ]
+       },
+       "CSS",
+       4,
+       "web",
+       "static",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "storage.py",
+          "line": 0
+         }
+        ]
+       },
+       "Python",
+       27,
+       "code",
+       "(root)",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/article.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       12,
+       "web",
+       "templates",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/base.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       29,
+       "web",
+       "templates",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/desk.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       23,
+       "web",
+       "templates",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/edit.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       14,
+       "web",
+       "templates",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/home.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       14,
+       "web",
+       "templates",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/login.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       10,
+       "web",
+       "templates",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/review.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       10,
+       "web",
+       "templates",
+       "no"
+      ],
+      [
+       {
+        "refs": [
+         {
+          "file": "templates/review_detail.html",
+          "line": 0
+         }
+        ]
+       },
+       "HTML",
+       17,
+       "web",
+       "templates",
+       "no"
+      ]
+     ],
+     "empty": "None found."
+    }
+   ]
+  },
+  {
+   "id": "definitions",
+   "number": "B",
+   "title": "How to read this report",
+   "basis": [
+    "observed"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "id": "basis",
+     "title": "Basis of a statement",
+     "columns": [
+      {
+       "name": "Label"
+      },
+      {
+       "name": "Meaning"
+      }
+     ],
+     "rows": [
+      [
+       "observed",
+       "Read from the project's files without running them; each row names the file and line."
+      ],
+      [
+       "inferred",
+       "Concluded from two observations that fit together; not verified."
+      ],
+      [
+       "person",
+       "Written by a person in the notes file; the report repeats it unchanged."
+      ],
+      [
+       "model",
+       "Written by a language model and labelled as such; never counted as a note."
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "priorities",
+     "title": "Priority of a finding",
+     "columns": [
+      {
+       "name": "Priority"
+      },
+      {
+       "name": "Meaning"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Something would be lost or exposed once the previous owner's computer or account is gone."
+      ],
+      [
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "The successor would have to work it out again from the code."
+      ],
+      [
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "Housekeeping; nothing is lost by leaving it."
+      ]
+     ],
+     "empty": "None found."
+    },
+    {
+     "type": "table",
+     "id": "finding-ids",
+     "title": "Finding ids",
+     "columns": [
+      {
+       "name": "Id"
+      },
+      {
+       "name": "Priority"
+      },
+      {
+       "name": "Finding"
+      }
+     ],
+     "rows": [
+      [
+       "HO-01",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "The project has no README"
+      ],
+      [
+       "HO-02",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "How to start the program was not found in the files"
+      ],
+      [
+       "HO-03",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "No tests were found"
+      ],
+      [
+       "HO-04",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "No license file"
+      ],
+      [
+       "HO-05",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "The folder is not in Git, or the repository has no remote"
+      ],
+      [
+       "HO-06",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "There are uncommitted changes"
+      ],
+      [
+       "HO-07",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Commits or stashes exist on no remote"
+      ],
+      [
+       "HO-08",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Settings or data files exist only on this computer"
+      ],
+      [
+       "HO-09",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Personal folder paths are written into code"
+      ],
+      [
+       "HO-10",
+       {
+        "text": "High",
+        "tag": true,
+        "sort": 3
+       },
+       "Secret-looking values are stored in files"
+      ],
+      [
+       "HO-11",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "The notes do not say what the project is"
+      ],
+      [
+       "HO-12",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Hand-over questions are unanswered"
+      ],
+      [
+       "HO-13",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Important files have no notes"
+      ],
+      [
+       "HO-14",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "Comments in another language have no English version"
+      ],
+      [
+       "HO-20",
+       {
+        "text": "Medium",
+        "tag": true,
+        "sort": 2
+       },
+       "Credentials have to be handed over outside the repository"
+      ],
+      [
+       "HO-21",
+       {
+        "text": "Low",
+        "tag": true,
+        "sort": 1
+       },
+       "TODO and FIXME comments mark unfinished work"
+      ]
+     ],
+     "empty": "None found."
+    }
+   ]
+  }
+ ]
+}

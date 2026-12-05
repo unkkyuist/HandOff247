@@ -57,7 +57,7 @@ In the order of the handler. A step that starts with *when* only runs under that
 1. author: link whose text is set at run time on templates/desk.html — [templates/desk.html:10](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/desk.html#L10)
 2. editor: link "Open the preview" on templates/review_detail.html — [templates/review_detail.html:8](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/templates/review_detail.html#L8)
 3. the route lets through role author or editor (@require_role('author', 'editor')) — [app.py:124](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L124)
-4. GET /preview/<int:article_id> runs `preview` — [app.py:125](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L125)
+4. GET /preview/&lt;int:article_id> runs `preview` — [app.py:125](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L125)
 5. *when* `user_id`: reads users — [db.py:25](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/db.py#L25) *(through `require_role → current_user → db.get_user`)*
 6. *when* `user is None`: redirects to GET,POST /login — [auth.py:21](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/auth.py#L21) *(through `require_role`)*
 7. shows templates/article.html — [app.py:126](https://github.com/unkkyuist/HandOff247/blob/main/tests/fixtures/newsroom/app.py#L126)
@@ -99,4 +99,4 @@ Settings, states and outside dependencies this feature depends on.
 
 - nothing specific to this feature
 
-*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points listed under `check`.*
+*This is what the code does and under which conditions, read without running it. It does not tell which condition applied to this user: check the live data, settings and logs at the points each feature lists as what to check.*

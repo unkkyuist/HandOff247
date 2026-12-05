@@ -12,7 +12,7 @@ source: "handoff247/explore.py"
 - **Class:** File — A file of the project (images and other assets are left out).
 - **Language:** Python
 - **Kind of file:** code
-- **Lines:** 718
+- **Lines:** 909
 - **Source:** [handoff247/explore.py](../../../../handoff247/explore.py)
 
 **Notes from the previous owner**
@@ -21,7 +21,7 @@ source: "handoff247/explore.py"
 
 **defines** →
 
-- `Explorer` · [handoff247/explore.py:72](../../../../handoff247/explore.py#L72)
+- `Explorer` · [handoff247/explore.py:73](../../../../handoff247/explore.py#L73)
 
 **imports** →
 
@@ -29,7 +29,7 @@ source: "handoff247/explore.py"
 
 **refers to** →
 
-- [`README.md`](README.md.md) · [handoff247/explore.py:605](../../../../handoff247/explore.py#L605)
+- [`README.md`](README.md.md) · [handoff247/explore.py:773](../../../../handoff247/explore.py#L773)
 
 **is part of** ←
 
@@ -37,13 +37,16 @@ source: "handoff247/explore.py"
 
 **is imported by** ←
 
-- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/cli.py:113](../../../../handoff247/cli.py#L113)
+- [`handoff247/cli.py`](handoff247__cli.py.md) · [handoff247/cli.py:192](../../../../handoff247/cli.py#L192)
 - [`handoff247/mcp.py`](handoff247__mcp.py.md) · [handoff247/mcp.py:28](../../../../handoff247/mcp.py#L28)
-- [`handoff247/mermaid.py`](handoff247__mermaid.py.md) · [handoff247/mermaid.py:472](../../../../handoff247/mermaid.py#L472)
-- [`handoff247/ontology.py`](handoff247__ontology.py.md) · [handoff247/ontology.py:156](../../../../handoff247/ontology.py#L156)
-- [`handoff247/render_users.py`](handoff247__render_users.py.md) · [handoff247/render_users.py:11](../../../../handoff247/render_users.py#L11)
+- [`handoff247/mermaid.py`](handoff247__mermaid.py.md) · [handoff247/mermaid.py:473](../../../../handoff247/mermaid.py#L473)
+- [`handoff247/ontology.py`](handoff247__ontology.py.md) · [handoff247/ontology.py:172](../../../../handoff247/ontology.py#L172)
+- [`handoff247/render_users.py`](handoff247__render_users.py.md) · [handoff247/render_users.py:13](../../../../handoff247/render_users.py#L13)
+- [`handoff247/report.py`](handoff247__report.py.md) · [handoff247/report.py:21](../../../../handoff247/report.py#L21)
 - [`handoff247/wiki.py`](handoff247__wiki.py.md) · [handoff247/wiki.py:32](../../../../handoff247/wiki.py#L32)
+- [`tests/test_explore.py`](tests__test_explore.py.md) · [tests/test_explore.py:14](../../../../tests/test_explore.py#L14)
 - [`tests/test_handoff.py`](tests__test_handoff.py.md) · [tests/test_handoff.py:556](../../../../tests/test_handoff.py#L556)
+- [`tests/test_review_pages.py`](tests__test_review_pages.py.md) · [tests/test_review_pages.py:26](../../../../tests/test_review_pages.py#L26)
 
 ## Comment in the file
 
@@ -51,22 +54,28 @@ Questions a successor asks, answered from the model in ``journeys.py``. *(module
 
 ## Defined here
 
-- `applies` — function, [line 30](../../../../handoff247/explore.py#L30) — False when an effect sits under ``if request.method == …`` for another HTTP method than the one a control uses: a link (GET) to a page does not run what its form (POST) runs.
-- `tokens` — function, [line 44](../../../../handoff247/explore.py#L44)
-- `Explorer` — class, [line 72](../../../../handoff247/explore.py#L72)
-- `Explorer.who` — method, [line 88](../../../../handoff247/explore.py#L88)
-- `Explorer.who_sees` — method, [line 92](../../../../handoff247/explore.py#L92)
-- `Explorer.screen_terms` — method, [line 106](../../../../handoff247/explore.py#L106) — Terms of a screen, then those of the layouts it extends and the partials it includes.
-- `Explorer.triggers` — method, [line 121](../../../../handoff247/explore.py#L121) — Where on which screen a user starts this feature.
-- `Explorer.label` — method, [line 136](../../../../handoff247/explore.py#L136) — A feature named the way a user would: by the control that starts it or the page it shows.
-- `Explorer.handoffs_from` — method, [line 146](../../../../handoff247/explore.py#L146) — Who picks the work up after this feature.
-- `Explorer.handoffs_to` — method, [line 181](../../../../handoff247/explore.py#L181)
-- `Explorer.users` — method, [line 193](../../../../handoff247/explore.py#L193)
-- `Explorer.user_flow` — method, [line 206](../../../../handoff247/explore.py#L206)
-- `Explorer.feature` — method, [line 253](../../../../handoff247/explore.py#L253)
-- `Explorer.find` — method, [line 379](../../../../handoff247/explore.py#L379)
-- `Explorer.asset` — method, [line 467](../../../../handoff247/explore.py#L467)
-- `Explorer.impact` — method, [line 507](../../../../handoff247/explore.py#L507)
-- `Explorer.overview` — method, [line 602](../../../../handoff247/explore.py#L602)
-- `format_find` — function, [line 661](../../../../handoff247/explore.py#L661)
-- `format_feature` — function, [line 688](../../../../handoff247/explore.py#L688)
+- `applies` — function, [line 31](../../../../handoff247/explore.py#L31) — False when an effect sits under ``if request.method == …`` for another HTTP method than the one a control uses: a link (GET) to a page does not run what its form (POST) runs.
+- `tokens` — function, [line 45](../../../../handoff247/explore.py#L45)
+- `Explorer` — class, [line 73](../../../../handoff247/explore.py#L73)
+- `Explorer.inline_checks` — method, [line 94](../../../../handoff247/explore.py#L94) — Conditions in the handler that stop with abort(401/403) and for which no user type was derived.
+- `Explorer.who` — method, [line 101](../../../../handoff247/explore.py#L101)
+- `Explorer.access_note` — method, [line 108](../../../../handoff247/explore.py#L108) — What must be said wherever such a feature is listed under ``anyone``; empty when nothing needs saying.
+- `Explorer.feature_gaps` — method, [line 116](../../../../handoff247/explore.py#L116) — The gaps the model recorded at the place of this feature's route, e.g.
+- `Explorer.screen_access_note` — method, [line 146](../../../../handoff247/explore.py#L146) — What stands in place of ``anyone`` wherever such a screen is shown; empty when nothing needs saying.
+- `Explorer.screen_note` — method, [line 156](../../../../handoff247/explore.py#L156) — The longer note for such a screen: each listed feature with the place of its condition.
+- `Explorer.seen_by` — method, [line 162](../../../../handoff247/explore.py#L162) — ``who_sees`` worded for display: the note stands where an unqualified ``anyone`` would.
+- `Explorer.who_sees` — method, [line 175](../../../../handoff247/explore.py#L175) — The user types a screen is listed under; used to match.
+- `Explorer.screen_terms` — method, [line 190](../../../../handoff247/explore.py#L190) — Terms of a screen, then those of the layouts it extends and the partials it includes.
+- `Explorer.triggers` — method, [line 205](../../../../handoff247/explore.py#L205) — Where on which screen a user starts this feature.
+- `Explorer.label` — method, [line 225](../../../../handoff247/explore.py#L225) — A feature named the way a user would: by the control that starts it or the page it shows.
+- `Explorer.handoffs_from` — method, [line 235](../../../../handoff247/explore.py#L235) — Who picks the work up after this feature.
+- `Explorer.handoffs_to` — method, [line 272](../../../../handoff247/explore.py#L272)
+- `Explorer.users` — method, [line 284](../../../../handoff247/explore.py#L284)
+- `Explorer.user_flow` — method, [line 309](../../../../handoff247/explore.py#L309)
+- `Explorer.feature` — method, [line 365](../../../../handoff247/explore.py#L365)
+- `Explorer.find` — method, [line 506](../../../../handoff247/explore.py#L506)
+- `Explorer.asset` — method, [line 609](../../../../handoff247/explore.py#L609)
+- `Explorer.impact` — method, [line 650](../../../../handoff247/explore.py#L650)
+- `Explorer.overview` — method, [line 770](../../../../handoff247/explore.py#L770)
+- `format_find` — function, [line 842](../../../../handoff247/explore.py#L842)
+- `format_feature` — function, [line 879](../../../../handoff247/explore.py#L879)

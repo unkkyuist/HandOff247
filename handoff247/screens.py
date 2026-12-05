@@ -12,10 +12,12 @@ observations with the routes and their handlers.
 """
 from __future__ import annotations
 
+import html
 import json
 import posixpath
 import re
 
+from .handlers import LOOKUP_KEY, NOT_COPIED, SECRET_TEXT, SECRET_WORD, _shown_path, _value_hidden
 from .model import FileInfo
 
 TEMPLATE_EXT = (".html", ".htm", ".jinja", ".jinja2", ".j2", ".njk", ".twig", ".hbs", ".handlebars", ".mustache")
@@ -26,8 +28,10 @@ ENGLISH = ("en", "en-us", "en_us", "en-gb", "en_gb", "english")
 
 TOKEN = re.compile(
     r"<!--.*?-->|\{#.*?#\}"                                   # comments
-    r"|\{%-?\s*(?P<stmt>.*?)\s*-?%\}"                         # {% statement %}
-    r"|\{\{-?\s*(?P<expr>.*?)\s*-?\}\}"                       # {{ expression }}
+    # no \s* around the two groups: with the lazy .*? it is quadratic on a long run of spaces
+    # that has no closing delimiter; parse_template strips the groups instead
+    r"|\{%-?(?P<stmt>.*?)-?%\}"                               # {% statement %}
+    r"|\{\{-?(?P<expr>.*?)-?\}\}"                             # {{ expression }}
     r"|<(?P<close>/?)(?P<tag>[A-Za-z][\w:-]*)(?P<attrs>(?:\"[^\"]*\"|'[^']*'|[^<>\"'])*)>",
     re.S)
 ATTR = re.compile(r"([A-Za-z_:@][\w:.@-]*)\s*(?:=\s*(?:\"([^\"]*)\"|'([^']*)'|([^\s\"'>]+)))?")
@@ -56,6 +60,39 @@ def is_template(f: FileInfo) -> bool:
     return bool(f.text) and not f.skipped and f.path.lower().endswith(TEMPLATE_EXT) and "vendored" not in f.tags
 
 
+CLAUSE_SPLIT = re.compile(r"\s(?:and|or)\s|&&|\|\|")
+QUOTE_PAIR = re.compile(r"'[^'\n]*'|\"[^\"\n]*\"")
+
+
+def safe_condition(condition: str) -> str:
+    """A template condition as it is shown. In a clause that names something secret
+    (``session.password == '…'``) the string literals are replaced; the key of a lookup
+    (``request.args.get('token')``) stays. Other clauses of the condition are left as written.
+    When the quotes of the condition cannot be paired, nothing after the first quote is kept."""
+    if not (SECRET_WORD.search(condition) or SECRET_TEXT.search(condition)):
+        return condition
+    marks = [m for m in QUOTE_PAIR.finditer(condition)]
+    rest = QUOTE_PAIR.sub("", condition)
+    swallowed = any(re.search(r"[=!<>]=|\s(?:and|or|not|in|is)\s|[(=,]\s*$", m.group(0)[1:-1]) for m in marks)
+    if "'" in rest or '"' in rest or swallowed:         # a pair that holds an operator took code for a literal
+        cut = min(i for i in (condition.find("'"), condition.find('"')) if i >= 0)
+        return condition[:cut] + f"'{NOT_COPIED}'"
+    # clause borders outside the literals
+    blank = QUOTE_PAIR.sub(lambda m: "\x00" * len(m.group(0)), condition)
+    borders = [0] + [m.end() for m in CLAUSE_SPLIT.finditer(blank)] + [len(condition)]
+    out, pos = [], 0
+    for m in marks:
+        start = max(b for b in borders if b <= m.start())
+        end = min(b for b in borders if b >= m.end())
+        clause = condition[start:end]
+        lookup = re.search(r"(?:\[|\.get\()\s*$", condition[:m.start()]) and LOOKUP_KEY.match(m.group(0)[1:-1])
+        out.append(condition[pos:m.start()])
+        hide = (SECRET_WORD.search(clause) or SECRET_TEXT.search(clause)) and not lookup
+        out.append(f"'{NOT_COPIED}'" if hide else m.group(0))
+        pos = m.end()
+    return "".join(out) + condition[pos:]
+
+
 def roles_in(condition: str) -> list[str]:
     """Role names a template condition tests for with ==, ``in`` or a has-role call. A negated
     test (``!=``, ``not``) names a role without saying who passes, so it yields nothing."""
@@ -77,7 +114,7 @@ def roles_in(condition: str) -> list[str]:
             found.append(m.group(1))
     out = []
     for r in found:
-        if r not in out:
+        if r not in out and r != NOT_COPIED:            # a hidden literal is not the name of a user type
             out.append(r)
     return out
 
@@ -170,13 +207,16 @@ def classify_url(raw: str) -> dict:
         if st:
             return {"kind": "static", "raw": raw, "file": st.group(1)}
         return {"kind": "none", "raw": raw}
+    # `raw` is shown to the reader: the values of a query string and credentials before a host are not copied
+    shown = _shown_path(raw)
+    shown = _value_hidden(shown) or shown
     if re.match(r"(?:https?:)?//", raw):
-        host = re.sub(r"^(?:https?:)?//", "", raw).split("/", 1)[0]
-        return {"kind": "external", "raw": raw, "host": host}
+        host = re.sub(r"^(?:https?:)?//", "", raw).split("/", 1)[0].split("?", 1)[0].rsplit("@", 1)[-1]
+        return {"kind": "external", "raw": shown, "host": host}
     path = HOLE.sub("*", raw).split("#", 1)[0].split("?", 1)[0]
     if not path or path == "*":
         return {"kind": "none", "raw": raw}
-    return {"kind": "path", "raw": raw, "path": path}
+    return {"kind": "path", "raw": shown, "path": path}
 
 
 class _Capture:
@@ -284,13 +324,17 @@ def parse_template(f: FileInfo, locales: Locales) -> dict:
         out["terms"].append(term)
 
     for m in TOKEN.finditer(text):
-        add_text(text[pos:m.start()])
+        # literal markup is shown decoded; the value of an expression is not (the engine escapes it)
+        add_text(html.unescape(text[pos:m.start()]))
         pos = m.end()
         line = line_of(m.start())
         stmt, expr, tag = m.group("stmt"), m.group("expr"), m.group("tag")
         if stmt is not None:
+            stmt = stmt.strip()
             word, _, rest = stmt.partition(" ")
             rest = " ".join(rest.split())
+            if word in ("if", "elif", "elseif"):
+                rest = safe_condition(rest)             # the literal a secret is compared with is not shown
             if word == "if":
                 conditions.append(rest)
                 cond_lines.append(line)
@@ -317,11 +361,12 @@ def parse_template(f: FileInfo, locales: Locales) -> dict:
                     add_text(q.group(1))
             continue
         if expr is not None:
+            expr = expr.strip()
             if expr.startswith("#if "):
-                conditions.append(expr[4:].strip())
+                conditions.append(safe_condition(expr[4:].strip()))
                 cond_lines.append(line)
             elif expr.startswith("#unless "):
-                conditions.append(f"not ({expr[8:].strip()})")
+                conditions.append(f"not ({safe_condition(expr[8:].strip())})")
                 cond_lines.append(line)
             elif expr in ("else", "^") and conditions:
                 conditions[-1] = f"not ({conditions[-1]})"
@@ -353,7 +398,7 @@ def parse_template(f: FileInfo, locales: Locales) -> dict:
             name, itype = attrs.get("name", ""), attrs.get("type", "text").lower() if tag == "input" else tag
             if itype in ("submit", "button") and tag == "input":
                 if attrs.get("value"):
-                    term = {"text": attrs["value"], "kind": "button", "line": line, "conditions": list(conditions)}
+                    term = {"text": html.unescape(attrs["value"]), "kind": "button", "line": line, "conditions": list(conditions)}
                     if forms:
                         term["form"] = forms[-1]
                     out["terms"].append(term)
@@ -367,14 +412,14 @@ def parse_template(f: FileInfo, locales: Locales) -> dict:
                     if c.tag == "label" and not c.field:
                         c.field = name                  # <label>Text <input name=…></label>
                 if attrs.get("placeholder") and itype not in ("hidden",):
-                    term = {"text": attrs["placeholder"], "kind": "field", "line": line, "conditions": list(conditions),
+                    term = {"text": html.unescape(attrs["placeholder"]), "kind": "field", "line": line, "conditions": list(conditions),
                             "field": name, "placeholder": True}
                     if forms:
                         term["form"] = forms[-1]
                     out["terms"].append(term)
         if tag in ("img", "script", "source", "video", "audio", "embed", "iframe") and attrs.get("src"):
             out["refs"].append({"tag": tag, "url": classify_url(attrs["src"]), "line": line, "conditions": list(conditions),
-                                "alt": attrs.get("alt", "")})
+                                "alt": html.unescape(attrs.get("alt", ""))})
         elif tag == "link" and attrs.get("href"):
             out["refs"].append({"tag": "link", "url": classify_url(attrs["href"]), "line": line, "conditions": list(conditions)})
         elif tag == "a" and attrs.get("href") and attrs["href"].lower().split("?")[0].endswith(ASSET_EXT):

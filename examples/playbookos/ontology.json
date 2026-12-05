@@ -1,7 +1,7 @@
 {
  "generator": "HandOff247",
  "kind": "ontology",
- "version": "0.6.0",
+ "version": "1.0.0",
  "project": "PlayBookOS",
  "schema": {
   "classes": [
@@ -339,7 +339,7 @@
     "id": "openTo",
     "label": "is open to",
     "inverse": "may use",
-    "description": "Role check on the route, or none found (anyone)."
+    "description": "Role check on the route, or none found (anyone); marked inferred when the handler stops on a condition whose user type was not derived."
    },
    {
     "id": "sees",
@@ -4569,7 +4569,7 @@
   {
    "id": "term:wwwroot/index.html:4:3",
    "type": "Term",
-   "name": "⌘ &nbsp; 도구 · 서버",
+   "name": "⌘ 도구 · 서버",
    "summary": "button on wwwroot/index.html",
    "file": "wwwroot/index.html",
    "line": 4,
@@ -4581,7 +4581,7 @@
   {
    "id": "term:wwwroot/index.html:4:5",
    "type": "Term",
-   "name": "▣ &nbsp; 설치 · 폴더 선택",
+   "name": "▣ 설치 · 폴더 선택",
    "summary": "button on wwwroot/index.html",
    "file": "wwwroot/index.html",
    "line": 4,
@@ -4593,7 +4593,7 @@
   {
    "id": "term:wwwroot/index.html:4:7",
    "type": "Term",
-   "name": "▧ &nbsp; 공용 레퍼런스",
+   "name": "▧ 공용 레퍼런스",
    "summary": "button on wwwroot/index.html",
    "file": "wwwroot/index.html",
    "line": 4,
@@ -4605,7 +4605,7 @@
   {
    "id": "term:wwwroot/index.html:4:4",
    "type": "Term",
-   "name": "◇ &nbsp; 취향 · 개발 원칙",
+   "name": "◇ 취향 · 개발 원칙",
    "summary": "button on wwwroot/index.html",
    "file": "wwwroot/index.html",
    "line": 4,
@@ -4617,7 +4617,7 @@
   {
    "id": "term:wwwroot/index.html:4:6",
    "type": "Term",
-   "name": "◎ &nbsp; AI 에이전트",
+   "name": "◎ AI 에이전트",
    "summary": "button on wwwroot/index.html",
    "file": "wwwroot/index.html",
    "line": 4,
@@ -4629,7 +4629,7 @@
   {
    "id": "term:wwwroot/index.html:4:2",
    "type": "Term",
-   "name": "◫ &nbsp; 전체 프로젝트",
+   "name": "◫ 전체 프로젝트",
    "summary": "button on wwwroot/index.html",
    "file": "wwwroot/index.html",
    "line": 4,

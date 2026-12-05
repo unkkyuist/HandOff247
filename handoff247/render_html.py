@@ -104,7 +104,7 @@ article h3.uf,article h4.uf{color:var(--accent)}
 <script src="__MERMAID__"></script>
 <script>
 const DATA = JSON.parse(document.getElementById('data').textContent);
-const TABS = [['README.md', 'Overview'], ['HANDOVER.md', 'Handover'], ['USERS.md', 'Users'], ['RUNNING.md', 'Running'], ['CONNECTIONS.md', 'Connections'],
+const TABS = [['README.md', 'Overview'], ['REPORT.md', 'Report'], ['HANDOVER.md', 'Handover'], ['USERS.md', 'Users'], ['RUNNING.md', 'Running'], ['CONNECTIONS.md', 'Connections'],
   ['CODEMAP.md', 'Code map'], ['FILES.md', 'Files'], ['@graph', 'Graph'], ['wiki/index.md', 'Wiki'], ['@search', 'Search']];
 const filesByPath = Object.fromEntries(DATA.files.map(f => [f.path, f]));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -517,6 +517,15 @@ function gwire() {
 }
 window.addEventListener('resize', () => { G.dirty = true; });
 if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { gcolors(); G.dirty = true; });
+// A screen counts as open to anyone when a feature that shows it has no role check. Where such a
+// feature stops with abort(401/403) on a condition in its handler, "anyone" alone would be wrong.
+function notDerived(fids) {
+  return (fids || []).map(fid => {
+    const c = (DATA.inline_checks || {})[fid] || []; if (!c.length) return '';
+    return `<br><span class="muted">shown by ${esc(fid)}, user type not derived: a condition in the handler stops with abort(401/403) at ` +
+      c.slice(0, 4).map(x => esc(x.file) + ':' + esc(x.line)).join(', ') + (c.length > 4 ? ` and ${c.length - 4} more` : '') + '</span>';
+  }).join('');
+}
 function searchPage(q) {
   current = '@search'; tabs();
   const page = document.getElementById('page');
@@ -527,7 +536,7 @@ function searchPage(q) {
   });
   const terms = words.length ? (DATA.terms || []).filter(t => { const hay = (t.text + ' ' + t.alt.join(' ') + ' ' + t.field).toLowerCase(); return words.every(w => hay.includes(w)); }) : [];
   const termHtml = terms.length ? `<h2>Words on the screens</h2><p class="muted">${terms.length} found. What a user reads, where it is, and the feature it leads to.</p>` +
-    terms.slice(0, 120).map((t, i) => `<div class="filehit" data-term="${i}"><strong>${esc(t.text)}</strong>${t.alt.map(a => ' / ' + esc(a)).join('')} <span class="chip">${esc(t.kind)}</span>${t.seen.map(u => `<span class="chip">${esc(u)}</span>`).join('')}<br><span class="muted">${esc(t.file)}:${t.line}${t.when ? ' · shown when ' + esc(t.when) : ''}${t.leads.length ? ' · leads to ' + esc(t.leads.map(l => l.id).join(', ')) : ''}</span></div>`).join('') + '<h2>Files</h2>' : '';
+    terms.slice(0, 120).map((t, i) => `<div class="filehit" data-term="${i}"><strong>${esc(t.text)}</strong>${t.alt.map(a => ' / ' + esc(a)).join('')} <span class="chip">${esc(t.kind)}</span>${t.seen.map(u => `<span class="chip">${esc(u)}</span>`).join('')}<br><span class="muted">${esc(t.file)}:${t.line}${t.when ? ' · shown when ' + esc(t.when) : ''}${t.leads.length ? ' · leads to ' + esc(t.leads.map(l => l.id).join(', ')) : ''}</span>${notDerived(t.unsure)}</div>`).join('') + '<h2>Files</h2>' : '';
   page.innerHTML = `<h1>Search</h1>` + termHtml + `<p class="muted">${hits.length} / ${DATA.files.length}</p>` +
     hits.slice(0, 300).map(f => `<div class="filehit" data-path="${esc(f.path)}"><strong>${esc(f.path)}</strong> <span class="chip">${esc(f.lang)}</span><br><span class="muted">${esc(f.note || f.summary || (f.model ? '(model) ' + f.model.summary : ''))}</span></div>`).join('');
   page.querySelectorAll('.filehit[data-path]').forEach(el => el.onclick = () => openCard(el.dataset.path));
@@ -575,10 +584,18 @@ def render(project, pages: dict[str, str], diagrams: dict, notes, date: str, lin
     j = project.links.get("journeys") or {}
     page_of = {e["id"]: e.get("page", "") for e in (onto or {}).get("entities", [])}
     seen_by = {s["id"]: (s["roles"] + (["anyone"] if s["open"] else [])) for s in j.get("screens", [])}
+    # Features for which no user type was derived although a condition in the handler stops with
+    # abort(401/403): a screen they show is "open" in the model, and the viewer must not say just "anyone".
+    underived = {f["id"]: [{"file": c["file"], "line": c.get("line", 0)} for c in f["inline_checks"]]
+                 for f in j.get("features", [])
+                 if f.get("inline_checks") and not (f.get("roles") or f.get("permissions") or f.get("signed_in"))}
+    unsure_by = {s["id"]: [fid for fid in s.get("routes", []) if fid in underived] for s in j.get("screens", [])}
+    data["inline_checks"] = underived
     data["users"] = [u["name"] for u in j.get("user_types", [])]
     data["terms"] = [{"text": t["text"], "alt": [o["text"] for o in t.get("other_texts", [])], "kind": t["kind"],
                       "file": t["file"], "line": t["line"], "field": t.get("field", ""), "when": " and ".join(t["conditions"]),
                       "seen": t["roles"] or seen_by.get(t["screen"], []),
+                      "unsure": [] if t["roles"] else unsure_by.get(t["screen"], []),
                       "leads": [{"id": fid, "page": page_of.get("route:" + fid, "")}
                                 for fid in (t["leads_to"] or ([t["feature"]] if t.get("feature") else []))]}
                      for t in j.get("terms", []) if t["text"]]
@@ -587,7 +604,9 @@ def render(project, pages: dict[str, str], diagrams: dict, notes, date: str, lin
         data["ontology"] = {"classes": onto["schema"]["classes"], "relations": onto["schema"]["relations"],
                             "entities": [{k: e[k] for k in keep if k in e} for e in onto["entities"]],
                             "triples": onto["relations"]}
-    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    # Every "<", not only "</": "<!--" followed by "<script" in project text would stop the block's
+    # own </script> from closing it, and the rest of the viewer would be read as data.
+    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     title = f"Handoff · {project.name}"
     page = (TEMPLATE.replace("__TITLE__", html.escape(title))
             .replace("__VERSION__", __version__)

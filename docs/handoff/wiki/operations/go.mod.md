@@ -8,8 +8,8 @@ source: "handoff247/leaving.py"
 # `go.mod`
 
 - **Class:** Operation — One named operation of a dispatch table.
-- **Source:** [handoff247/leaving.py:264](../../../../handoff247/leaving.py#L264)
+- **Source:** [handoff247/leaving.py:275](../../../../handoff247/leaving.py#L275)
 
 **is an operation of** ←
 
-- [`handoff247/leaving.py:257`](../operations.md) · [handoff247/leaving.py:264](../../../../handoff247/leaving.py#L264)
+- [`handoff247/leaving.py:268`](../operations.md) · [handoff247/leaving.py:275](../../../../handoff247/leaving.py#L275)

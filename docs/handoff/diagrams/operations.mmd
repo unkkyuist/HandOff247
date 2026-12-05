@@ -14,27 +14,34 @@ flowchart LR
   n1 -->|"css, html, javascript … (4)"| n8
   n1 -->|"batch, powershell, shell"| n7
   n1 -->|"dockerfile, json, markdown … (8)"| n5
-  n9{{"handoff247/journeys.py:139<br/>handoff247/journeys.py:139"}}:::table
+  n9{{"handoff247/build.py:22<br/>handoff247/build.py:22"}}:::table
   subgraph g10["Callers"]
   end
   subgraph g11["Handlers"]
     n12("inline expression"):::hub
   end
-  n9 -->|"background, branch, call … (13)"| n12
-  n13{{"handoff247/leaving.py:257<br/>handoff247/leaving.py:257"}}:::table
+  n9 -->|"html, json, md"| n12
+  n13{{"handoff247/journeys.py:238<br/>handoff247/journeys.py:238"}}:::table
   subgraph g14["Callers"]
   end
   subgraph g15["Handlers"]
     n16("inline expression"):::hub
   end
-  n13 -->|".python-version, .tool-versions, go.mod"| n16
-  n17{{"handoff247/mcp.py:421<br/>handoff247/mcp.py:421"}}:::table
+  n13 -->|"background, branch, call … (13)"| n16
+  n17{{"handoff247/leaving.py:268<br/>handoff247/leaving.py:268"}}:::table
   subgraph g18["Callers"]
   end
   subgraph g19["Handlers"]
     n20("inline expression"):::hub
   end
-  n17 -->|"initialize, ping, resources/list … (6)"| n20
+  n17 -->|".python-version, .tool-versions, go.mod"| n20
+  n21{{"handoff247/mcp.py:587<br/>handoff247/mcp.py:587"}}:::table
+  subgraph g22["Callers"]
+  end
+  subgraph g23["Handlers"]
+    n24("inline expression"):::hub
+  end
+  n21 -->|"initialize, ping, resources/list … (6)"| n24
   classDef entry fill:#fde68a,stroke:#b45309,color:#1f2937
   classDef launcher fill:#e0e7ff,stroke:#4338ca,color:#1f2937
   classDef mode fill:#dcfce7,stroke:#15803d,color:#1f2937

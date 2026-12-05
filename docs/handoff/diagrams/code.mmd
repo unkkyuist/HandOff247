@@ -1,9 +1,48 @@
 flowchart LR
-  n1["handoff247/ · 32 files"]:::hub
+  n1["handoff247/ · 33 files"]:::hub
   subgraph g2["tests"]
-    n3["test#95;handoff.py"]:::entry
+    n3["test#95;analyzers.py"]:::entry
+    n4["test#95;cli.py"]:::entry
+    n5["test#95;diagram.py"]:::entry
+    n6["test#95;explore.py"]:::entry
+    n7["test#95;handlers.py"]:::entry
+    n8["test#95;handoff.py"]:::entry
+    n9["test#95;journeys.py"]:::entry
+    n10["test#95;leaving.py"]:::entry
+    n11["test#95;mcp.py"]:::entry
+    n12["test#95;notes.py"]:::entry
+    n13["test#95;ontology.py"]:::entry
+    n14["test#95;pages.py"]:::entry
+    n15["test#95;report.py"]:::entry
+    n16["test#95;review#95;handlers.py"]:::entry
+    n17["test#95;review#95;notes.py"]:::entry
+    n18["test#95;review#95;pages.py"]:::entry
+    n19["test#95;review#95;routes.py"]:::entry
+    n20["test#95;screens.py"]:::entry
+    n21["test#95;users#95;page.py"]:::entry
+    n22["test#95;viewer.py"]:::entry
+    n23["test#95;wiki.py"]:::entry
   end
   n3 --> n1
+  n4 --> n1
+  n5 --> n1
+  n6 --> n1
+  n7 --> n1
+  n8 --> n1
+  n9 --> n1
+  n10 --> n1
+  n12 --> n1
+  n13 --> n1
+  n14 --> n1
+  n15 --> n1
+  n16 --> n1
+  n17 --> n1
+  n18 --> n1
+  n19 --> n1
+  n20 --> n1
+  n21 --> n1
+  n22 --> n1
+  n23 --> n1
   classDef entry fill:#fde68a,stroke:#b45309,color:#1f2937
   classDef launcher fill:#e0e7ff,stroke:#4338ca,color:#1f2937
   classDef mode fill:#dcfce7,stroke:#15803d,color:#1f2937
